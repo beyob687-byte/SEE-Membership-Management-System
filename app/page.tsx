@@ -1,9 +1,15 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
+import Partners from "@/components/Partners";
+import Benefits from "@/components/Benefits";
+import HowItWorks from "@/components/HowItWorks";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-between p-24">
-      <h1>main page</h1>
-    </div>
+    <main>
+      <Hero />
+      <Partners />
+      <Benefits />
+      <HowItWorks />
+    </main>
   );
 }
