@@ -3,51 +3,51 @@
 import { Suspense, useMemo, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 
-import CommonForm from "../../../SEE Registration form/Common form/CommonForm";
-import type { CommonFormData } from "../../../SEE Registration form/Common form/commonTypes";
-import { commonSchema } from "../../../SEE Registration form/Common form/commonSchema";
+import CommonForm from "../../SEE Registration form/Common form/CommonForm";
+import type { CommonFormData } from "../../SEE Registration form/Common form/commonTypes";
+import { commonSchema } from "../../SEE Registration form/Common form/commonSchema";
 import {
   RegistrationFieldErrorsProvider,
   type RegistrationFieldErrors,
-} from "../../../SEE Registration form/Common form/registrationValidation";
+} from "../../SEE Registration form/Common form/registrationValidation";
 
-import EarlyStageForm from "../../../SEE Registration form/main folders/Enterprise/Early-Stage/EarlyStageForm";
-import type { EarlyStageFormData } from "../../../SEE Registration form/main folders/Enterprise/Early-Stage/earlyStageTypes";
-import { earlyStageSchema } from "../../../SEE Registration form/main folders/Enterprise/Early-Stage/earlyStageSchema";
+import EarlyStageForm from "../../SEE Registration form/main folders/Enterprise/Early-Stage/EarlyStageForm";
+import type { EarlyStageFormData } from "../../SEE Registration form/main folders/Enterprise/Early-Stage/earlyStageTypes";
+import { earlyStageSchema } from "../../SEE Registration form/main folders/Enterprise/Early-Stage/earlyStageSchema";
 
-import EstablishedForm from "../../../SEE Registration form/main folders/Enterprise/Established/EstablishedForm";
-import type { EstablishedFormData } from "../../../SEE Registration form/main folders/Enterprise/Established/establishedTypes";
-import { establishedSchema } from "../../../SEE Registration form/main folders/Enterprise/Established/establishedSchema";
+import EstablishedForm from "../../SEE Registration form/main folders/Enterprise/Established/EstablishedForm";
+import type { EstablishedFormData } from "../../SEE Registration form/main folders/Enterprise/Established/establishedTypes";
+import { establishedSchema } from "../../SEE Registration form/main folders/Enterprise/Established/establishedSchema";
 
-import StudentForm from "../../../SEE Registration form/main folders/Individual/Student/StudentForm";
-import type { StudentFormData } from "../../../SEE Registration form/main folders/Individual/Student/studentTypes";
-import { studentSchema } from "../../../SEE Registration form/main folders/Individual/Student/studentSchema";
+import StudentForm from "../../SEE Registration form/main folders/Individual/Student/StudentForm";
+import type { StudentFormData } from "../../SEE Registration form/main folders/Individual/Student/studentTypes";
+import { studentSchema } from "../../SEE Registration form/main folders/Individual/Student/studentSchema";
 
-import IndividualMemberForm from "../../../SEE Registration form/main folders/Individual/Individual-Member/IndividualMemberForm";
-import type { IndividualMemberFormData } from "../../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberTypes";
-import { individualMemberSchema } from "../../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberSchema";
+import IndividualMemberForm from "../../SEE Registration form/main folders/Individual/Individual-Member/IndividualMemberForm";
+import type { IndividualMemberFormData } from "../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberTypes";
+import { individualMemberSchema } from "../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberSchema";
 
-import SmallForm from "../../../SEE Registration form/main folders/Institutional/Small/SmallForm";
-import type { SmallInstitutionFormData } from "../../../SEE Registration form/main folders/Institutional/Small/smallTypes";
-import { smallInstitutionSchema } from "../../../SEE Registration form/main folders/Institutional/Small/smallSchema";
+import SmallForm from "../../SEE Registration form/main folders/Institutional/Small/SmallForm";
+import type { SmallInstitutionFormData } from "../../SEE Registration form/main folders/Institutional/Small/smallTypes";
+import { smallInstitutionSchema } from "../../SEE Registration form/main folders/Institutional/Small/smallSchema";
 
-import MediumForm from "../../../SEE Registration form/main folders/Institutional/Medium/MediumForm";
-import type { MediumInstitutionFormData } from "../../../SEE Registration form/main folders/Institutional/Medium/mediumTypes";
-import { mediumInstitutionSchema } from "../../../SEE Registration form/main folders/Institutional/Medium/mediumSchema";
+import MediumForm from "../../SEE Registration form/main folders/Institutional/Medium/MediumForm";
+import type { MediumInstitutionFormData } from "../../SEE Registration form/main folders/Institutional/Medium/mediumTypes";
+import { mediumInstitutionSchema } from "../../SEE Registration form/main folders/Institutional/Medium/mediumSchema";
 
-import LargeForm from "../../../SEE Registration form/main folders/Institutional/Large/LargeForm";
-import type { LargeInstitutionFormData } from "../../../SEE Registration form/main folders/Institutional/Large/largeTypes";
-import { largeInstitutionSchema } from "../../../SEE Registration form/main folders/Institutional/Large/largeSchema";
+import LargeForm from "../../SEE Registration form/main folders/Institutional/Large/LargeForm";
+import type { LargeInstitutionFormData } from "../../SEE Registration form/main folders/Institutional/Large/largeTypes";
+import { largeInstitutionSchema } from "../../SEE Registration form/main folders/Institutional/Large/largeSchema";
 
 // Founding Member
-import FoundingMemberForm from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/FoundingMemberForm";
-import type { FoundingMemberFormData } from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberTypes";
-import { foundingMemberSchema } from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberSchema";
+import FoundingMemberForm from "../../SEE Registration form/main folders/Founding-Honorary/Founding/FoundingMemberForm";
+import type { FoundingMemberFormData } from "../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberTypes";
+import { foundingMemberSchema } from "../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberSchema";
 
 // Honorary Member
-import HonoraryMemberForm from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/HonoraryMemberForm";
-import type { HonoraryMemberFormData } from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberTypes";
-import { honoraryMemberSchema } from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberSchema";
+import HonoraryMemberForm from "../../SEE Registration form/main folders/Founding-Honorary/Honorary/HonoraryMemberForm";
+import type { HonoraryMemberFormData } from "../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberTypes";
+import { honoraryMemberSchema } from "../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberSchema";
 
 type ValidationIssue = {
   path: PropertyKey[];
