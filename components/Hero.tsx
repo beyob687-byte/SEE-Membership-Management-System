@@ -1,5 +1,6 @@
 import Link from "next/link";
 import VerifyCard from "./VerifyCard";
+import { ROUTES } from "@/lib/routes";
 
 export default function Hero() {
   return (
@@ -33,7 +34,7 @@ export default function Hero() {
             {/* Primary & Secondary CTAs */}
             <div className="hero-animate-3 mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
               <Link
-                href="/register"
+                href={ROUTES.MEMBERSHIP}
                 className="btn-primary text-base sm:text-lg px-7 py-3.5 rounded-[10px] shadow-md"
               >
                 <span>Register Your Enterprise</span>

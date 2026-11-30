@@ -4,6 +4,6 @@ export const ROUTES = {
   PROFILE: "/profile",
   ABOUT: "/about",
   CONTACT: "/contact",
-  MEMBERSHIP: "/membership-preview",
+  MEMBERSHIP: "/member-preview",
   REGISTRATION: "/membership-preview/registration",
 } as const;

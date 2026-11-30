@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { HEADER_NAV_LINKS } from "@/data/content";
+import { ROUTES } from "@/lib/routes";
 
 function isPathActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
@@ -147,7 +148,7 @@ function MobileNavLinks({
         </Link>
 
         <Link
-          href="/register"
+          href={ROUTES.MEMBERSHIP}
           onClick={onNavigate}
           className="btn-primary flex-1 text-sm py-2.5 px-4 rounded-xl"
         >
@@ -247,7 +248,7 @@ export default function Header() {
 
             {/* Register Now CTA */}
             <Link
-              href="/register"
+              href={ROUTES.MEMBERSHIP}
               className="hidden sm:inline-flex btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
             >
               Register Now

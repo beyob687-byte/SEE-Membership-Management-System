@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { BENEFITS } from "@/data/content";
+import { ROUTES } from "@/lib/routes";
 import { useScrollReveal } from "./useScrollReveal";
 
 export default function Benefits() {
@@ -172,7 +173,7 @@ export default function Benefits() {
                   Included across SEE membership pathways
                 </span>
                 <Link
-                  href="/register"
+                  href={ROUTES.MEMBERSHIP}
                   className="text-xs font-bold text-[#007a6e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
                 >
                   Apply for Membership →

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { HOW_IT_WORKS_STEPS } from "@/data/content";
+import { ROUTES } from "@/lib/routes";
 import { useScrollReveal } from "./useScrollReveal";
 
 export default function HowItWorks() {
@@ -33,7 +34,7 @@ export default function HowItWorks() {
           </div>
 
           <Link
-            href="/register"
+            href={ROUTES.MEMBERSHIP}
             className="text-sm font-semibold text-[#007a6e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
           >
             Start Step 1 now →
