@@ -1,0 +1,393 @@
+
+{
+  "meta": {
+    "project": "SEE Membership Management System",
+    "module": "Finance",
+    "dataMode": "DEMO",
+    "demoOnly": true,
+    "currency": "ETB",
+    "createdFor": "Finance module development and testing",
+    "warning": "All users, members, applications and payments in this file are fictional demo records. They are not real financial records.",
+    "revenueRule": "Only payments with paymentStatus RECEIVED count as revenue.",
+    "productionNote": "Replace demo records with verified backend data before production."
+  },
+
+  "membershipCategories": [
+    {
+      "id": "CAT001",
+      "name": "Early-Stage Enterprise",
+      "fee": 3000,
+      "currency": "ETB",
+      "feeConfirmed": false
+    },
+    {
+      "id": "CAT002",
+      "name": "Established Enterprise",
+      "fee": 6000,
+      "currency": "ETB",
+      "feeConfirmed": false
+    },
+    {
+      "id": "CAT003",
+      "name": "Student Member",
+      "fee": 800,
+      "currency": "ETB",
+      "feeConfirmed": false
+    },
+    {
+      "id": "CAT004",
+      "name": "Individual Member",
+      "fee": 2600,
+      "currency": "ETB",
+      "feeConfirmed": false
+    },
+    {
+      "id": "CAT005",
+      "name": "Small Institution",
+      "fee": 5000,
+      "currency": "ETB",
+      "feeConfirmed": false
+    },
+    {
+      "id": "CAT006",
+      "name": "Medium Institution",
+      "fee": 12000,
+      "currency": "ETB",
+      "feeConfirmed": false
+    },
+    {
+      "id": "CAT007",
+      "name": "Large Institution",
+      "fee": 20000,
+      "currency": "ETB",
+      "feeConfirmed": false,
+      "requiresFeeApproval": true
+    },
+    {
+      "id": "CAT008",
+      "name": "Founding Member",
+      "fee": 0,
+      "currency": "ETB",
+      "feeConfirmed": false,
+      "requiresApplicabilityConfirmation": true
+    },
+    {
+      "id": "CAT009",
+      "name": "Honorary Member",
+      "fee": 0,
+      "currency": "ETB",
+      "feeConfirmed": false,
+      "requiresApplicabilityConfirmation": true
+    }
+  ],
+
+  "users": [
+    {
+      "id": "USR001",
+      "fullName": "Abebe Kebede",
+      "email": "abebe.demo@example.com",
+      "phone": "+251911000001",
+      "userType": "Individual",
+      "isDemo": true
+    },
+    {
+      "id": "USR002",
+      "fullName": "Mekdes Alemu",
+      "email": "mekdes.demo@example.com",
+      "phone": "+251911000002",
+      "userType": "Individual",
+      "isDemo": true
+    },
+    {
+      "id": "USR003",
+      "fullName": "Dawit Tesfaye",
+      "email": "dawit.demo@example.com",
+      "phone": "+251911000003",
+      "userType": "Individual",
+      "isDemo": true
+    },
+    {
+      "id": "USR004",
+      "fullName": "Sara Worku",
+      "email": "sara.demo@example.com",
+      "phone": "+251911000004",
+      "userType": "Individual",
+      "isDemo": true
+    },
+    {
+      "id": "USR005",
+      "fullName": "Yonas Bekele",
+      "email": "yonas.demo@example.com",
+      "phone": "+251911000005",
+      "userType": "Individual",
+      "isDemo": true
+    },
+    {
+      "id": "USR006",
+      "fullName": "Hana Girma",
+      "email": "hana.demo@example.com",
+      "phone": "+251911000006",
+      "userType": "Individual",
+      "isDemo": true
+    }
+  ],
+
+  "applications": [
+    {
+      "id": "APP001",
+      "userId": "USR001",
+      "categoryId": "CAT001",
+      "applicantName": "Abebe Kebede",
+      "organizationName": "Abebe Technology",
+      "applicationDate": "2026-01-12",
+      "isDemo": true
+    },
+    {
+      "id": "APP002",
+      "userId": "USR002",
+      "categoryId": "CAT003",
+      "applicantName": "Mekdes Alemu",
+      "organizationName": null,
+      "applicationDate": "2026-02-08",
+      "isDemo": true
+    },
+    {
+      "id": "APP003",
+      "userId": "USR003",
+      "categoryId": "CAT004",
+      "applicantName": "Dawit Tesfaye",
+      "organizationName": null,
+      "applicationDate": "2026-03-15",
+      "isDemo": true
+    },
+    {
+      "id": "APP004",
+      "userId": "USR004",
+      "categoryId": "CAT006",
+      "applicantName": "Sara Worku",
+      "organizationName": "Worku Development Institute",
+      "applicationDate": "2026-04-03",
+      "isDemo": true
+    },
+    {
+      "id": "APP005",
+      "userId": "USR005",
+      "categoryId": "CAT005",
+      "applicantName": "Yonas Bekele",
+      "organizationName": "Bekele Business Center",
+      "applicationDate": "2026-05-10",
+      "isDemo": true
+    },
+    {
+      "id": "APP006",
+      "userId": "USR006",
+      "categoryId": "CAT002",
+      "applicantName": "Hana Girma",
+      "organizationName": "Hana Enterprise",
+      "applicationDate": "2026-06-19",
+      "isDemo": true
+    }
+  ],
+
+  "members": [
+    {
+      "id": "MEM001",
+      "userId": "USR001",
+      "applicationId": "APP001",
+      "memberName": "Abebe Kebede",
+      "membershipCategory": "Early-Stage Enterprise",
+      "isDemo": true
+    },
+    {
+      "id": "MEM002",
+      "userId": "USR002",
+      "applicationId": "APP002",
+      "memberName": "Mekdes Alemu",
+      "membershipCategory": "Student Member",
+      "isDemo": true
+    },
+    {
+      "id": "MEM003",
+      "userId": "USR003",
+      "applicationId": "APP003",
+      "memberName": "Dawit Tesfaye",
+      "membershipCategory": "Individual Member",
+      "isDemo": true
+    },
+    {
+      "id": "MEM004",
+      "userId": "USR004",
+      "applicationId": "APP004",
+      "memberName": "Sara Worku",
+      "membershipCategory": "Medium Institution",
+      "isDemo": true
+    },
+    {
+      "id": "MEM005",
+      "userId": "USR005",
+      "applicationId": "APP005",
+      "memberName": "Yonas Bekele",
+      "membershipCategory": "Small Institution",
+      "isDemo": true
+    },
+    {
+      "id": "MEM006",
+      "userId": "USR006",
+      "applicationId": "APP006",
+      "memberName": "Hana Girma",
+      "membershipCategory": "Established Enterprise",
+      "isDemo": true
+    }
+  ],
+
+  "payments": [
+    {
+      "id": "PAY001",
+      "transactionReference": "SEE-DEMO-2026-001",
+      "applicationId": "APP001",
+      "userId": "USR001",
+      "memberId": "MEM001",
+      "amount": 3000,
+      "currency": "ETB",
+      "paymentMethod": "Bank Transfer",
+      "paymentDate": "2026-01-15",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-01-15T10:30:00+03:00",
+      "isDemo": true
+    },
+    {
+      "id": "PAY002",
+      "transactionReference": "SEE-DEMO-2026-002",
+      "applicationId": "APP002",
+      "userId": "USR002",
+      "memberId": "MEM002",
+      "amount": 800,
+      "currency": "ETB",
+      "paymentMethod": "Mobile Money",
+      "paymentDate": "2026-02-10",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-02-10T11:15:00+03:00",
+      "isDemo": true
+    },
+    {
+      "id": "PAY003",
+      "transactionReference": "SEE-DEMO-2026-003",
+      "applicationId": "APP003",
+      "userId": "USR003",
+      "memberId": "MEM003",
+      "amount": 1000,
+      "currency": "ETB",
+      "paymentMethod": "Bank Transfer",
+      "paymentDate": "2026-03-18",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-03-18T09:20:00+03:00",
+      "isDemo": true
+    },
+    {
+      "id": "PAY004",
+      "transactionReference": "SEE-DEMO-2026-004",
+      "applicationId": "APP003",
+      "userId": "USR003",
+      "memberId": "MEM003",
+      "amount": 1600,
+      "currency": "ETB",
+      "paymentMethod": "Mobile Money",
+      "paymentDate": "2026-03-22",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-03-22T14:45:00+03:00",
+      "isDemo": true
+    },
+    {
+      "id": "PAY005",
+      "transactionReference": "SEE-DEMO-2026-005",
+      "applicationId": "APP004",
+      "userId": "USR004",
+      "memberId": "MEM004",
+      "amount": 6000,
+      "currency": "ETB",
+      "paymentMethod": "Bank Transfer",
+      "paymentDate": "2026-04-07",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-04-07T12:00:00+03:00",
+      "isDemo": true
+    },
+    {
+      "id": "PAY006",
+      "transactionReference": "SEE-DEMO-2026-006",
+      "applicationId": "APP004",
+      "userId": "USR004",
+      "memberId": "MEM004",
+      "amount": 6000,
+      "currency": "ETB",
+      "paymentMethod": "Bank Transfer",
+      "paymentDate": null,
+      "paymentStatus": "UNPAID",
+      "receivedAt": null,
+      "isDemo": true
+    },
+    {
+      "id": "PAY007",
+      "transactionReference": "SEE-DEMO-2026-007",
+      "applicationId": "APP005",
+      "userId": "USR005",
+      "memberId": "MEM005",
+      "amount": 5000,
+      "currency": "ETB",
+      "paymentMethod": "Cash",
+      "paymentDate": "2026-05-13",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-05-13T15:10:00+03:00",
+      "isDemo": true
+    },
+    {
+      "id": "PAY008",
+      "transactionReference": "SEE-DEMO-2026-008",
+      "applicationId": "APP006",
+      "userId": "USR006",
+      "memberId": "MEM006",
+      "amount": 6000,
+      "currency": "ETB",
+      "paymentMethod": "Bank Transfer",
+      "paymentDate": "2026-06-21",
+      "paymentStatus": "RECEIVED",
+      "receivedAt": "2026-06-21T10:05:00+03:00",
+      "isDemo": true
+    }
+  ],
+
+  "expenses": [],
+
+  "financeSettings": {
+    "currency": "ETB",
+    "currencySymbol": "ETB",
+    "revenueCalculation": {
+      "countPaymentWhen": "paymentStatus is RECEIVED and receivedAt is not null",
+      "sumField": "amount",
+      "groupByDateField": "receivedAt",
+      "groupByCategoryThrough": "payment.applicationId -> application.categoryId",
+      "excludeUnpaidPayments": true
+    },
+    "transactionRules": {
+      "multiplePaymentsPerApplication": true,
+      "eachPaymentIsSeparateTransaction": true,
+      "transactionReferenceMustBeUnique": true,
+      "doNotGenerateFakeTransactions": true,
+      "doNotCalculateMembershipExpiryFromPaymentDate": true
+    },
+    "interfaceRules": {
+      "navigation": [
+        "Overview",
+        "Transactions",
+        "Reports"
+      ],
+      "showPaymentStatus": false,
+      "showApplicationStatus": false,
+      "showStatusCards": false,
+      "showStatusFilters": false,
+      "showStatusColumns": false,
+      "showProfilePage": false,
+      "showMemberPaymentsPage": false,
+      "showReceiptsPage": false
+    }
+  }
+}

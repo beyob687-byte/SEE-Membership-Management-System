@@ -3,7 +3,8 @@ export type MembershipCategoryId =
   | "enterprise"
   | "individual"
   | "institutional"
-  | "founding-honorary";
+  | "founding-members"
+  | "honorary-members";
 
 export type MembershipSubcategoryId =
   | "early-stage"

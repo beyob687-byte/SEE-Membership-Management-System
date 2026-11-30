@@ -1,4 +1,5 @@
-.membership-registration[data-membership-category="founding-honorary"] {
+.membership-registration[data-membership-category="founding-members"],
+.membership-registration[data-membership-category="honorary-members"] {
   --see-form-primary: var(--color-teal);
   --see-form-hover: var(--color-accent-hover);
   --see-form-soft: var(--color-background-alt);

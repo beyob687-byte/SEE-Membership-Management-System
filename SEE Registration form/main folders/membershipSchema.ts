@@ -7,7 +7,8 @@ export const membershipSchema = z
       "enterprise",
       "individual",
       "institutional",
-      "founding-honorary",
+      "founding-members",
+      "honorary-members",
     ]),
 
     subcategory: z.enum([
@@ -34,7 +35,8 @@ export const membershipSchema = z
         "large-institution",
       ],
 
-      "founding-honorary": ["founding", "honorary"],
+      "founding-members": ["founding"],
+      "honorary-members": ["honorary"],
     };
 
     if (

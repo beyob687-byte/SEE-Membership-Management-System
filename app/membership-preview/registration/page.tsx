@@ -265,30 +265,30 @@ function RegistrationContent() {
     category === "institutional" &&
     subcategory === "large-institution";
 
-  // Founding and Honorary category
+  // Founding and Honorary memberships are separate categories.
   const isFoundingMember =
-    category === "founding-honorary" &&
+    category === "founding-members" &&
     subcategory === "founding";
 
   const isHonoraryMember =
-    category === "founding-honorary" &&
+    category === "honorary-members" &&
     subcategory === "honorary";
 
   // Membership title
   const membershipTitle = isEarlyStage
-    ? "Early-Stage Enterprises"
+    ? "Early-Stage Enterprise"
     : isEstablished
-      ? "Established Enterprises"
+      ? "Established Enterprise"
       : isStudent
-        ? "Student Membership"
+        ? "Student Member"
         : isIndividualMember
           ? "Individual Member"
           : isSmallInstitution
-            ? "Small Institutional Membership"
+            ? "Small Institution"
             : isMediumInstitution
-              ? "Medium Institutional Membership"
+              ? "Medium Institution"
               : isLargeInstitution
-                ? "Large Institutional Membership"
+                ? "Large Institution"
                 : isFoundingMember
                   ? "Founding Member"
                   : isHonoraryMember

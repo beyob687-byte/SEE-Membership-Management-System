@@ -91,7 +91,9 @@ export default function MembershipSelection() {
                     ? "IM"
                     : category.id === "institutional"
                       ? "IO"
-                      : "FH";
+                      : category.id === "founding-members"
+                        ? "FM"
+                        : "HM";
 
               return (
                 <button
