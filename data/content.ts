@@ -1,8 +1,8 @@
 import { Benefit, ContactInfo, NavLink, Partner, SocialLink, Step } from "@/types";
 
 export const HEADER_NAV_LINKS: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
-  { label: "Profile", href: "/profile" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
 import { BENEFITS } from "@/data/content";
 import { useScrollReveal } from "./useScrollReveal";
 
 export default function Benefits() {
   const [selectedId, setSelectedId] = useState<number>(BENEFITS[0].id);
   const [mobileOpenId, setMobileOpenId] = useState<number | null>(BENEFITS[0].id);
-  const [isFading, setIsFading] = useState(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const { ref: sectionRef, isVisible } = useScrollReveal();
@@ -17,11 +17,7 @@ export default function Benefits() {
 
   const handleSelectBenefit = (id: number) => {
     if (id === selectedId) return;
-    setIsFading(true);
     setSelectedId(id);
-    setTimeout(() => {
-      setIsFading(false);
-    }, 200);
   };
 
   const handleMobileToggle = (id: number) => {
@@ -62,9 +58,12 @@ export default function Benefits() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#007a6e]">
+            Why Join SEE
+          </span>
           <h2
             id="benefits-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight"
+            className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
           >
             Membership Benefits
           </h2>
@@ -73,7 +72,7 @@ export default function Benefits() {
         {/* ============================================================== */}
         {/* DESKTOP LAYOUT (2 Columns: vertical tabs on left, panel on right) */}
         {/* ============================================================== */}
-        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-12 mt-12 items-start">
+        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-12 mt-10 lg:mt-12 items-start">
           {/* Left Column: Vertical List of 9 Benefit Titles */}
           <div
             role="tablist"
@@ -96,42 +95,89 @@ export default function Benefits() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => handleSelectBenefit(benefit.id)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
-                  className={`group text-left px-4 py-3.5 rounded-lg border-l-4 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
+                  className={`group text-left px-4 py-3.5 rounded-xl border-l-4 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] flex items-center justify-between gap-2 cursor-pointer ${
                     isActive
-                      ? "border-[#007a6e] bg-[#f0f8f7] text-[#007a6e] font-bold"
-                      : "border-transparent text-gray-500 hover:text-gray-900 hover:bg-gray-50 font-medium"
+                      ? "border-[#007a6e] bg-[#f0f8f7] text-[#007a6e] font-bold shadow-xs"
+                      : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                   }`}
                 >
                   <span className="text-[15px] leading-snug block">
                     {benefit.id}. {benefit.title}
                   </span>
+                  <svg
+                    className={`w-4 h-4 flex-shrink-0 transition-all duration-200 ${
+                      isActive
+                        ? "opacity-100 translate-x-0 text-[#007a6e]"
+                        : "opacity-0 -translate-x-1 group-hover:opacity-60"
+                    }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="2"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                    />
+                  </svg>
                 </button>
               );
             })}
           </div>
 
-          {/* Right Column: Detail Panel (TEXT ONLY, no icons/illustrations/extra buttons) */}
-          <div className="md:col-span-7 bg-[#f0f8f7]/40 border border-[#007a6e]/15 rounded-2xl p-8 lg:p-12 min-h-[360px] flex flex-col justify-center shadow-sm">
-            <div
-              role="tabpanel"
-              id={`benefit-panel-${selectedBenefit.id}`}
-              aria-labelledby={`benefit-tab-${selectedBenefit.id}`}
-              tabIndex={0}
-              className={`transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-xl ${
-                isFading
-                  ? "opacity-0 translate-y-2"
-                  : "opacity-100 translate-y-0"
-              }`}
-            >
-              <span className="text-xs font-bold uppercase tracking-wider text-[#007a6e]">
-                Benefit #{selectedBenefit.id}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-black mt-2 leading-snug">
-                {selectedBenefit.title}
-              </h3>
-              <p className="mt-5 text-base sm:text-lg text-gray-700 leading-relaxed">
-                {selectedBenefit.description}
-              </p>
+          {/* Right Column: Sticky Detail Panel */}
+          <div className="md:col-span-7 md:sticky md:top-28">
+            <div className="bg-gradient-to-br from-white to-[#f0f8f7] border border-[#007a6e]/20 rounded-2xl p-8 lg:p-11 min-h-[380px] flex flex-col justify-between shadow-sm">
+              <div
+                key={selectedBenefit.id}
+                role="tabpanel"
+                id={`benefit-panel-${selectedBenefit.id}`}
+                aria-labelledby={`benefit-tab-${selectedBenefit.id}`}
+                tabIndex={0}
+                className="benefit-panel-enter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-xl"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-[#007a6e]/10 text-[#007a6e]">
+                    Benefit #{selectedBenefit.id} of {BENEFITS.length}
+                  </span>
+
+                  {/* Progress Dots */}
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    {BENEFITS.map((b) => (
+                      <span
+                        key={b.id}
+                        className={`h-1.5 rounded-full transition-all duration-200 ${
+                          b.id === selectedBenefit.id
+                            ? "w-5 bg-[#007a6e]"
+                            : "w-1.5 bg-[#007a6e]/20"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-5 leading-snug">
+                  {selectedBenefit.title}
+                </h3>
+
+                <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                  {selectedBenefit.description}
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-[#007a6e]/15 flex items-center justify-between gap-4">
+                <span className="text-xs text-slate-500">
+                  Included across SEE membership pathways
+                </span>
+                <Link
+                  href="/register"
+                  className="text-xs font-bold text-[#007a6e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                >
+                  Apply for Membership →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -145,7 +191,7 @@ export default function Benefits() {
             return (
               <div
                 key={benefit.id}
-                className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm transition-colors duration-150"
+                className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs transition-colors duration-150"
               >
                 <button
                   type="button"
@@ -153,7 +199,7 @@ export default function Benefits() {
                   aria-expanded={isOpen}
                   aria-controls={`mobile-panel-${benefit.id}`}
                   className={`w-full flex items-center justify-between text-left px-5 py-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
-                    isOpen ? "bg-[#f0f8f7] text-[#007a6e]" : "text-gray-900"
+                    isOpen ? "bg-[#f0f8f7] text-[#007a6e]" : "text-slate-900"
                   }`}
                 >
                   <span
@@ -166,7 +212,7 @@ export default function Benefits() {
                   {/* Rotating chevron */}
                   <svg
                     className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ease-out ${
-                      isOpen ? "rotate-180 text-[#007a6e]" : "text-gray-400"
+                      isOpen ? "rotate-180 text-[#007a6e]" : "text-slate-400"
                     }`}
                     fill="none"
                     viewBox="0 0 24 24"
@@ -192,7 +238,7 @@ export default function Benefits() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-5 pb-5 pt-2 text-sm sm:text-base text-gray-700 leading-relaxed border-t border-gray-100/80 bg-white">
+                    <div className="px-5 pb-5 pt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
                       {benefit.description}
                     </div>
                   </div>

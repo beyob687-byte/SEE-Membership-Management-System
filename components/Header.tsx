@@ -2,8 +2,166 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { HEADER_NAV_LINKS } from "@/data/content";
+
+function isPathActive(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  return href === "/"
+    ? pathname === "/"
+    : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function DesktopNavLinks({ pathname }: { pathname: string | null }) {
+  return (
+    <nav
+      className="hidden md:flex items-center space-x-7 lg:space-x-8"
+      aria-label="Main Navigation"
+    >
+      {HEADER_NAV_LINKS.map((link) => {
+        const active = isPathActive(pathname, link.href);
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            className={`relative py-1.5 text-[15px] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 rounded-md px-1 ${
+              active
+                ? "text-[#007a6e] font-semibold"
+                : "text-slate-700 hover:text-[#007a6e] font-medium"
+            }`}
+          >
+            {link.label}
+            {active && (
+              <span
+                aria-hidden="true"
+                className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#007a6e]"
+              />
+            )}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function DesktopNavWithPathname() {
+  const pathname = usePathname();
+  return <DesktopNavLinks pathname={pathname} />;
+}
+
+function ProfileIconButton({ pathname }: { pathname: string | null }) {
+  const active = isPathActive(pathname, "/profile");
+  return (
+    <Link
+      href="/profile"
+      aria-label="Member Profile"
+      title="Profile"
+      aria-current={active ? "page" : undefined}
+      className={`hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
+        active
+          ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
+          : "border-slate-200 bg-white text-slate-600 hover:text-[#007a6e] hover:border-[#007a6e]/35 hover:bg-[#f0f8f7]/70"
+      }`}
+    >
+      <svg
+        className="w-5 h-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth="1.8"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+        />
+      </svg>
+    </Link>
+  );
+}
+
+function ProfileIconWithPathname() {
+  const pathname = usePathname();
+  return <ProfileIconButton pathname={pathname} />;
+}
+
+function MobileNavLinks({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string | null;
+  onNavigate: () => void;
+}) {
+  const profileActive = isPathActive(pathname, "/profile");
+
+  return (
+    <nav className="px-4 space-y-1" aria-label="Mobile Navigation">
+      {HEADER_NAV_LINKS.map((link) => {
+        const active = isPathActive(pathname, link.href);
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={onNavigate}
+            aria-current={active ? "page" : undefined}
+            className={`block px-3.5 py-2.5 rounded-xl text-base transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
+              active
+                ? "bg-[#f0f8f7] text-[#007a6e] font-semibold"
+                : "text-slate-800 font-medium hover:text-[#007a6e] hover:bg-[#007a6e]/5"
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+
+      <div className="pt-2 mt-2 border-t border-slate-100 flex items-center gap-2">
+        <Link
+          href="/profile"
+          onClick={onNavigate}
+          aria-current={profileActive ? "page" : undefined}
+          className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
+            profileActive
+              ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
+              : "border-slate-200 text-slate-700 hover:text-[#007a6e]"
+          }`}
+        >
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth="1.8"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+          Profile
+        </Link>
+
+        <Link
+          href="/register"
+          onClick={onNavigate}
+          className="btn-primary flex-1 text-sm py-2.5 px-4 rounded-xl"
+        >
+          Register Now
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
+function MobileNavWithPathname({ onNavigate }: { onNavigate: () => void }) {
+  const pathname = usePathname();
+  return <MobileNavLinks pathname={pathname} onNavigate={onNavigate} />;
+}
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,11 +170,7 @@ export default function Header() {
   // Scroll detection for soft shadow and stronger border
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 10);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -37,54 +191,56 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white transition-all duration-200 ease-out ${
+      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-all duration-200 ease-out ${
         isScrolled
-          ? "border-b border-gray-200 shadow-sm"
-          : "border-b border-gray-100 shadow-none"
+          ? "border-b border-slate-200 shadow-sm"
+          : "border-b border-slate-200/70 shadow-none"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Left: Site Logo */}
+        <div className="flex items-center justify-between h-18 sm:h-20 gap-4">
+          {/* Left: Official SEE Logo with "SOCIAL ENTERPRISE ETHIOPIA" text */}
           <div className="flex-shrink-0 flex items-center">
             <Link
               href="/"
-              className="flex items-center rounded-lg p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-98"
+              className="flex items-center rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
               aria-label="Social Enterprise Ethiopia home"
             >
               <Image
                 src="/logo.png"
                 alt="Social Enterprise Ethiopia Logo"
-                width={220}
-                height={55}
+                width={240}
+                height={60}
                 priority
-                className="h-11 w-auto object-contain"
+                className="h-10 sm:h-11 w-auto object-contain"
               />
             </Link>
           </div>
 
-          {/* Middle: Desktop Nav Links (in one row) */}
-          <nav
-            className="hidden md:flex items-center space-x-8"
-            aria-label="Main Navigation"
-          >
-            {HEADER_NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[15px] font-medium text-gray-900 hover:text-[#007a6e] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 rounded-md px-2 py-1"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Center: Desktop Nav Links (Home, Events, About, Contact) */}
+          <Suspense fallback={<DesktopNavLinks pathname={null} />}>
+            <DesktopNavWithPathname />
+          </Suspense>
 
-          {/* Right: Register Now button + Mobile menu toggle */}
-          <div className="flex items-center space-x-3">
-            {/* "Register Now" button stays visible on both desktop and mobile */}
+          {/* Right: Profile Icon + Login Button + Register Now + Mobile Toggle */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Temporary Profile icon link (ready to be auth-gated later) */}
+            <Suspense fallback={<ProfileIconButton pathname={null} />}>
+              <ProfileIconWithPathname />
+            </Suspense>
+
+            {/* Login Button */}
+            <button
+              type="button"
+              className="btn-outline text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-[10px] cursor-pointer"
+            >
+              Login
+            </button>
+
+            {/* Register Now CTA */}
             <Link
               href="/register"
-              className="btn-primary text-sm sm:text-[15px] px-4 sm:px-5 py-2.5 rounded-lg shadow-sm"
+              className="hidden sm:inline-flex btn-primary text-sm px-4 sm:px-5 py-2.5 rounded-[10px] shadow-sm"
             >
               Register Now
             </Link>
@@ -96,7 +252,7 @@ export default function Header() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2"
+              className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2"
             >
               <span className="sr-only">Toggle navigation menu</span>
               <svg
@@ -126,25 +282,25 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile navigation menu: slides / fades smoothly */}
+      {/* Mobile navigation menu */}
       <div
         id="mobile-navigation"
-        className={`md:hidden overflow-hidden transition-all duration-200 ease-out border-b border-gray-100 bg-white ${
-          mobileMenuOpen ? "max-h-80 opacity-100 py-3" : "max-h-0 opacity-0 py-0 pointer-events-none"
+        className={`md:hidden overflow-hidden transition-all duration-200 ease-out border-b border-slate-100 bg-white ${
+          mobileMenuOpen
+            ? "max-h-96 opacity-100 py-3"
+            : "max-h-0 opacity-0 py-0 pointer-events-none"
         }`}
       >
-        <nav className="px-4 space-y-1" aria-label="Mobile Navigation">
-          {HEADER_NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-gray-900 hover:text-[#007a6e] hover:bg-[#007a6e]/5 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e]"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <Suspense
+          fallback={
+            <MobileNavLinks
+              pathname={null}
+              onNavigate={() => setMobileMenuOpen(false)}
+            />
+          }
+        >
+          <MobileNavWithPathname onNavigate={() => setMobileMenuOpen(false)} />
+        </Suspense>
       </div>
     </header>
   );
