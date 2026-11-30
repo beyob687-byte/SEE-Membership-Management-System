@@ -16,7 +16,7 @@ function isPathActive(pathname: string | null, href: string): boolean {
 function DesktopNavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav
-      className="hidden md:flex items-center space-x-7 lg:space-x-8"
+      className="hidden md:flex items-center space-x-4 lg:space-x-8"
       aria-label="Main Navigation"
     >
       {HEADER_NAV_LINKS.map((link) => {
@@ -198,22 +198,30 @@ export default function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 sm:h-20 gap-4">
-          {/* Left: Official SEE Logo with "SOCIAL ENTERPRISE ETHIOPIA" text */}
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
+          {/* Left: Official SEE Emblem (/images/logo.webp) + "Social Enterprise ETHIOPIA" */}
           <div className="flex-shrink-0 flex items-center">
             <Link
               href="/"
-              className="flex items-center rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 sm:gap-2.5 rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
               aria-label="Social Enterprise Ethiopia home"
             >
               <Image
-                src="/logo.png"
-                alt="Social Enterprise Ethiopia Logo"
-                width={240}
-                height={60}
+                src="/images/logo.webp"
+                alt="Social Enterprise Ethiopia Emblem"
+                width={44}
+                height={44}
                 priority
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-8 w-8 sm:h-10 sm:w-10 object-contain flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105"
               />
+              <div className="flex flex-col leading-none">
+                <span className="text-[13.5px] sm:text-[16px] font-extrabold tracking-tight text-[#16324f] whitespace-nowrap">
+                  Social Enterprise
+                </span>
+                <span className="text-[9.5px] sm:text-[11px] font-bold tracking-[0.22em] text-[#007a6e] uppercase mt-0.5 whitespace-nowrap">
+                  Ethiopia
+                </span>
+              </div>
             </Link>
           </div>
 
@@ -223,7 +231,7 @@ export default function Header() {
           </Suspense>
 
           {/* Right: Profile Icon + Login Button + Register Now + Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
             {/* Temporary Profile icon link (ready to be auth-gated later) */}
             <Suspense fallback={<ProfileIconButton pathname={null} />}>
               <ProfileIconWithPathname />
@@ -232,7 +240,7 @@ export default function Header() {
             {/* Login Button */}
             <button
               type="button"
-              className="btn-outline text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-[10px] cursor-pointer"
+              className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
             >
               Login
             </button>
@@ -240,7 +248,7 @@ export default function Header() {
             {/* Register Now CTA */}
             <Link
               href="/register"
-              className="hidden sm:inline-flex btn-primary text-sm px-4 sm:px-5 py-2.5 rounded-[10px] shadow-sm"
+              className="hidden sm:inline-flex btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
             >
               Register Now
             </Link>
