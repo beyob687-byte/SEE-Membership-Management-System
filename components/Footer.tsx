@@ -12,20 +12,25 @@ export default function Footer() {
           <div className="flex flex-col">
             <Link
               href="/"
-              className="inline-flex items-center space-x-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-lg p-1 -m-1"
+              className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-lg p-1 -m-1"
               aria-label="Social Enterprise Ethiopia home"
             >
-              <div className="bg-white rounded-lg p-1.5 shadow-sm inline-flex items-center justify-center">
+              <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
                 <Image
-                  src="/logo.png"
-                  alt="Social Enterprise Ethiopia Logo"
-                  width={150}
-                  height={38}
-                  className="h-7 w-auto object-contain"
+                  src="/images/logo.webp"
+                  alt="Social Enterprise Ethiopia Emblem"
+                  width={44}
+                  height={44}
+                  className="h-full w-full object-contain"
                 />
-              </div>
-              <span className="font-bold text-lg tracking-tight text-white group-hover:text-gray-100 transition-colors">
-                Social Enterprise Ethiopia
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="text-[14px] sm:text-[16px] font-extrabold tracking-[0.005em] text-white group-hover:text-gray-100 transition-colors whitespace-nowrap">
+                  Social Enterprise
+                </span>
+                <span className="mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#72c8bd] whitespace-nowrap">
+                  Ethiopia
+                </span>
               </span>
             </Link>
 

@@ -215,10 +215,10 @@ export default function Header() {
                 className="h-8 w-8 sm:h-10 sm:w-10 object-contain flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105"
               />
               <div className="flex flex-col leading-none">
-                <span className="text-[13.5px] sm:text-[16px] font-extrabold tracking-tight text-[#16324f] whitespace-nowrap">
+                <span className="text-[14px] sm:text-[17px] font-extrabold tracking-[0.005em] text-[#16324f] whitespace-nowrap">
                   Social Enterprise
                 </span>
-                <span className="text-[9.5px] sm:text-[11px] font-bold tracking-[0.22em] text-[#007a6e] uppercase mt-0.5 whitespace-nowrap">
+                <span className="text-[10px] sm:text-[11.5px] font-bold tracking-[0.22em] text-[#007a6e] uppercase mt-0.5 whitespace-nowrap">
                   Ethiopia
                 </span>
               </div>
