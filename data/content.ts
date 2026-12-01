@@ -20,19 +20,19 @@ export const PARTNERS: Partner[] = [
     id: 1,
     name: "Reach for Change",
     alt: "Reach for Change",
-    logoUrl: "/partners/partner-1.png",
+    logoUrl: "/partners/reachForChange.png",
   },
   {
     id: 2,
     name: "Rohobot",
     alt: "Rohobot",
-    logoUrl: "/partners/partner-2.png",
+    logoUrl: "/partners/rhobot.png",
   },
   {
     id: 3,
     name: "Schwab Foundation for Social Entrepreneurship",
     alt: "Schwab Foundation for Social Entrepreneurship",
-    logoUrl: "/partners/partner-3.png",
+    logoUrl: "/partners/Schwab Foundation for Social Entrepreneurship.png",
   },
   {
     id: 4,
@@ -44,7 +44,7 @@ export const PARTNERS: Partner[] = [
     id: 5,
     name: "Temsalet Kitchen",
     alt: "Temsalet Kitchen",
-    logoUrl: "/partners/partner-5.png",
+    logoUrl: "/partners/Temsalet Kitchen.png",
   },
   {
     id: 6,
@@ -136,11 +136,11 @@ export const HOW_IT_WORKS_STEPS: Step[] = [
 ];
 
 export const FOOTER_SOCIALS: SocialLink[] = [
-  { label: "Facebook", href: "#", ariaLabel: "Follow Social Enterprise Ethiopia on Facebook" },
-  { label: "X (Twitter)", href: "#", ariaLabel: "Follow Social Enterprise Ethiopia on X (Twitter)" },
-  { label: "Instagram", href: "#", ariaLabel: "Follow Social Enterprise Ethiopia on Instagram" },
-  { label: "LinkedIn", href: "#", ariaLabel: "Connect with Social Enterprise Ethiopia on LinkedIn" },
-  { label: "Telegram", href: "#", ariaLabel: "Join Social Enterprise Ethiopia on Telegram" },
+  { label: "Facebook", href: "https://web.facebook.com/SocEntEth/?_rdc=1&_rdr#", ariaLabel: "Follow Social Enterprise Ethiopia on Facebook" },
+  { label: "X (Twitter)", href: "https://twitter.com/SocEntEth", ariaLabel: "Follow Social Enterprise Ethiopia on X (Twitter)" },
+  { label: "Instagram", href: "https://www.instagram.com/social_enterprise_ethiopia?dmpr=MWt5Nm4zajZhc3J0eg==", ariaLabel: "Follow Social Enterprise Ethiopia on Instagram" },
+  { label: "LinkedIn", href: "https://et.linkedin.com/company/social-enterprise-ethiopia", ariaLabel: "Connect with Social Enterprise Ethiopia on LinkedIn" },
+  { label: "Telegram", href: "https://t.me/seethiopia", ariaLabel: "Join Social Enterprise Ethiopia on Telegram" },
 ];
 
 export const CONTACT_INFO: ContactInfo = {
