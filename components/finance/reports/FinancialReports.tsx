@@ -53,10 +53,10 @@ interface FinancialReportsProps {
 }
 
 const paymentMethodColors: Record<string, string> = {
-  "Bank Transfer": "#42B883",
-  Cash: "#E6A23C",
-  "Mobile Money": "#5797E8",
-  Other: "#AE86E8",
+  "Bank Transfer": "#187F72",
+  Cash: "#70A394",
+  "Mobile Money": "#3E8F80",
+  Other: "#A8BCB5",
 };
 
 export default function FinancialReports({
@@ -326,14 +326,14 @@ export default function FinancialReports({
                   margin={{ top: 12, right: 12, left: 8, bottom: 8 }}
                 >
                   <CartesianGrid
-                    stroke="#2b3930"
+                    stroke="#E1E8E4"
                     strokeDasharray="4 4"
                     vertical={false}
                   />
                   <XAxis
                     dataKey="month"
                     tickFormatter={formatMonth}
-                    tick={{ fontSize: 12, fill: "#98a69d" }}
+                    tick={{ fontSize: 12, fill: "#66736B" }}
                     tickLine={false}
                     axisLine={false}
                     minTickGap={12}
@@ -341,7 +341,7 @@ export default function FinancialReports({
                   <YAxis
                     width={100}
                     tickFormatter={(value: number) => formatCurrency(value)}
-                    tick={{ fontSize: 11, fill: "#98a69d" }}
+                    tick={{ fontSize: 11, fill: "#66736B" }}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -349,7 +349,7 @@ export default function FinancialReports({
                   <Bar
                     dataKey="revenue"
                     name="Collected"
-                    fill="#45b879"
+                    fill="#187F72"
                     radius={[5, 5, 0, 0]}
                   />
                 </BarChart>
@@ -372,14 +372,14 @@ export default function FinancialReports({
                   margin={{ top: 12, right: 14, left: 8, bottom: 8 }}
                 >
                   <CartesianGrid
-                    stroke="#2b3930"
+                    stroke="#E1E8E4"
                     strokeDasharray="4 4"
                     vertical={false}
                   />
                   <XAxis
                     dataKey="month"
                     tickFormatter={formatMonth}
-                    tick={{ fontSize: 12, fill: "#98a69d" }}
+                    tick={{ fontSize: 12, fill: "#66736B" }}
                     tickLine={false}
                     axisLine={false}
                     minTickGap={12}
@@ -387,32 +387,32 @@ export default function FinancialReports({
                   <YAxis
                     width={100}
                     tickFormatter={(value: number) => formatCurrency(value)}
-                    tick={{ fontSize: 11, fill: "#98a69d" }}
+                    tick={{ fontSize: 11, fill: "#66736B" }}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip content={renderReportTooltip} />
                   <Legend
-                    wrapperStyle={{ color: "#98a69d", fontSize: 12 }}
+                    wrapperStyle={{ color: "#66736B", fontSize: 12 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="monthlyCollected"
                     name="Monthly Collected"
-                    stroke="#45b879"
+                    stroke="#187F72"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "#45b879" }}
-                    activeDot={{ r: 5, fill: "#67d497" }}
+                    dot={{ r: 3, fill: "#187F72" }}
+                    activeDot={{ r: 5, fill: "#12695F" }}
                   />
                   <Line
                     type="monotone"
                     dataKey="cumulativeCollected"
                     name="Cumulative Collected"
-                    stroke="#a8e6c1"
+                    stroke="#70A394"
                     strokeWidth={2.5}
                     strokeDasharray="5 4"
-                    dot={{ r: 3, fill: "#a8e6c1" }}
-                    activeDot={{ r: 5, fill: "#f4f7f5" }}
+                    dot={{ r: 3, fill: "#70A394" }}
+                    activeDot={{ r: 5, fill: "#FFFFFF" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -435,14 +435,14 @@ export default function FinancialReports({
                   margin={{ top: 8, right: 18, left: 8, bottom: 8 }}
                 >
                   <CartesianGrid
-                    stroke="#2b3930"
+                    stroke="#E1E8E4"
                     strokeDasharray="4 4"
                     horizontal={false}
                   />
                   <XAxis
                     type="number"
                     tickFormatter={(value: number) => formatCurrency(value)}
-                    tick={{ fontSize: 11, fill: "#98a69d" }}
+                    tick={{ fontSize: 11, fill: "#66736B" }}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -450,7 +450,7 @@ export default function FinancialReports({
                     type="category"
                     dataKey="categoryName"
                     width={180}
-                    tick={{ fontSize: 11, fill: "#98a69d" }}
+                    tick={{ fontSize: 11, fill: "#66736B" }}
                     tickLine={false}
                     axisLine={false}
                   />
@@ -458,7 +458,7 @@ export default function FinancialReports({
                   <Bar
                     dataKey="totalCollected"
                     name="Collected"
-                    fill="#45b879"
+                    fill="#187F72"
                     radius={[0, 5, 5, 0]}
                   />
                 </BarChart>
@@ -488,7 +488,7 @@ export default function FinancialReports({
                       innerRadius="48%"
                       outerRadius="78%"
                       paddingAngle={3}
-                      stroke="#1b2620"
+                      stroke="#FFFFFF"
                       strokeWidth={2}
                     >
                       {paymentMethodSummary.map((item) => (

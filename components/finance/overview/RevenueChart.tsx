@@ -95,30 +95,30 @@ export default function RevenueChart({ data }: RevenueChartProps) {
                 >
                   <stop
                     offset="0%"
-                    stopColor="#45b879"
-                    stopOpacity={0.28}
+                    stopColor="#187F72"
+                    stopOpacity={0.22}
                   />
 
                   <stop
                     offset="100%"
-                    stopColor="#45b879"
+                    stopColor="#187F72"
                     stopOpacity={0.01}
                   />
                 </linearGradient>
               </defs>
 
               <CartesianGrid
-                stroke="#2b3930"
+                stroke="#E1E8E4"
                 strokeDasharray="4 4"
                 vertical={false}
               />
 
               <XAxis
                 dataKey="month"
-                stroke="#98a69d"
+                stroke="#66736B"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 12, fill: "#98a69d" }}
+                tick={{ fontSize: 12, fill: "#66736B" }}
                 tickFormatter={formatMonth}
                 tickMargin={12}
                 minTickGap={12}
@@ -126,10 +126,10 @@ export default function RevenueChart({ data }: RevenueChartProps) {
 
               <YAxis
                 width={108}
-                stroke="#98a69d"
+                stroke="#66736B"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 11, fill: "#98a69d" }}
+                tick={{ fontSize: 11, fill: "#66736B" }}
                 tickFormatter={(value: number) =>
                   formatCurrency(value)
                 }
@@ -137,7 +137,7 @@ export default function RevenueChart({ data }: RevenueChartProps) {
 
               <Tooltip
                 cursor={{
-                  stroke: "#607267",
+                  stroke: "#66736B",
                   strokeDasharray: "4 4",
                 }}
                 content={renderRevenueTooltip}
@@ -147,20 +147,20 @@ export default function RevenueChart({ data }: RevenueChartProps) {
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue"
-                stroke="#45b879"
+                stroke="#187F72"
                 strokeWidth={3}
                 fill="url(#financeRevenueGradient)"
                 fillOpacity={1}
                 activeDot={{
                   r: 6,
-                  fill: "#67d497",
-                  stroke: "#f4f7f5",
+                  fill: "#12695F",
+                  stroke: "#FFFFFF",
                   strokeWidth: 2,
                 }}
                 dot={{
                   r: 3,
-                  fill: "#45b879",
-                  stroke: "#1b2620",
+                  fill: "#187F72",
+                  stroke: "#FFFFFF",
                   strokeWidth: 1,
                 }}
               />
