@@ -7,7 +7,7 @@ export async function GET() {
     const { data, error } = await supabase
         .from("payments")
         .select("application(user_id,full_name, membership_types(category,subcategory))")
-        .order("id")
+
 
     if (error) {
         return NextResponse.json({ error: error.message }, {
