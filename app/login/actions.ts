@@ -15,34 +15,31 @@ export async function loginByEmail(email: string): Promise<EmailLoginResult> {
 
   try {
     const supabase = createAdminClient();
-    const perPage = 1000;
+    const { data: application, error } = await supabase
+      .from("applications")
+      .select("user_id")
+      .eq("email", parsed.data.email)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
 
-    for (let page = 1; ; page += 1) {
-      const { data, error } = await supabase.auth.admin.listUsers({ page, perPage });
-      if (error) {
-        return { success: false, message: "Could not look up the Supabase account." };
-      }
-
-      const user = data.users.find(
-        (candidate) => candidate.email?.toLowerCase() === parsed.data.email.toLowerCase()
-      );
-
-      if (user) {
-        const cookieStore = await cookies();
-        cookieStore.set(EMAIL_LOGIN_COOKIE, user.id, {
-          httpOnly: true,
-          sameSite: "lax",
-          secure: process.env.NODE_ENV === "production",
-          path: "/",
-          maxAge: 60 * 60 * 24,
-        });
-        return { success: true };
-      }
-
-      if (data.users.length < perPage) break;
+    if (error) {
+      return { success: false, message: "Could not look up the profile." };
     }
 
-    return { success: false, message: "No existing Supabase account uses that email." };
+    if (!application?.user_id) {
+      return { success: false, message: "No profile is linked to that email." };
+    }
+
+    const cookieStore = await cookies();
+    cookieStore.set(EMAIL_LOGIN_COOKIE, application.user_id, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24,
+    });
+    return { success: true };
   } catch {
     return { success: false, message: "Could not sign in. Please try again." };
   }

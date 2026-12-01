@@ -38,19 +38,17 @@ export default async function ProfilePage() {
   if (!userId) redirect(ROUTES.LOGIN);
 
   const supabase = createAdminClient();
-  const { data: { user }, error: authError } = await supabase.auth.admin.getUserById(userId);
-  if (authError || !user) redirect(ROUTES.LOGIN);
 
   const [{ data: accountProfile, error: profileError }, { data: applications, error: applicationsError }] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, full_name")
-      .eq("id", user.id)
+      .eq("id", userId)
       .maybeSingle(),
     supabase
       .from("applications")
       .select("id, status, full_name, email, phone, national_id, details, created_at, membership_types(category, subcategory, title, annual_fee, currency, fee_note)")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("created_at", { ascending: false }),
   ]);
 
@@ -78,7 +76,8 @@ export default async function ProfilePage() {
         .in("payment_id", paymentIds)
     : { data: [], error: null };
 
-  const displayName = accountProfile?.full_name || application?.full_name || user.email || "SEE member";
+  const displayName = accountProfile?.full_name || application?.full_name || "SEE member";
+  const displayEmail = application?.email || "—";
   const details = application?.details && typeof application.details === "object"
     ? Object.entries(application.details as Record<string, unknown>)
         .map(([key, value]) => [key, displayValue(value)] as const)
@@ -95,7 +94,7 @@ export default async function ProfilePage() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#007a6e]">SEE member account</p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#16324f] sm:text-3xl">{displayName}</h1>
-            <p className="mt-1 text-sm text-slate-600">{user.email}</p>
+            <p className="mt-1 text-sm text-slate-600">{displayEmail}</p>
           </div>
           <form action={signOut}>
             <button type="submit" className="btn-outline rounded-xl px-4 py-2.5 text-sm">Sign out</button>
@@ -113,7 +112,7 @@ export default async function ProfilePage() {
             <h2 className="text-lg font-bold text-[#16324f]">Account</h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div className="flex justify-between gap-4"><dt className="text-slate-500">Name</dt><dd className="text-right font-medium text-slate-900">{displayName}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-slate-500">Email</dt><dd className="break-all text-right font-medium text-slate-900">{user.email}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-slate-500">Email</dt><dd className="break-all text-right font-medium text-slate-900">{displayEmail}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-slate-500">Phone</dt><dd className="text-right font-medium text-slate-900">{application?.phone || "—"}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-slate-500">National ID</dt><dd className="text-right font-medium text-slate-900">{application?.national_id || "—"}</dd></div>
             </dl>
