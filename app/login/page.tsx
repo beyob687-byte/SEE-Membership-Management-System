@@ -3,13 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "@/components/LoginForm";
 import { ROUTES } from "@/lib/routes";
+import { createClient } from "@/app/utils/supabase/server";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Member Sign In | Social Enterprise Ethiopia",
   description: "Sign in to your Social Enterprise Ethiopia member account.",
 };
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) redirect(ROUTES.PROFILE);
+
   return (
     <main className="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_85%_10%,rgba(0,122,110,0.09),transparent_68%),#f8fafc] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full border border-[#16324f]/[0.06] sm:h-96 sm:w-96" />
@@ -34,7 +40,7 @@ export default function LoginPage() {
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#72c8bd]">Member portal</span>
               <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight xl:text-4xl">Stay connected to your impact.</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
-                Access to member services, applications, and certificates will be available here as the portal is completed.
+                Sign in with the email address already connected to your SEE account.
               </p>
               <div className="mt-8 flex items-center gap-3 text-xs font-semibold text-white/70">
                 <span className="h-px w-8 bg-[#72c8bd]" />
