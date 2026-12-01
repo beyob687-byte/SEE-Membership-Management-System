@@ -239,12 +239,12 @@ export default function Header() {
             </Suspense>
 
             {/* Login Button */}
-            <button
-              type="button"
+            <Link
+              href={ROUTES.LOGIN}
               className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
             >
               Login
-            </button>
+            </Link>
 
             {/* Register Now CTA */}
             <Link
