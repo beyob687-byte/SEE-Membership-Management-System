@@ -1,12 +1,14 @@
+import ProfileDashboard from "@/components/profile/ProfileDashboard";
+import { getInitialMemberProfile } from "@/lib/profile";
+
 export default function ProfilePage() {
+  // TODO: Gate this page with authentication/authorization and load the
+  // signed-in member's profile bundle from Supabase once auth & DB are wired.
+  const initialProfile = getInitialMemberProfile();
+
   return (
-    <main className="min-h-[60vh] max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-      <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
-        Profile
-      </h1>
-      <p className="mt-4 text-lg text-gray-600">
-        Member enterprise profile, status, and membership records.
-      </p>
+    <main className="min-h-[75vh] bg-slate-50/70">
+      <ProfileDashboard initialProfile={initialProfile} />
     </main>
   );
 }
