@@ -3,19 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "@/components/LoginForm";
 import { ROUTES } from "@/lib/routes";
-import { createClient } from "@/app/utils/supabase/server";
-import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Member Sign In | Social Enterprise Ethiopia",
   description: "Sign in to your Social Enterprise Ethiopia member account.",
 };
 
-export default async function LoginPage() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (user) redirect(ROUTES.PROFILE);
-
+export default function LoginPage() {
   return (
     <main className="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_85%_10%,rgba(0,122,110,0.09),transparent_68%),#f8fafc] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full border border-[#16324f]/[0.06] sm:h-96 sm:w-96" />

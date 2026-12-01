@@ -1,9 +1,11 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/app/utils/supabase/server";
+import { cookies } from "next/headers";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { EMAIL_LOGIN_COOKIE } from "@/lib/email-login";
 import { ROUTES } from "@/lib/routes";
 import { signOut } from "./actions";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 function displayValue(value: unknown): string {
   if (typeof value === "string") return value;
@@ -31,9 +33,12 @@ function formatDate(value: string | null | undefined): string {
 }
 
 export default async function ProfilePage() {
-  const supabase = await createClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const cookieStore = await cookies();
+  const userId = cookieStore.get(EMAIL_LOGIN_COOKIE)?.value;
+  if (!userId) redirect(ROUTES.LOGIN);
 
+  const supabase = createAdminClient();
+  const { data: { user }, error: authError } = await supabase.auth.admin.getUserById(userId);
   if (authError || !user) redirect(ROUTES.LOGIN);
 
   const [{ data: accountProfile, error: profileError }, { data: applications, error: applicationsError }] = await Promise.all([

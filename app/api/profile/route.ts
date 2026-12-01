@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
-import { createClient } from "../../utils/supabase/server";
+import { cookies } from "next/headers";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { EMAIL_LOGIN_COOKIE } from "@/lib/email-login";
 
 
 export async function GET() {
-    const supabase = await createClient();
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    const userId = (await cookies()).get(EMAIL_LOGIN_COOKIE)?.value;
+    if (!userId) {
+        return NextResponse.json(
+            { error: "Unauthorized" },
+            { status: 401, headers: { "Cache-Control": "private, no-store" } }
+        );
+    }
 
+    const supabase = createAdminClient();
+    const { data: { user }, error: authError } = await supabase.auth.admin.getUserById(userId);
     if (authError || !user) {
         return NextResponse.json(
             { error: "Unauthorized" },

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { loginSchema, type LoginValues } from "@/lib/login-schema";
 import { ROUTES } from "@/lib/routes";
-import { createClient } from "@/app/utils/supabase/client";
+import { loginByEmail } from "@/app/login/actions";
 
 type LoginField = keyof LoginValues;
 
@@ -40,22 +40,14 @@ export default function LoginForm() {
     setErrors({});
     setSubmitting(true);
     try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithOtp({
-        email: result.data.email,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(ROUTES.PROFILE)}`,
-        },
-      });
-
-      setNotice(
-        error
-          ? "We could not start sign-in. Check the email address and try again, or contact SEE for help."
-          : "If this email belongs to an existing account, a sign-in link has been sent. Open it to continue."
-      );
+      const loginResult = await loginByEmail(result.data.email);
+      if (loginResult.success) {
+        window.location.assign(ROUTES.PROFILE);
+      } else {
+        setNotice(loginResult.message);
+      }
     } catch {
-      setNotice("We could not start sign-in. Try again, or contact SEE for help.");
+      setNotice("Could not sign in. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -67,7 +59,7 @@ export default function LoginForm() {
         <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#007a6e]">Member access</span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#16324f] sm:text-4xl">Welcome back</h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-          Enter the email address on your existing SEE account. We’ll send a secure sign-in link.
+          Enter the email address on your existing SEE account to open your profile.
         </p>
       </div>
 
@@ -100,7 +92,7 @@ export default function LoginForm() {
         )}
 
         <button type="submit" disabled={submitting} className="btn-primary min-h-12 w-full rounded-xl px-5 py-3 text-sm shadow-sm focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70">
-          {submitting ? "Sending link..." : "Email me a sign-in link"}
+          {submitting ? "Signing in..." : "Sign in"}
           <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12h15m-6-6 6 6-6 6" />
           </svg>
