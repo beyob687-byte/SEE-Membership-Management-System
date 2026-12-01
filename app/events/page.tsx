@@ -1,9 +1,9 @@
 "use client";
 
 import useSWR from "swr";
-import { fetcher } from "@/lib/fecter";
-import { normalizeEventsResponse, sortEventsByDateAsc } from "@/lib/event-utils";
-import EventsGrid from "@/components/events/EventsGrid";
+import { fetcher } from "../../lib/fetcher";
+import { normalizeEventsResponse, sortEventsByDateAsc } from "../../lib/event-utils";
+import EventsGrid from "../../components/events/EventsGrid";
 
 export default function EventsPage() {
   const { data, error, isLoading, mutate } = useSWR("/api/events", fetcher);

@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { EventItem } from "@/types/event";
-import { formatEventDate, getEventInitials, getOrganizationName } from "@/lib/event-utils";
+import { EventItem } from "../../types/event";
+import { formatEventDate, getEventInitials, getOrganizationName } from "../../lib/event-utils";
 
 interface EventCardProps {
   event: EventItem;

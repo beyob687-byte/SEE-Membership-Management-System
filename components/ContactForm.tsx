@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CONTACT_CATEGORIES, contactInquirySchema } from "@/lib/contact-schema";
+import { CONTACT_CATEGORIES, contactInquirySchema } from "../lib/contact-schema";
 
 const MAX_ATTACHMENT_SIZE = 5 * 1024 * 1024;
 const ALLOWED_ATTACHMENT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"];

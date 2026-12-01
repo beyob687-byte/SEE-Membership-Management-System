@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { HOW_IT_WORKS_STEPS } from "@/data/content";
-import { ROUTES } from "@/lib/routes";
+import { HOW_IT_WORKS_STEPS } from "../data/content";
+import { ROUTES } from "../lib/routes";
 import { useScrollReveal } from "./useScrollReveal";
 
 export default function HowItWorks() {

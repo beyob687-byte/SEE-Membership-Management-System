@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { HEADER_NAV_LINKS } from "@/data/content";
-import { ROUTES } from "@/lib/routes";
+import { HEADER_NAV_LINKS } from "../data/content";
+import { ROUTES } from "../lib/routes";
 
 function isPathActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;

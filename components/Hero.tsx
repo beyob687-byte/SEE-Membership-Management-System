@@ -1,6 +1,6 @@
 import Link from "next/link";
 import VerifyCard from "./VerifyCard";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES } from "../lib/routes";
 
 export default function Hero() {
   return (

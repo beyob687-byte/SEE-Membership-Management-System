@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { EventItem } from "@/types/event";
-import { sortEventsByDateAsc } from "@/lib/event-utils";
+import { EventItem } from "../../types/event";
+import { sortEventsByDateAsc } from "../../lib/event-utils";
 import EventCard from "./EventCard";
 import EventCardSkeleton from "./EventCardSkeleton";
 

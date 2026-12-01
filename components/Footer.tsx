@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIALS } from "@/data/content";
+import { CONTACT_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIALS } from "../data/content";
 
 export default function Footer() {
   return (

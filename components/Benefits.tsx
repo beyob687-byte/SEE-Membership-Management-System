@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { BENEFITS } from "@/data/content";
-import { ROUTES } from "@/lib/routes";
+import { BENEFITS } from "../data/content";
+import { ROUTES } from "../lib/routes";
 import { useScrollReveal } from "./useScrollReveal";
 
 export default function Benefits() {

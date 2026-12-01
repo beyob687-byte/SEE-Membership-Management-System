@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ContactForm from "@/components/ContactForm";
-import { CONTACT_INFO } from "@/data/content";
-import { ROUTES } from "@/lib/routes";
+import ContactForm from "../../components/ContactForm";
+import { CONTACT_INFO } from "../../data/content";
+import { ROUTES } from "../../lib/routes";
 
 export const metadata: Metadata = {
   title: "Contact Us | Social Enterprise Ethiopia",

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { PARTNERS } from "@/data/content";
+import { PARTNERS } from "../data/content";
 import { useScrollReveal } from "./useScrollReveal";
 
 export default function Partners() {
