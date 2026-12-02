@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -24,7 +25,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={sansFont.className}>
       <body className="min-h-screen flex flex-col bg-white text-black antialiased selection:bg-[#007a6e]/20 selection:text-[#007a6e]">
-        <Header />
+        <Suspense fallback={<div className="h-16 sm:h-20" aria-hidden="true" />}>
+          <Header />
+        </Suspense>
         <div className="flex-1">{children}</div>
         <Footer />
       </body>

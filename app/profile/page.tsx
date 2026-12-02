@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { EMAIL_LOGIN_COOKIE } from "@/lib/email-login";
 import { ROUTES } from "@/lib/routes";
-import { signOut } from "./actions";
 
 export const instant = false;
 
@@ -96,9 +95,6 @@ export default async function ProfilePage() {
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#16324f] sm:text-3xl">{displayName}</h1>
             <p className="mt-1 text-sm text-slate-600">{displayEmail}</p>
           </div>
-          <form action={signOut}>
-            <button type="submit" className="btn-outline rounded-xl px-4 py-2.5 text-sm">Sign out</button>
-          </form>
         </header>
 
         {pageError && (
