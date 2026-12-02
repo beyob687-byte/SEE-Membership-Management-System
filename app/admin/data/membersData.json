@@ -1,0 +1,188 @@
+    [
+    {
+        "id": "MEM-2024-0118",
+        "initials": "EH",
+        "name": "EthioGreen Recycling Hub",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa",
+        "address": "Yeka Sub-City, Ayat Zone 2",
+        "category": "Full Social Enterprise",
+        "licenseNumber": "TIN-0051829304 / MT-AA-2020-611",
+        "establishedDate": "May 19, 2020",
+        "legalForm": "Private Limited Company (PLC)",
+        "memberSince": "Jan 15, 2024",
+        "renewalDate": "Jan 14, 2027",
+        "membershipStatus": "Active",
+        "annualFee": "ETB 5,000",
+        "feeStatus": "Paid",
+        "employeesCount": 140,
+        "representative": {
+        "name": "Meron Tsegaye",
+        "role": "Operations Director",
+        "email": "meron@ethiogreenhub.et",
+        "phone": "+251 911 903 221"
+        },
+        "socialMission": "Employs 140 urban waste collectors with formal health insurance while converting post-consumer PET plastics into durable school desks and construction tiles.",
+        "profitReinvestmentClause": "70% of annual net surplus reinvested into collector protective gear and community buy-back centers.",
+        "documents": [
+        "SEE_Membership_Certificate_2026.pdf",
+        "Trade_License_2026.pdf",
+        "Signed_MoU_Reinvestment.pdf"
+        ]
+    },
+    {
+        "id": "MEM-2022-0042",
+        "initials": "SI",
+        "name": "Selam Inclusive Tech Academy",
+        "city": "Mekelle",
+        "region": "Tigray & Others",
+        "address": "Adi Haki Sub-City, Mekelle",
+        "category": "Associate / Ecosystem",
+        "licenseNumber": "TIN-0083920145 / TG-MK-2022-204",
+        "establishedDate": "November 02, 2022",
+        "legalForm": "Non-Profit Social Enterprise",
+        "memberSince": "Mar 10, 2023",
+        "renewalDate": "Mar 09, 2027",
+        "membershipStatus": "Active",
+        "annualFee": "ETB 3,000",
+        "feeStatus": "Paid",
+        "employeesCount": 34,
+        "representative": {
+        "name": "Hagos Gebremedhin",
+        "role": "Executive Director",
+        "email": "hagos@selamtech.org",
+        "phone": "+251 914 720 119"
+        },
+        "socialMission": "Trains youth with visual and hearing impairments in accessible software QA testing and remote digital freelancing.",
+        "profitReinvestmentClause": "100% of training contract revenue reinvested into assistive screen-reader labs and student stipends.",
+        "documents": [
+        "SEE_Membership_Certificate_2026.pdf",
+        "Registration_Certificate.pdf",
+        "MoU_51_Percent_Clause.pdf"
+        ]
+    },
+    {
+        "id": "MEM-2021-0019",
+        "initials": "KZ",
+        "name": "Kaffa Forest Honey Collective",
+        "city": "Bonga",
+        "region": "Oromia (Adama)",
+        "address": "Bonga Town, Kaffa Zone, Woreda 02",
+        "category": "Full Social Enterprise",
+        "licenseNumber": "TIN-0019283746 / KF-BG-2019-402",
+        "establishedDate": "April 12, 2019",
+        "legalForm": "Primary Cooperative Union",
+        "memberSince": "Jun 01, 2021",
+        "renewalDate": "Dec 18, 2026",
+        "membershipStatus": "Expiring Soon",
+        "annualFee": "ETB 5,000",
+        "feeStatus": "Due Soon",
+        "employeesCount": 88,
+        "representative": {
+        "name": "Tadesse Wolde",
+        "role": "Cooperative Chairperson",
+        "email": "tadesse@kaffahoney.et",
+        "phone": "+251 917 552 301"
+        },
+        "socialMission": "Preserves UNESCO biosphere cloud forests by equipping 750 forest beekeepers with modern top-bar hives and direct export market access.",
+        "profitReinvestmentClause": "60% of net surplus allocated to forest conservation patrols and women-led honey processing centers.",
+        "documents": [
+        "SEE_Membership_Certificate_2025.pdf",
+        "Cooperative_Union_License.pdf",
+        "Authorized_MoU_2025.pdf"
+        ]
+    },
+    {
+        "id": "MEM-2025-0204",
+        "initials": "AB",
+        "name": "Abay Clean Cookstoves",
+        "city": "Bahir Dar",
+        "region": "Amhara (Bahir Dar)",
+        "address": "Gish Abay Sub-City, Kebele 11, Bahir Dar",
+        "category": "Startup / Aspiring",
+        "licenseNumber": "TIN-0077412098 / AM-BD-2024-718",
+        "establishedDate": "February 08, 2024",
+        "legalForm": "Private Limited Company (PLC)",
+        "memberSince": "Feb 20, 2025",
+        "renewalDate": "Feb 19, 2027",
+        "membershipStatus": "Active",
+        "annualFee": "ETB 2,500",
+        "feeStatus": "Paid",
+        "employeesCount": 27,
+        "representative": {
+        "name": "Rahel Dessalegn",
+        "role": "Founder & Managing Director",
+        "email": "rahel@abaystoves.et",
+        "phone": "+251 918 640 889"
+        },
+        "socialMission": "Manufactures fuel-efficient ceramic biomass stoves using local clay artisans, cutting household firewood consumption by 55% across Amhara.",
+        "profitReinvestmentClause": "55% of annual profits reinvested into rural artisan micro-loans and subsidized stoves for low-income households.",
+        "documents": [
+        "SEE_Membership_Certificate_2026.pdf",
+        "Regional_Trade_License.pdf",
+        "Signed_SEE_MoU.pdf"
+        ]
+    },
+    {
+        "id": "MEM-2020-0007",
+        "initials": "HA",
+        "name": "Hawassa Agro-Processing Hub",
+        "city": "Hawassa",
+        "region": "Sidama (Hawassa)",
+        "address": "Misrak Sub-City, Millennium Road, Hawassa",
+        "category": "Founding Member",
+        "licenseNumber": "TIN-0011049582 / SD-HW-2017-015",
+        "establishedDate": "August 25, 2017",
+        "legalForm": "Share Company (S.C.)",
+        "memberSince": "Nov 01, 2020",
+        "renewalDate": "Nov 01, 2026",
+        "membershipStatus": "Expired",
+        "annualFee": "ETB 5,000",
+        "feeStatus": "Overdue",
+        "employeesCount": 210,
+        "representative": {
+        "name": "Getachew Lemma",
+        "role": "Chief Executive Officer",
+        "email": "getachew@hawassaagro.et",
+        "phone": "+251 916 201 774"
+        },
+        "socialMission": "Sources moringa, avocado, and enset derivatives from 1,100 Sidama outgrower farmers with guaranteed floor pricing and agronomy extension services.",
+        "profitReinvestmentClause": "52% of net surplus reinvested into cold-chain collection hubs and farmer irrigation grants.",
+        "documents": [
+        "SEE_Founding_Charter_2020.pdf",
+        "Trade_License_2025.pdf",
+        "MoU_51_Reinvestment.pdf"
+        ]
+    },
+    {
+        "id": "MEM-2023-0091",
+        "initials": "EF",
+        "name": "EthioFin Impact Micro-Advisory",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa",
+        "address": "Kirkos Sub-City, Bole Medhanialem Corridor",
+        "category": "Institutional Partner",
+        "licenseNumber": "TIN-0044920183 / MT-AA-2019-990",
+        "establishedDate": "July 10, 2019",
+        "legalForm": "Private Limited Company (PLC)",
+        "memberSince": "Sep 14, 2023",
+        "renewalDate": "Sep 13, 2027",
+        "membershipStatus": "Active",
+        "annualFee": "ETB 10,000",
+        "feeStatus": "Paid",
+        "employeesCount": 46,
+        "representative": {
+        "name": "Nebiyu Assefa",
+        "role": "Managing Partner",
+        "email": "nebiyu@ethiofinimpact.com",
+        "phone": "+251 911 334 902"
+        },
+        "socialMission": "Provides pro-bono investment readiness, blended-finance structuring, and impact measurement audits for early-stage Ethiopian social enterprises.",
+        "profitReinvestmentClause": "Institutional Partner commitment — 60% of advisory capacity dedicated to subsidized social enterprise clinics.",
+        "documents": [
+        "SEE_Partner_Certificate_2026.pdf",
+        "Commercial_Registration.pdf",
+        "Partnership_MoU_2026.pdf"
+        ]
+    }
+    ]

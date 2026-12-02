@@ -1,0 +1,54 @@
+/* =====================================================================
+   SEE admin: root wrapper
+   - covers the public site (header/footer) while the admin is open
+   - pins the colour variables the admin styles rely on
+   - makes printing work (reports, member and application dossiers)
+   ===================================================================== */
+
+.see-admin-root {
+  --primary: #065f46;
+  --primary-hover: #047857;
+  --primary-light: #ecfdf5;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --bg-subtle: #f1f5f9;
+  --bg-surface: #ffffff;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #f8fafc;
+  color: #0f172a;
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* The admin styles were written for Tailwind's border-box reset.
+   Keep it here so the layout is identical whatever the host project uses. */
+.see-admin-root,
+.see-admin-root *,
+.see-admin-root *::before,
+.see-admin-root *::after {
+  box-sizing: border-box;
+}
+
+/* Hide the public Header and Footer while an admin page is open.
+   Works for the semantic <header> / <footer> tags; the fixed layer above
+   already covers them on screen. Nothing happens on public pages. */
+body:has(.see-admin-root) :is(header, footer):not(.see-admin-root :is(header, footer)) {
+  display: none !important;
+}
+
+@media print {
+  .see-admin-root {
+    position: static !important;
+    overflow: visible !important;
+    inset: auto !important;
+  }
+}

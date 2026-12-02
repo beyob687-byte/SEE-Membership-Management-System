@@ -1,0 +1,158 @@
+/* Filter Tabs & Controls */
+.see-admin-root .apps-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.see-admin-root .filter-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.see-admin-root .filter-tab-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background-color: #ffffff;
+  color: var(--text-secondary, #475569);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.see-admin-root .filter-tab-btn:hover {
+  background-color: var(--bg-subtle, #f1f5f9);
+  color: var(--text-main, #0f172a);
+}
+
+.see-admin-root .filter-tab-btn.active {
+  background-color: var(--primary, #065f46);
+  border-color: var(--primary, #065f46);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.see-admin-root .tab-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+.see-admin-root .filter-tab-btn.active .tab-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.see-admin-root .type-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background-color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main, #0f172a);
+}
+
+.see-admin-root .status-pill.approved {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.see-admin-root .status-pill.rejected {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Decision Action Footer Inside Review Drawer */
+.see-admin-root .decision-box {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.see-admin-root .decision-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.see-admin-root .approve-action-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--primary, #065f46);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.see-admin-root .approve-action-btn:hover {
+  background-color: var(--primary-hover, #047857);
+}
+
+.see-admin-root .return-action-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  background-color: #fffbeb;
+  color: #b45309;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.see-admin-root .return-action-btn:hover {
+  background-color: #fef3c7;
+}
+
+.see-admin-root .reject-action-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.see-admin-root .reject-action-btn:hover {
+  background-color: #fee2e2;
+}
+
+.see-admin-root .correction-note-box {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.see-admin-root .correction-textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+}

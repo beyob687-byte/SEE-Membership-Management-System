@@ -1,0 +1,153 @@
+[
+    {
+        "id": "EVT-2026-014",
+        "title": "Addis Social Enterprise Impact & Market Showcase",
+        "category": "Market & Networking",
+        "date": "2026-12-12",
+        "time": "09:00 – 16:30 EAT",
+        "location": "Addis Ababa — Skylight Hotel / Bole",
+        "region": "Addis Ababa",
+        "capacity": 120,
+        "status": "Published",
+        "postedToUserSite": true,
+        "description": "Annual showcase connecting accredited social enterprises, impact investors, and institutional buyers across Ethiopia, featuring MoU clinics and exhibition booths.",
+        "registrants": [
+        {
+            "id": "REG-901",
+            "enterpriseName": "EthioGreen Recycling Hub",
+            "memberId": "MEM-2024-0118",
+            "attendeeName": "Meron Tsegaye",
+            "role": "Operations Director",
+            "email": "meron@ethiogreenhub.et",
+            "phone": "+251 911 903 221",
+            "registeredAt": "Nov 25, 2026 · 11:20",
+            "attendanceStatus": "Confirmed"
+        },
+        {
+            "id": "REG-902",
+            "enterpriseName": "Selam Inclusive Tech Academy",
+            "memberId": "MEM-2022-0042",
+            "attendeeName": "Hagos Gebremedhin",
+            "role": "Executive Director",
+            "email": "hagos@selamtech.org",
+            "phone": "+251 914 720 119",
+            "registeredAt": "Nov 26, 2026 · 15:05",
+            "attendanceStatus": "Confirmed"
+        },
+        {
+            "id": "REG-903",
+            "enterpriseName": "EthioFin Impact Micro-Advisory",
+            "memberId": "MEM-2023-0091",
+            "attendeeName": "Nebiyu Assefa",
+            "role": "Managing Partner",
+            "email": "nebiyu@ethiofinimpact.com",
+            "phone": "+251 911 334 902",
+            "registeredAt": "Nov 28, 2026 · 09:44",
+            "attendanceStatus": "Pending Check-in"
+        }
+        ]
+    },
+    {
+        "id": "EVT-2026-015",
+        "title": "51% Profit Reinvestment & Governance Workshop",
+        "category": "Compliance & Training",
+        "date": "2026-12-19",
+        "time": "14:00 – 17:00 EAT",
+        "location": "Hybrid (Bahir Dar & Zoom)",
+        "region": "Amhara (Bahir Dar)",
+        "capacity": 80,
+        "status": "Published",
+        "postedToUserSite": true,
+        "description": "Practical guidance on structuring board resolutions, tracking annual social impact audits, and preparing renewal documentation for the 2026/27 cycle.",
+        "registrants": [
+        {
+            "id": "REG-904",
+            "enterpriseName": "Abay Clean Cookstoves",
+            "memberId": "MEM-2025-0204",
+            "attendeeName": "Rahel Dessalegn",
+            "role": "Founder & Managing Director",
+            "email": "rahel@abaystoves.et",
+            "phone": "+251 918 640 889",
+            "registeredAt": "Nov 27, 2026 · 10:12",
+            "attendanceStatus": "Confirmed"
+        }
+        ]
+    },
+    {
+        "id": "EVT-2026-016",
+        "title": "Green & Circular Finance Roundtable",
+        "category": "Investor Forum",
+        "date": "2027-01-16",
+        "time": "10:00 – 13:30 EAT",
+        "location": "Addis Ababa — Saromaria Hotel",
+        "region": "Addis Ababa",
+        "capacity": 60,
+        "status": "Draft",
+        "postedToUserSite": false,
+        "description": "Closed-door roundtable matching clean-energy, agro-processing, and recycling enterprises with blended-finance partners.",
+        "registrants": []
+    },
+    {
+        "id": "EVT-2026-011",
+        "title": "Hawassa Agro & Cooperative Trade Forum",
+        "category": "Regional Forum",
+        "date": "2026-10-22",
+        "time": "09:30 – 15:30 EAT",
+        "location": "Hawassa — South Star Hotel",
+        "region": "Sidama (Hawassa)",
+        "capacity": 95,
+        "status": "Past",
+        "postedToUserSite": true,
+        "description": "Regional member forum focused on rural value-chain aggregation, cold-chain logistics, and school-feeding partnerships.",
+        "registrants": [
+        {
+            "id": "REG-850",
+            "enterpriseName": "Hawassa Agro-Processing Hub",
+            "memberId": "MEM-2020-0007",
+            "attendeeName": "Getachew Lemma",
+            "role": "Chief Executive Officer",
+            "email": "getachew@hawassaagro.et",
+            "phone": "+251 916 201 774",
+            "registeredAt": "Oct 14, 2026 · 13:18",
+            "attendanceStatus": "Attended"
+        },
+        {
+            "id": "REG-851",
+            "enterpriseName": "Kaffa Forest Honey Collective",
+            "memberId": "MEM-2021-0019",
+            "attendeeName": "Tadesse Wolde",
+            "role": "Cooperative Chairperson",
+            "email": "tadesse@kaffahoney.et",
+            "phone": "+251 917 552 301",
+            "registeredAt": "Oct 16, 2026 · 16:40",
+            "attendanceStatus": "Attended"
+        }
+        ]
+    },
+    {
+        "id": "EVT-2026-009",
+        "title": "Annual Social Enterprise Accreditation Clinic",
+        "category": "Compliance & Training",
+        "date": "2026-09-10",
+        "time": "09:00 – 12:30 EAT",
+        "location": "Addis Ababa — SEE Secretariat Hall",
+        "region": "Addis Ababa",
+        "capacity": 75,
+        "status": "Past",
+        "postedToUserSite": true,
+        "description": "Walk-in verification clinic for aspiring and existing social enterprises completing TIN, trade license, and MoU submissions.",
+        "registrants": [
+        {
+            "id": "REG-801",
+            "enterpriseName": "EthioGreen Recycling Hub",
+            "memberId": "MEM-2024-0118",
+            "attendeeName": "Meron Tsegaye",
+            "role": "Operations Director",
+            "email": "meron@ethiogreenhub.et",
+            "phone": "+251 911 903 221",
+            "registeredAt": "Sep 02, 2026 · 08:50",
+            "attendanceStatus": "Attended"
+        }
+        ]
+    }
+]

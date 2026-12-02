@@ -1,0 +1,46 @@
+[
+    {
+        "id": "notif-reg-2026-01",
+        "category": "member_registration",
+        "title": "New Member Registration: GreenHarvest Social Enterprise",
+        "description": "Submitted full accreditation dossier, TIN certificate, and 51% profit reinvestment clause for review.",
+        "timestamp": "Today, 14:20",
+        "isRead": false,
+        "actionLabel": "Review Application",
+        "actionHref": "/admin/applications",
+        "badgeText": "New Registration"
+    },
+    {
+        "id": "notif-reg-2026-02",
+        "category": "member_registration",
+        "title": "New Member Registration: Addis Crafts & Loom Cooperative",
+        "description": "Applied under Associate Member tier (Addis Ababa) with 34 direct workforce members.",
+        "timestamp": "Yesterday, 16:45",
+        "isRead": false,
+        "actionLabel": "Review Application",
+        "actionHref": "/admin/applications",
+        "badgeText": "New Registration"
+    },
+    {
+        "id": "notif-exp-2026-01",
+        "category": "member_expiry",
+        "title": "Membership Expiring Soon: Tana Women's Craft",
+        "description": "APP-2026-082 certificate is due for renewal within the next 30 days. Renewal reminder active.",
+        "timestamp": "Dec 15, 2026",
+        "isRead": false,
+        "actionLabel": "Manage Member",
+        "actionHref": "/admin/members",
+        "badgeText": "Expiring Soon"
+    },
+    {
+        "id": "notif-exp-2026-02",
+        "category": "member_expiry",
+        "title": "Membership Expired: Highland Agro Co-op",
+        "description": "Certificate expired on Nov 18, 2026. Renewal follow-up and fee verification required.",
+        "timestamp": "Nov 18, 2026",
+        "isRead": true,
+        "actionLabel": "Manage Member",
+        "actionHref": "/admin/members",
+        "badgeText": "Expired"
+    }
+]

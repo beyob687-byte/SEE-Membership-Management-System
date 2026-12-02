@@ -1,0 +1,250 @@
+{
+    "adminUser": {
+        "firstName": "Samuel",
+        "fullName": "Samuel Tadesse",
+        "initials": "ST",
+        "cycle": "2026 / 27 CYCLE",
+        "currentDate": "Nov 29, 2026"
+    },
+    "kpis": [
+        {
+        "id": "active-members",
+        "title": "Total active members",
+        "value": "1280",
+        "highlight": "8.2%",
+        "highlightColor": "green",
+        "subtext": "vs. previous period",
+        "iconType": "users"
+        },
+        {
+            "id": "pending-reviews",
+            "title": "Pending reviews",
+            "value": "12",
+            "highlight": "3 due today",
+            "highlightColor": "amber",
+            "subtext": "6 new · 6 renewals",
+            "iconType": "file"
+        },
+        {
+            "id": "fees-collected",
+            "title": "Annual fees collected",
+            "value": "ETB 2.84M",
+            "highlight": "ETB 184K",
+            "highlightColor": "green",
+            "subtext": "outstanding balance",
+            "iconType": "wallet"
+        },
+        {
+            "id": "expiring-certs",
+            "title": "Expiring certificates",
+            "value": "24",
+            "highlight": "next 30 days",
+            "highlightColor": "green",
+            "subtext": "renewal reminders active",
+            "iconType": "calendar"
+        }
+    ],
+    "membershipActivity": {
+        "totalApplications": 1428,
+        "growthRate": "12.6%",
+        "monthly": [
+        { "month": "Dec", "newReg": 42, "renewals": 24 },
+        { "month": "Jan", "newReg": 55, "renewals": 32 },
+        { "month": "Feb", "newReg": 50, "renewals": 36 },
+        { "month": "Mar", "newReg": 68, "renewals": 42 },
+        { "month": "Apr", "newReg": 58, "renewals": 36 },
+        { "month": "May", "newReg": 76, "renewals": 52 },
+        { "month": "Jun", "newReg": 65, "renewals": 44 },
+        { "month": "Jul", "newReg": 84, "renewals": 56 },
+        { "month": "Aug", "newReg": 80, "renewals": 60 },
+        { "month": "Sep", "newReg": 85, "renewals": 54 },
+        { "month": "Oct", "newReg": 78, "renewals": 62 },
+        { "month": "Nov", "newReg": 83, "renewals": 57 }
+        ]
+    },
+    "memberCategories": {
+        "totalMembers": 1284,
+        "items": [
+        { "name": "Full Social Enterprise", "percentage": 48, "count": 616, "color": "#065f46" },
+        { "name": "Startup / Aspiring", "percentage": 22, "count": 282, "color": "#6ee7b7" },
+        { "name": "Associate / Ecosystem", "percentage": 15, "count": 193, "color": "#a7f3d0" },
+        { "name": "Institutional Partner", "percentage": 10, "count": 128, "color": "#e5a93b" },
+        { "name": "Founding Member", "percentage": 5, "count": 65, "color": "#dbeafe" }
+        ]
+    },
+    "regionalDistribution": [
+        { "region": "Addis Ababa", "count": 694, "percentage": 54 },
+        { "region": "Oromia (Adama)", "count": 218, "percentage": 17 },
+        { "region": "Amhara (Bahir Dar)", "count": 167, "percentage": 13 },
+        { "region": "Sidama (Hawassa)", "count": 115, "percentage": 9 },
+        { "region": "Tigray & Others", "count": 90, "percentage": 7 }
+    ],
+    "recentApplications": [
+        {
+        "id": "APP-2026-084",
+        "initials": "MF",
+        "name": "Mella Farms Cooperative",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa City Administration",
+        "address": "Bole Sub-City, Woreda 03, House No. 412",
+        "type": "New",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0048291042 / MT-AA-2021-884",
+        "establishedDate": "March 14, 2021",
+        "legalForm": "Primary Cooperative Union",
+        "representative": {
+            "name": "Selamawit Bekele",
+            "role": "Managing Director",
+            "email": "selam@mellafarms.et",
+            "phone": "+251 911 482 910"
+        },
+        "socialMission": "Empowers 420 smallholder women farmers around peri-urban Addis Ababa through organic vegetable aggregation, cold-chain storage, and fair-price institutional supply contracts.",
+        "profitReinvestmentClause": "Verified — 65% of annual net surplus reinvested into cooperative cold-storage infrastructure and farmer training.",
+        "paymentRef": "TELEBIRR-TXN-9948201 (ETB 5,000)",
+        "documents": [
+            "Commercial_Registration_License.pdf",
+            "TIN_Certificate_2026.pdf",
+            "Authorized_MoU_Profit_Clause.pdf"
+        ],
+        "submitted": "Today, 09:42",
+        "paymentStatus": "Verified",
+        "appStatus": "Under review"
+        },
+        {
+        "id": "APP-2026-083",
+        "initials": "BI",
+        "name": "Buna Impact Roasters",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa City Administration",
+        "address": "Kirkos Sub-City, Kazanchis Business District",
+        "type": "Renewal",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0039104821 / MT-AA-2019-319",
+        "establishedDate": "October 08, 2019",
+        "legalForm": "Private Limited Company (PLC)",
+        "representative": {
+            "name": "Dawit Mekonnen",
+            "role": "Co-Founder & CEO",
+            "email": "dawit@bunaimpact.com",
+            "phone": "+251 912 773 410"
+        },
+        "socialMission": "Direct-trade specialty coffee roasting enterprise paying 28% above farm-gate market rates to forest-coffee cooperatives in Kaffa and funding rural youth barista academies.",
+        "profitReinvestmentClause": "Verified — 55% of annual profits legally bound to youth vocational training and reforestation programs.",
+        "paymentRef": "CBE-REF-77310944 (ETB 5,000 - Awaiting Bank Confirmation)",
+        "documents": [
+            "Renewed_Trade_License_2026.pdf",
+            "Annual_Social_Impact_Audit_2025.pdf",
+            "MoU_51_Percent_Reinvestment.pdf"
+        ],
+        "submitted": "Today, 08:16",
+        "paymentStatus": "Pending",
+        "appStatus": "Pending payment"
+        },
+        {
+        "id": "APP-2026-082",
+        "initials": "TW",
+        "name": "Tana Women's Craft",
+        "city": "Bahir Dar",
+        "region": "Amhara National Regional State",
+        "address": "Belay Zeleke Sub-City, Kebele 05, Bahir Dar",
+        "type": "New",
+        "category": "Startup / Aspiring Social Enterprise",
+        "licenseNumber": "TIN-0061928374 / AM-BD-2024-112",
+        "establishedDate": "January 22, 2024",
+        "legalForm": "Sole Proprietorship / Social Enterprise",
+        "representative": {
+            "name": "Hiwot Tadesse",
+            "role": "Founder",
+            "email": "hiwot@tanacraft.et",
+            "phone": "+251 918 304 512"
+        },
+        "socialMission": "Provides sustainable livelihoods and literacy training for 85 women weavers around Lake Tana producing natural-dyed cotton textiles for local and export markets.",
+        "profitReinvestmentClause": "Verified — 60% of net profits reinvested into weaver healthcare fund and raw cotton micro-grants.",
+        "paymentRef": "CHAPA-TXN-5582910 (ETB 2,500)",
+        "documents": [
+            "Regional_Business_License.pdf",
+            "TIN_Registration.pdf",
+            "Signed_SEE_MoU_51_Clause.pdf"
+        ],
+        "submitted": "Yesterday, 16:25",
+        "paymentStatus": "Verified",
+        "appStatus": "Under review"
+        },
+        {
+        "id": "APP-2026-081",
+        "initials": "LD",
+        "name": "Lemlem Dairy Union",
+        "city": "Hawassa",
+        "region": "Sidama National Regional State",
+        "address": "Tabor Sub-City, Industrial Zone Road, Hawassa",
+        "type": "Renewal",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0028471920 / SD-HW-2018-094",
+        "establishedDate": "June 11, 2018",
+        "legalForm": "Cooperative Enterprise",
+        "representative": {
+            "name": "Bereket Alemu",
+            "role": "General Manager",
+            "email": "bereket@lemlemdairy.et",
+            "phone": "+251 916 882 190"
+        },
+        "socialMission": "Collects, pasteurizes, and distributes affordable fortified dairy products across Sidama schools while guaranteeing year-round milk off-take from 600 rural dairy households.",
+        "profitReinvestmentClause": "Returned — Updated 2026 board resolution required to confirm 51% surplus reinvestment clause.",
+        "paymentRef": "TELEBIRR-TXN-8821045 (ETB 5,000)",
+        "documents": [
+            "Trade_License_Renewal.pdf",
+            "Draft_MoU_Needs_Signature.pdf"
+        ],
+        "submitted": "Yesterday, 14:08",
+        "paymentStatus": "Verified",
+        "appStatus": "Returned"
+        },
+        {
+        "id": "APP-2026-080",
+        "initials": "AS",
+        "name": "Adera Solar Solutions",
+        "city": "Adama",
+        "region": "Oromia National Regional State",
+        "address": "Bole Sub-City, Kebele 09, Adama",
+        "type": "New",
+        "category": "Startup / Aspiring Social Enterprise",
+        "licenseNumber": "TIN-0071049283 / OR-AD-2023-509",
+        "establishedDate": "September 03, 2023",
+        "legalForm": "Private Limited Company (PLC)",
+        "representative": {
+            "name": "Yonas Girma",
+            "role": "Managing Partner",
+            "email": "yonas@aderasolar.et",
+            "phone": "+251 922 614 008"
+        },
+        "socialMission": "Distributes pay-as-you-go solar irrigation pumps and off-grid lighting kits to off-grid farming communities across the Rift Valley.",
+        "profitReinvestmentClause": "Verified — 52% of net earnings allocated to rural technician apprenticeships and battery recycling.",
+        "paymentRef": "CBE-REF-66190233 (ETB 2,500 - Pending Verification)",
+        "documents": [
+            "Business_License_Oromia.pdf",
+            "TIN_Certificate.pdf",
+            "Authorized_MoU_Document.pdf"
+        ],
+        "submitted": "Nov 26, 2026",
+        "paymentStatus": "Pending",
+        "appStatus": "Under review"
+        }
+    ],
+    "notificationCount": 5,
+    "amharic": {
+        "dashboard": "ዳሽቦርድ",
+        "eyebrow": "ሶሻል ኢንተርፕራይዝ ኢትዮጵያ · 2026 / 27 ዑደት",
+        "greeting": "እንደምን አደሩ፣ ሳሙኤል",
+        "subtitle": "በአባልነት፣ በእድሳት እና በዓመታዊ ክፍያዎች ላይ የቅርብ ጊዜ መረጃዎች።",
+        "exportReport": "ሪፖርት አውጣ",
+        "kpiTitles": {
+        "active-members": "ጠቅላላ ንቁ አባላት",
+        "pending-reviews": "በመጠባበቅ ላይ ያሉ ግምገማዎች",
+        "fees-collected": "የተሰበሰቡ ዓመታዊ ክፍያዎች",
+        "expiring-certs": "ጊዜ የሚያልፍባቸው የምስክር ወረቀቶች"
+        },
+        "recentApplications": "የቅርብ ጊዜ ማመልከቻዎች",
+        "viewAll": "ሁሉንም ማመልከቻዎች ይመልከቱ",
+        "review": "ይገምግሙ"
+    }
+}
