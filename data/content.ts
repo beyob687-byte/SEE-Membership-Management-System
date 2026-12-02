@@ -10,7 +10,6 @@ export const HEADER_NAV_LINKS: NavLink[] = [
 export const FOOTER_QUICK_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Events", href: "/events" },
-  { label: "Profile", href: "/profile" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -20,19 +19,19 @@ export const PARTNERS: Partner[] = [
     id: 1,
     name: "Reach for Change",
     alt: "Reach for Change",
-    logoUrl: "/partners/partner-1.png",
+    logoUrl: "/partners/reachForChange.png",
   },
   {
     id: 2,
     name: "Rohobot",
     alt: "Rohobot",
-    logoUrl: "/partners/partner-2.png",
+    logoUrl: "/partners/rhobot.png",
   },
   {
     id: 3,
     name: "Schwab Foundation for Social Entrepreneurship",
     alt: "Schwab Foundation for Social Entrepreneurship",
-    logoUrl: "/partners/partner-3.png",
+    logoUrl: "/partners/Schwab Foundation for Social Entrepreneurship.png",
   },
   {
     id: 4,
@@ -44,7 +43,7 @@ export const PARTNERS: Partner[] = [
     id: 5,
     name: "Temsalet Kitchen",
     alt: "Temsalet Kitchen",
-    logoUrl: "/partners/partner-5.png",
+    logoUrl: "/partners/Temsalet Kitchen.png",
   },
   {
     id: 6,
