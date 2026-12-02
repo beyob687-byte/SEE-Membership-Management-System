@@ -1,0 +1,211 @@
+[
+    {
+        "id": "APP-2026-084",
+        "initials": "MF",
+        "name": "Mella Farms Cooperative",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa City Administration",
+        "address": "Bole Sub-City, Woreda 03, House No. 412",
+        "type": "New",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0048291042 / MT-AA-2021-884",
+        "establishedDate": "March 14, 2021",
+        "legalForm": "Primary Cooperative Union",
+        "representative": {
+        "name": "Selamawit Bekele",
+        "role": "Managing Director",
+        "email": "selam@mellafarms.et",
+        "phone": "+251 911 482 910"
+        },
+        "socialMission": "Empowers 420 smallholder women farmers around peri-urban Addis Ababa through organic vegetable aggregation, cold-chain storage, and fair-price institutional supply contracts.",
+        "profitReinvestmentClause": "Verified — 65% of annual net surplus reinvested into cooperative cold-storage infrastructure and farmer training.",
+        "paymentRef": "TELEBIRR-TXN-9948201 (ETB 5,000)",
+        "documents": [
+        "Commercial_Registration_License.pdf",
+        "TIN_Certificate_2026.pdf",
+        "Authorized_MoU_Profit_Clause.pdf"
+        ],
+        "submitted": "Today, 09:42",
+        "paymentStatus": "Verified",
+        "appStatus": "Under review"
+    },
+    {
+        "id": "APP-2026-083",
+        "initials": "BI",
+        "name": "Buna Impact Roasters",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa City Administration",
+        "address": "Kirkos Sub-City, Kazanchis Business District",
+        "type": "Renewal",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0039104821 / MT-AA-2019-319",
+        "establishedDate": "October 08, 2019",
+        "legalForm": "Private Limited Company (PLC)",
+        "representative": {
+        "name": "Dawit Mekonnen",
+        "role": "Co-Founder & CEO",
+        "email": "dawit@bunaimpact.com",
+        "phone": "+251 912 773 410"
+        },
+        "socialMission": "Direct-trade specialty coffee roasting enterprise paying 28% above farm-gate market rates to forest-coffee cooperatives in Kaffa and funding rural youth barista academies.",
+        "profitReinvestmentClause": "Verified — 55% of annual profits legally bound to youth vocational training and reforestation programs.",
+        "paymentRef": "CBE-REF-77310944 (ETB 5,000 - Awaiting Bank Confirmation)",
+        "documents": [
+        "Renewed_Trade_License_2026.pdf",
+        "Annual_Social_Impact_Audit_2025.pdf",
+        "MoU_51_Percent_Reinvestment.pdf"
+        ],
+        "submitted": "Today, 08:16",
+        "paymentStatus": "Pending",
+        "appStatus": "Pending payment"
+    },
+    {
+        "id": "APP-2026-082",
+        "initials": "TW",
+        "name": "Tana Women's Craft",
+        "city": "Bahir Dar",
+        "region": "Amhara National Regional State",
+        "address": "Belay Zeleke Sub-City, Kebele 05, Bahir Dar",
+        "type": "New",
+        "category": "Startup / Aspiring Social Enterprise",
+        "licenseNumber": "TIN-0061928374 / AM-BD-2024-112",
+        "establishedDate": "January 22, 2024",
+        "legalForm": "Sole Proprietorship / Social Enterprise",
+        "representative": {
+        "name": "Hiwot Tadesse",
+        "role": "Founder",
+        "email": "hiwot@tanacraft.et",
+        "phone": "+251 918 304 512"
+        },
+        "socialMission": "Provides sustainable livelihoods and literacy training for 85 women weavers around Lake Tana producing natural-dyed cotton textiles for local and export markets.",
+        "profitReinvestmentClause": "Verified — 60% of net profits reinvested into weaver healthcare fund and raw cotton micro-grants.",
+        "paymentRef": "CHAPA-TXN-5582910 (ETB 2,500)",
+        "documents": [
+        "Regional_Business_License.pdf",
+        "TIN_Registration.pdf",
+        "Signed_SEE_MoU_51_Clause.pdf"
+        ],
+        "submitted": "Yesterday, 16:25",
+        "paymentStatus": "Verified",
+        "appStatus": "Under review"
+    },
+    {
+        "id": "APP-2026-081",
+        "initials": "LD",
+        "name": "Lemlem Dairy Union",
+        "city": "Hawassa",
+        "region": "Sidama National Regional State",
+        "address": "Tabor Sub-City, Industrial Zone Road, Hawassa",
+        "type": "Renewal",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0028471920 / SD-HW-2018-094",
+        "establishedDate": "June 11, 2018",
+        "legalForm": "Cooperative Enterprise",
+        "representative": {
+        "name": "Bereket Alemu",
+        "role": "General Manager",
+        "email": "bereket@lemlemdairy.et",
+        "phone": "+251 916 882 190"
+        },
+        "socialMission": "Collects, pasteurizes, and distributes affordable fortified dairy products across Sidama schools while guaranteeing year-round milk off-take from 600 rural dairy households.",
+        "profitReinvestmentClause": "Returned — Updated 2026 board resolution required to confirm 51% surplus reinvestment clause.",
+        "paymentRef": "TELEBIRR-TXN-8821045 (ETB 5,000)",
+        "documents": [
+        "Trade_License_Renewal.pdf",
+        "Draft_MoU_Needs_Signature.pdf"
+        ],
+        "submitted": "Yesterday, 14:08",
+        "paymentStatus": "Verified",
+        "appStatus": "Returned"
+    },
+    {
+        "id": "APP-2026-080",
+        "initials": "AS",
+        "name": "Adera Solar Solutions",
+        "city": "Adama",
+        "region": "Oromia National Regional State",
+        "address": "Bole Sub-City, Kebele 09, Adama",
+        "type": "New",
+        "category": "Startup / Aspiring Social Enterprise",
+        "licenseNumber": "TIN-0071049283 / OR-AD-2023-509",
+        "establishedDate": "September 03, 2023",
+        "legalForm": "Private Limited Company (PLC)",
+        "representative": {
+        "name": "Yonas Girma",
+        "role": "Managing Partner",
+        "email": "yonas@aderasolar.et",
+        "phone": "+251 922 614 008"
+        },
+        "socialMission": "Distributes pay-as-you-go solar irrigation pumps and off-grid lighting kits to off-grid farming communities across the Rift Valley.",
+        "profitReinvestmentClause": "Verified — 52% of net earnings allocated to rural technician apprenticeships and battery recycling.",
+        "paymentRef": "CBE-REF-66190233 (ETB 2,500 - Pending Verification)",
+        "documents": [
+        "Business_License_Oromia.pdf",
+        "TIN_Certificate.pdf",
+        "Authorized_MoU_Document.pdf"
+        ],
+        "submitted": "Nov 26, 2026",
+        "paymentStatus": "Pending",
+        "appStatus": "Under review"
+    },
+    {
+        "id": "APP-2026-079",
+        "initials": "EH",
+        "name": "EthioGreen Recycling Hub",
+        "city": "Addis Ababa",
+        "region": "Addis Ababa City Administration",
+        "address": "Yeka Sub-City, Ayat Zone 2",
+        "type": "Renewal",
+        "category": "Full Social Enterprise Member",
+        "licenseNumber": "TIN-0051829304 / MT-AA-2020-611",
+        "establishedDate": "May 19, 2020",
+        "legalForm": "Private Limited Company (PLC)",
+        "representative": {
+        "name": "Meron Tsegaye",
+        "role": "Operations Director",
+        "email": "meron@ethiogreenhub.et",
+        "phone": "+251 911 903 221"
+        },
+        "socialMission": "Employs 140 urban waste collectors with formal health insurance while converting post-consumer PET plastics into durable school desks and construction tiles.",
+        "profitReinvestmentClause": "Verified — 70% of annual net surplus reinvested into collector protective gear and community buy-back centers.",
+        "paymentRef": "TELEBIRR-TXN-7712039 (ETB 5,000)",
+        "documents": [
+        "Trade_License_2026.pdf",
+        "Environmental_Clearance.pdf",
+        "Signed_MoU_Reinvestment.pdf"
+        ],
+        "submitted": "Nov 24, 2026",
+        "paymentStatus": "Verified",
+        "appStatus": "Approved"
+    },
+    {
+        "id": "APP-2026-078",
+        "initials": "SI",
+        "name": "Selam Inclusive Tech Academy",
+        "city": "Mekelle",
+        "region": "Tigray National Regional State",
+        "address": "Adi Haki Sub-City, Mekelle",
+        "type": "New",
+        "category": "Associate / Ecosystem Supporter",
+        "licenseNumber": "TIN-0083920145 / TG-MK-2022-204",
+        "establishedDate": "November 02, 2022",
+        "legalForm": "Non-Profit Social Enterprise",
+        "representative": {
+        "name": "Hagos Gebremedhin",
+        "role": "Executive Director",
+        "email": "hagos@selamtech.org",
+        "phone": "+251 914 720 119"
+        },
+        "socialMission": "Trains youth with visual and hearing impairments in accessible software QA testing and remote digital freelancing.",
+        "profitReinvestmentClause": "Verified — 100% of training contract revenue reinvested into assistive screen-reader labs and student stipends.",
+        "paymentRef": "CBE-REF-55019283 (ETB 3,000)",
+        "documents": [
+        "Registration_Certificate.pdf",
+        "TIN_Document.pdf",
+        "MoU_51_Percent_Clause.pdf"
+        ],
+        "submitted": "Nov 21, 2026",
+        "paymentStatus": "Verified",
+        "appStatus": "Approved"
+    }
+]

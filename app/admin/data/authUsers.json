@@ -1,0 +1,20 @@
+[
+    {
+        "id": "ADM-001",
+        "username": "samuel.admin",
+        "password": "SeeAdmin2026!",
+        "fullName": "Samuel Tesfaye",
+        "firstName": "Samuel",
+        "initials": "ST",
+        "role": "Registry Administrator"
+    },
+    {
+        "id": "ADM-002",
+        "username": "registrar.see",
+        "password": "Registry2026#",
+        "fullName": "Abebe Bikila",
+        "firstName": "Abebe",
+        "initials": "AB",
+        "role": "Membership Officer"
+    }
+]

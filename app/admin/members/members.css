@@ -1,0 +1,144 @@
+/* Toolbar: Search + Dropdown Filters + Export */
+.see-admin-root .members-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.see-admin-root .members-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 360px;
+}
+
+.see-admin-root .members-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted, #94a3b8);
+  pointer-events: none;
+}
+
+.see-admin-root .members-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background-color: #ffffff;
+  font-size: 13.5px;
+  color: var(--text-main, #0f172a);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.see-admin-root .members-search-input:focus {
+  border-color: var(--primary, #065f46);
+}
+
+.see-admin-root .members-select-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Status Pill Variants for Member Lifecycle */
+.see-admin-root .status-pill.active-member {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.see-admin-root .status-pill.expiring-soon {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.see-admin-root .status-pill.expired-member {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.see-admin-root .status-pill.suspended-member {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Quick Summary Strip Above Table */
+.see-admin-root .members-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.see-admin-root .member-mini-stat {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.see-admin-root .member-mini-label {
+  font-size: 12px;
+  color: var(--text-secondary, #475569);
+  font-weight: 500;
+}
+
+.see-admin-root .member-mini-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+}
+
+/* Drawer Lifecycle Action Buttons */
+.see-admin-root .member-action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.see-admin-root .renew-cert-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--primary, #065f46);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.see-admin-root .renew-cert-btn:hover {
+  background-color: var(--primary-hover, #047857);
+}
+
+.see-admin-root .suspend-toggle-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background-color: #ffffff;
+  color: var(--text-main, #0f172a);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.see-admin-root .suspend-toggle-btn:hover {
+  background-color: var(--bg-subtle, #f1f5f9);
+}
