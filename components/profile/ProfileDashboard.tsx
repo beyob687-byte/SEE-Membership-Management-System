@@ -31,8 +31,7 @@ interface ProfileDashboardProps {
 
 /**
  * Client workspace orchestrator for /profile.
- * Receives an initial typed MemberProfileBundle so real authenticated data
- * fetching can replace mock state with zero structural UI changes.
+ * Receives the active demo member's typed profile bundle.
  */
 export default function ProfileDashboard({
   initialProfile,

@@ -1,34 +1,22 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { EMAIL_LOGIN_COOKIE } from "@/lib/email-login";
-
+import {
+  createMockMemberProfile,
+  findMockMemberById,
+} from "@/data/mock-members";
+import { MOCK_MEMBER_SESSION_COOKIE } from "@/lib/mock-member-session";
 
 export async function GET() {
-    const userId = (await cookies()).get(EMAIL_LOGIN_COOKIE)?.value;
-    if (!userId) {
-        return NextResponse.json(
-            { error: "Unauthorized" },
-            { status: 401, headers: { "Cache-Control": "private, no-store" } }
-        );
-    }
+  const memberId = (await cookies()).get(MOCK_MEMBER_SESSION_COOKIE)?.value;
+  const member = memberId ? findMockMemberById(memberId) : undefined;
+  if (!member) {
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "private, no-store" } }
+    );
+  }
 
-    const supabase = createAdminClient();
-
-    const { data, error } = await supabase
-        .from("applications")
-        .select("id, status, full_name, email, phone, details, membership_types(category, subcategory, title), payments(id, amount, currency, status, method, reference, paid_at, expires_at, certificates(id, certificate_number, status, issued_at))")
-        .eq("user_id", userId)
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        return NextResponse.json(
-            { error: "Profile data could not be loaded." },
-            { status: 500, headers: { "Cache-Control": "private, no-store" } }
-        );
-    }
-
-    return NextResponse.json(data, {
-        headers: { "Cache-Control": "private, no-store" },
-    });
+  return NextResponse.json(createMockMemberProfile(member), {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 }

@@ -2,45 +2,41 @@
 
 import { cookies } from "next/headers";
 import { loginSchema } from "@/lib/login-schema";
-import { EMAIL_LOGIN_COOKIE } from "@/lib/email-login";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { MOCK_MEMBER_SESSION_COOKIE } from "@/lib/mock-member-session";
+import { authenticateMockMember } from "@/data/mock-members";
 
-type EmailLoginResult = { success: true } | { success: false; message: string };
+type MockLoginResult = { success: true } | { success: false; message: string };
 
-export async function loginByEmail(email: string): Promise<EmailLoginResult> {
-  const parsed = loginSchema.safeParse({ email });
+export async function loginWithMockCredentials(
+  identifier: string,
+  password: string
+): Promise<MockLoginResult> {
+  const parsed = loginSchema.safeParse({ identifier, password });
   if (!parsed.success) {
-    return { success: false, message: "Enter a valid email address." };
+    return {
+      success: false,
+      message: parsed.error.issues[0]?.message ?? "Enter your login details.",
+    };
   }
 
-  try {
-    const supabase = createAdminClient();
-    const { data: application, error } = await supabase
-      .from("applications")
-      .select("user_id")
-      .eq("email", parsed.data.email)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (error) {
-      return { success: false, message: "Could not look up the profile." };
-    }
-
-    if (!application?.user_id) {
-      return { success: false, message: "No profile is linked to that email." };
-    }
-
-    const cookieStore = await cookies();
-    cookieStore.set(EMAIL_LOGIN_COOKIE, application.user_id, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-      maxAge: 60 * 60 * 24,
-    });
-    return { success: true };
-  } catch {
-    return { success: false, message: "Could not sign in. Please try again." };
+  const member = authenticateMockMember(
+    parsed.data.identifier,
+    parsed.data.password
+  );
+  if (!member) {
+    return {
+      success: false,
+      message: "That email/member ID and password do not match a demo account.",
+    };
   }
+
+  const cookieStore = await cookies();
+  cookieStore.set(MOCK_MEMBER_SESSION_COOKIE, member.id, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24,
+  });
+  return { success: true };
 }

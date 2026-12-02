@@ -4,12 +4,25 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { loginSchema, type LoginValues } from "@/lib/login-schema";
 import { ROUTES } from "@/lib/routes";
-import { loginByEmail } from "@/app/login/actions";
+import { loginWithMockCredentials } from "@/app/login/actions";
+import type { MockMember } from "@/data/mock-members";
 
 type LoginField = keyof LoginValues;
 
-export default function LoginForm() {
-  const [values, setValues] = useState<LoginValues>({ email: "" });
+type DemoAccount = Pick<
+  MockMember,
+  "displayName" | "email" | "memberId" | "password"
+>;
+
+export default function LoginForm({
+  demoAccounts = [],
+}: {
+  demoAccounts: DemoAccount[];
+}) {
+  const [values, setValues] = useState<LoginValues>({
+    identifier: "",
+    password: "",
+  });
   const [errors, setErrors] = useState<Partial<Record<LoginField, string>>>({});
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -40,7 +53,10 @@ export default function LoginForm() {
     setErrors({});
     setSubmitting(true);
     try {
-      const loginResult = await loginByEmail(result.data.email);
+      const loginResult = await loginWithMockCredentials(
+        result.data.identifier,
+        result.data.password
+      );
       if (loginResult.success) {
         window.location.assign(ROUTES.PROFILE);
       } else {
@@ -59,30 +75,47 @@ export default function LoginForm() {
         <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#007a6e]">Member access</span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#16324f] sm:text-4xl">Welcome back</h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-          Enter the email address on your existing SEE account to open your profile.
+          Sign in with a demo member email or member ID and its password.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div>
-          <label htmlFor="login-email" className="mb-1.5 block text-sm font-semibold text-slate-700">Email address</label>
+          <label htmlFor="login-identifier" className="mb-1.5 block text-sm font-semibold text-slate-700">Email or member ID</label>
           <input
-            id="login-email"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
+            id="login-identifier"
+            name="identifier"
+            type="text"
+            autoComplete="username"
             autoCapitalize="none"
             spellCheck={false}
             required
-            value={values.email}
-            onChange={(event) => updateField("email", event.target.value)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "login-email-error" : undefined}
+            value={values.identifier}
+            onChange={(event) => updateField("identifier", event.target.value)}
+            aria-invalid={Boolean(errors.identifier)}
+            aria-describedby={errors.identifier ? "login-identifier-error" : undefined}
             className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
-            placeholder="you@example.com"
+            placeholder="you@example.com or SEE-2026-0418"
           />
-          {errors.email && <p id="login-email-error" className="mt-1.5 text-xs font-medium text-rose-700">{errors.email}</p>}
+          {errors.identifier && <p id="login-identifier-error" className="mt-1.5 text-xs font-medium text-rose-700">{errors.identifier}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="login-password" className="mb-1.5 block text-sm font-semibold text-slate-700">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={values.password}
+            onChange={(event) => updateField("password", event.target.value)}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? "login-password-error" : undefined}
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            placeholder="Enter your demo password"
+          />
+          {errors.password && <p id="login-password-error" className="mt-1.5 text-xs font-medium text-rose-700">{errors.password}</p>}
         </div>
 
         {notice && (
@@ -101,7 +134,24 @@ export default function LoginForm() {
 
       <div className="mt-7 border-t border-slate-100 pt-5 text-center">
         <p className="text-sm text-slate-600">Need help accessing your account? <Link href={ROUTES.CONTACT} className="font-semibold text-[#007a6e] underline decoration-[#007a6e]/30 underline-offset-2 hover:decoration-[#007a6e]">Contact SEE</Link>.</p>
-        <p className="mt-3 text-xs text-slate-500">Only existing SEE accounts can sign in here.</p>
+        <p className="mt-3 text-xs text-slate-500">Use one of the sample member accounts supplied for this prototype.</p>
+        <details className="mt-4 rounded-xl border border-slate-200 bg-slate-50 text-left">
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[#007a6e]">
+            Show demo accounts
+          </summary>
+          <ul className="space-y-3 border-t border-slate-200 p-4">
+            {demoAccounts.map((account) => (
+              <li key={account.memberId} className="text-xs text-slate-700">
+                <p className="font-semibold text-slate-900">{account.displayName}</p>
+                <p className="mt-1">Email: {account.email}</p>
+                <p>Member ID: {account.memberId}</p>
+                <p>
+                  Password: <code className="font-semibold">{account.password}</code>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </div>
   );

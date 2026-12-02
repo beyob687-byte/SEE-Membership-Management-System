@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "@/components/LoginForm";
+import { MOCK_MEMBERS } from "@/data/mock-members";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function LoginPage() {
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#72c8bd]">Member portal</span>
               <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight xl:text-4xl">Stay connected to your impact.</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
-                Sign in with the email address already connected to your SEE account.
+                Use a demo member email or member ID together with its password to open that member profile.
               </p>
               <div className="mt-8 flex items-center gap-3 text-xs font-semibold text-white/70">
                 <span className="h-px w-8 bg-[#72c8bd]" />
@@ -61,7 +62,16 @@ export default function LoginPage() {
                 </span>
               </Link>
             </div>
-            <LoginForm />
+            <LoginForm
+              demoAccounts={MOCK_MEMBERS.map(
+                ({ displayName, email, memberId, password }) => ({
+                  displayName,
+                  email,
+                  memberId,
+                  password,
+                })
+              )}
+            />
           </section>
         </div>
       </div>

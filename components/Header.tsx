@@ -1,8 +1,12 @@
 import { cookies } from "next/headers";
-import { EMAIL_LOGIN_COOKIE } from "@/lib/email-login";
+import { findMockMemberById } from "@/data/mock-members";
+import { MOCK_MEMBER_SESSION_COOKIE } from "@/lib/mock-member-session";
 import HeaderClient from "./HeaderClient";
 
 export default async function Header() {
-  const isAuthenticated = (await cookies()).has(EMAIL_LOGIN_COOKIE);
+  const memberId = (await cookies()).get(MOCK_MEMBER_SESSION_COOKIE)?.value;
+  const isAuthenticated = Boolean(
+    memberId && findMockMemberById(memberId)
+  );
   return <HeaderClient isAuthenticated={isAuthenticated} />;
 }

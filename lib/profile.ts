@@ -1,9 +1,7 @@
-import { MOCK_MEMBER_PROFILE } from "@/data/profile-mock";
 import type {
   EventRequestItem,
   MemberContactInfo,
   MemberOrganizationInfo,
-  MemberProfileBundle,
   PaymentRecord,
 } from "@/types/profile";
 
@@ -35,16 +33,7 @@ export function formatProfileDate(dateValue: string): string {
 }
 
 /**
- * Returns the initial profile data bundle.
- * TODO: Connect to authenticated Supabase session and user-scoped tables.
- */
-export function getInitialMemberProfile(): MemberProfileBundle {
-  return MOCK_MEMBER_PROFILE;
-}
-
-/**
  * Client-side mock helper for annual membership payment submission.
- * TODO: Replace with payment gateway / Supabase transaction endpoint.
  */
 export async function submitMockAnnualPayment(params: {
   amountEtb: number;
@@ -68,10 +57,7 @@ export async function submitMockAnnualPayment(params: {
   };
 }
 
-/**
- * Client-side mock helper for submitting an admin event approval request.
- * TODO: Replace with POST /api/event-requests or Supabase insert.
- */
+/** Client-side mock helper for submitting an admin event approval request. */
 export async function submitMockEventRequest(input: {
   eventName: string;
   proposedDate: string;
@@ -94,10 +80,7 @@ export async function submitMockEventRequest(input: {
   };
 }
 
-/**
- * Client-side mock helper for saving contact or organization details.
- * TODO: Replace with authenticated Supabase profile update mutation.
- */
+/** Client-side mock helper for saving contact or organization details. */
 export async function saveMockProfileDetails(payload: {
   contact?: MemberContactInfo;
   organization?: MemberOrganizationInfo;

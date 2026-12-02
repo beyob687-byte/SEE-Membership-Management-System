@@ -114,9 +114,7 @@ export interface MemberNotificationItem {
 }
 
 /**
- * Top-level bundle representing a signed-in member's profile workspace.
- * Designed as a single typed contract so mock data can be swapped for
- * user-scoped Supabase queries without changing UI components.
+ * Top-level bundle representing a signed-in demo member's profile workspace.
  */
 export interface MemberProfileBundle {
   memberId: string;

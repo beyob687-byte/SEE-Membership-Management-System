@@ -1,13 +1,9 @@
 import type { MemberProfileBundle } from "@/types/profile";
 
-/**
- * Mock member profile dataset for UI scaffolding.
- * TODO: Remove or keep only as fallback once authentication and Supabase
- * user-scoped queries are wired into /profile.
- */
+/** Base mock member profile used to create each demo member's profile. */
 export const MOCK_MEMBER_PROFILE: MemberProfileBundle = {
   memberId: "SEE-2026-0418",
-  displayName: "Green Innovations Ethiopia PLC",
+  displayName: "Green Innovation Ethiopia PLC",
   initials: "GI",
   location: "Addis Ababa, Ethiopia",
   status: "expiring",
@@ -67,7 +63,7 @@ export const MOCK_MEMBER_PROFILE: MemberProfileBundle = {
     nationalId: "FAN-8492-1104",
   },
   organization: {
-    organizationName: "Green Innovations Ethiopia PLC",
+    organizationName: "Green Innovation Ethiopia PLC",
     legalStatus: "PLC",
     sector: "Clean Tech & Circular Economy",
     yearEstablished: "2020",
@@ -124,7 +120,7 @@ export const MOCK_MEMBER_PROFILE: MemberProfileBundle = {
       id: "REQ-104",
       eventName: "Circular Packaging Workshop for Addis SMEs",
       proposedDate: "2027-01-22",
-      organizationName: "Green Innovations Ethiopia PLC",
+      organizationName: "Green Innovation Ethiopia PLC",
       description:
         "Hands-on session for social enterprises transitioning to locally sourced biodegradable packaging.",
       registrationUrl: "https://greeninnovations.et/events/circular-packaging",
@@ -134,9 +130,9 @@ export const MOCK_MEMBER_PROFILE: MemberProfileBundle = {
     },
     {
       id: "REQ-091",
-      eventName: "Green Innovations Impact Demo Day",
+      eventName: "Green Innovation Impact Demo Day",
       proposedDate: "2026-11-18",
-      organizationName: "Green Innovations Ethiopia PLC",
+      organizationName: "Green Innovation Ethiopia PLC",
       description:
         "Showcasing regional circular-economy pilots to ecosystem partners and impact investors.",
       registrationUrl: "https://greeninnovations.et/events/demo-day",
@@ -148,7 +144,7 @@ export const MOCK_MEMBER_PROFILE: MemberProfileBundle = {
       id: "REQ-078",
       eventName: "Youth Eco-Design Roundtable",
       proposedDate: "2026-10-05",
-      organizationName: "Green Innovations Ethiopia PLC",
+      organizationName: "Green Innovation Ethiopia PLC",
       description:
         "Collaborative forum connecting university industrial design students with local recyclers.",
       registrationUrl: "",
