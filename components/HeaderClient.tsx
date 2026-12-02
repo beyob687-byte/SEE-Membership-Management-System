@@ -65,7 +65,7 @@ function ProfileIconButton({
       aria-label="Member Profile"
       title="Profile"
       aria-current={active ? "page" : undefined}
-      className={`hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
+      className={`hidden md:inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
         active
           ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
           : "border-slate-200 bg-white text-slate-600 hover:text-[#007a6e] hover:border-[#007a6e]/35 hover:bg-[#f0f8f7]/70"
@@ -126,13 +126,13 @@ function MobileNavLinks({
         );
       })}
 
-      <div className="pt-2 mt-2 border-t border-slate-100 flex items-center gap-2">
+      <div className="pt-2 mt-2 border-t border-slate-100 space-y-2">
         {isAuthenticated && (
           <Link
             href="/profile"
             onClick={onNavigate}
             aria-current={profileActive ? "page" : undefined}
-            className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
+            className={`flex w-full items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
               profileActive
                 ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
                 : "border-slate-200 text-slate-700 hover:text-[#007a6e]"
@@ -156,13 +156,24 @@ function MobileNavLinks({
           </Link>
         )}
 
-        <Link
-          href={ROUTES.MEMBERSHIP}
-          onClick={onNavigate}
-          className="btn-primary flex-1 text-sm py-2.5 px-4 rounded-xl"
-        >
-          Register Now
-        </Link>
+        {isAuthenticated ? (
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="btn-outline w-full text-left text-sm py-2.5 px-3.5 rounded-xl"
+            >
+              Sign out
+            </button>
+          </form>
+        ) : (
+          <Link
+            href={ROUTES.LOGIN}
+            onClick={onNavigate}
+            className="btn-outline block w-full text-left text-sm py-2.5 px-3.5 rounded-xl"
+          >
+            Login
+          </Link>
+        )}
       </div>
     </nav>
   );
@@ -226,7 +237,7 @@ export default function HeaderClient({
           <div className="flex-shrink-0 flex items-center">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 sm:gap-2.5 rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
+              className="group inline-flex items-center gap-1.5 sm:gap-2.5 rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
               aria-label="Social Enterprise Ethiopia home"
             >
               <Image
@@ -235,10 +246,10 @@ export default function HeaderClient({
                 width={44}
                 height={44}
                 priority
-                className="h-8 w-8 sm:h-10 sm:w-10 object-contain flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105"
+                className="h-7 w-7 sm:h-10 sm:w-10 object-contain flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105"
               />
               <div className="flex flex-col leading-none">
-                <span className="text-[14px] sm:text-[17px] font-extrabold tracking-[0.005em] text-[#16324f] whitespace-nowrap">
+                <span className="text-[13px] sm:text-[17px] font-extrabold tracking-[0.005em] text-[#16324f] whitespace-nowrap">
                   Social Enterprise
                 </span>
                 <span className="text-[10px] sm:text-[11.5px] font-bold tracking-[0.22em] text-[#007a6e] uppercase mt-0.5 whitespace-nowrap">
@@ -252,70 +263,81 @@ export default function HeaderClient({
             <DesktopNavWithPathname />
           </Suspense>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-            {isAuthenticated && (
-              <Suspense fallback={<ProfileIconButton pathname={null} />}>
-                <ProfileIconWithPathname />
-              </Suspense>
-            )}
+          <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <div className="hidden md:flex items-center gap-2.5">
+              {isAuthenticated && (
+                <Suspense fallback={<ProfileIconButton pathname={null} />}>
+                  <ProfileIconWithPathname />
+                </Suspense>
+              )}
 
-            {isAuthenticated ? (
-              <form action={signOut}>
-                <button
-                  type="submit"
-                  className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px]"
+              {isAuthenticated ? (
+                <form action={signOut}>
+                  <button
+                    type="submit"
+                    className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px]"
+                  >
+                    Sign out
+                  </button>
+                </form>
+              ) : (
+                <Link
+                  href={ROUTES.LOGIN}
+                  className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
                 >
-                  Sign out
-                </button>
-              </form>
-            ) : (
+                  Login
+                </Link>
+              )}
+
               <Link
-                href={ROUTES.LOGIN}
-                className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
+                href={ROUTES.MEMBERSHIP}
+                className="btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
               >
-                Login
+                Register Now
               </Link>
-            )}
+            </div>
 
-            <Link
-              href={ROUTES.MEMBERSHIP}
-              className="hidden sm:inline-flex btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
-            >
-              Register Now
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation"
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2"
-            >
-              <span className="sr-only">Toggle navigation menu</span>
-              <svg
-                className="w-6 h-6 transition-transform duration-200"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="2"
-                stroke="currentColor"
-                aria-hidden="true"
+            <div className="flex md:hidden items-center gap-1.5">
+              <Link
+                href={ROUTES.MEMBERSHIP}
+                className="btn-primary px-2.5 py-2 text-xs rounded-[10px] whitespace-nowrap"
               >
-                {mobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
+                Register
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2"
+              >
+                <span className="sr-only">Toggle navigation menu</span>
+                <svg
+                  className="w-6 h-6 transition-transform duration-200"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="2"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  {mobileMenuOpen ? (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  ) : (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
