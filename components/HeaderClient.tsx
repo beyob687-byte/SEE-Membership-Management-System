@@ -6,6 +6,10 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { HEADER_NAV_LINKS } from "@/data/content";
 import { signOut } from "@/app/profile/actions";
+import {
+  MOCK_ROLE_DASHBOARD_ROUTES,
+  type MockUserRole,
+} from "@/lib/mock-user-session";
 import { ROUTES } from "@/lib/routes";
 
 function isPathActive(pathname: string | null, href: string): boolean {
@@ -53,17 +57,27 @@ function DesktopNavWithPathname() {
   return <DesktopNavLinks pathname={pathname} />;
 }
 
-function ProfileIconButton({
+function getDashboardLabel(role: MockUserRole): string {
+  if (role === "admin") return "Admin Dashboard";
+  if (role === "finance") return "Finance Dashboard";
+  return "Member Profile";
+}
+
+function DashboardIconButton({
   pathname,
+  role,
 }: {
   pathname: string | null;
+  role: MockUserRole;
 }) {
-  const active = isPathActive(pathname, "/profile");
+  const href = MOCK_ROLE_DASHBOARD_ROUTES[role];
+  const label = getDashboardLabel(role);
+  const active = isPathActive(pathname, href);
   return (
     <Link
-      href="/profile"
-      aria-label="Member Profile"
-      title="Profile"
+      href={href}
+      aria-label={label}
+      title={label}
       aria-current={active ? "page" : undefined}
       className={`hidden md:inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
         active
@@ -89,21 +103,26 @@ function ProfileIconButton({
   );
 }
 
-function ProfileIconWithPathname() {
+function DashboardIconWithPathname({ role }: { role: MockUserRole }) {
   const pathname = usePathname();
-  return <ProfileIconButton pathname={pathname} />;
+  return <DashboardIconButton pathname={pathname} role={role} />;
 }
 
 function MobileNavLinks({
   pathname,
-  isAuthenticated,
+  role,
   onNavigate,
 }: {
   pathname: string | null;
-  isAuthenticated: boolean;
+  role: MockUserRole | null;
   onNavigate: () => void;
 }) {
-  const profileActive = isPathActive(pathname, "/profile");
+  const isAuthenticated = role !== null;
+  const dashboardHref = role ? MOCK_ROLE_DASHBOARD_ROUTES[role] : null;
+  const dashboardLabel = role ? getDashboardLabel(role) : null;
+  const dashboardActive = dashboardHref
+    ? isPathActive(pathname, dashboardHref)
+    : false;
 
   return (
     <nav className="px-4 space-y-1" aria-label="Mobile Navigation">
@@ -127,13 +146,13 @@ function MobileNavLinks({
       })}
 
       <div className="pt-2 mt-2 border-t border-slate-100 space-y-2">
-        {isAuthenticated && (
+        {role && (
           <Link
-            href="/profile"
+            href={MOCK_ROLE_DASHBOARD_ROUTES[role]}
             onClick={onNavigate}
-            aria-current={profileActive ? "page" : undefined}
+            aria-current={dashboardActive ? "page" : undefined}
             className={`flex w-full items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
-              profileActive
+              dashboardActive
                 ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
                 : "border-slate-200 text-slate-700 hover:text-[#007a6e]"
             }`}
@@ -152,7 +171,7 @@ function MobileNavLinks({
                 d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
               />
             </svg>
-            Profile
+            {dashboardLabel}
           </Link>
         )}
 
@@ -180,26 +199,26 @@ function MobileNavLinks({
 }
 
 function MobileNavWithPathname({
-  isAuthenticated,
+  role,
   onNavigate,
 }: {
-  isAuthenticated: boolean;
+  role: MockUserRole | null;
   onNavigate: () => void;
 }) {
   const pathname = usePathname();
   return (
     <MobileNavLinks
       pathname={pathname}
-      isAuthenticated={isAuthenticated}
+      role={role}
       onNavigate={onNavigate}
     />
   );
 }
 
 export default function HeaderClient({
-  isAuthenticated,
+  role,
 }: {
-  isAuthenticated: boolean;
+  role: MockUserRole | null;
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -265,13 +284,15 @@ export default function HeaderClient({
 
           <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2.5">
             <div className="hidden md:flex items-center gap-2.5">
-              {isAuthenticated && (
-                <Suspense fallback={<ProfileIconButton pathname={null} />}>
-                  <ProfileIconWithPathname />
+              {role && (
+                <Suspense
+                  fallback={<DashboardIconButton pathname={null} role={role} />}
+                >
+                  <DashboardIconWithPathname role={role} />
                 </Suspense>
               )}
 
-              {isAuthenticated ? (
+              {role ? (
                 <form action={signOut}>
                   <button
                     type="submit"
@@ -289,21 +310,25 @@ export default function HeaderClient({
                 </Link>
               )}
 
-              <Link
-                href={ROUTES.MEMBERSHIP}
-                className="btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
-              >
-                Register Now
-              </Link>
+              {(role === null || role === "member") && (
+                <Link
+                  href={ROUTES.MEMBERSHIP}
+                  className="btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
+                >
+                  Register Now
+                </Link>
+              )}
             </div>
 
             <div className="flex md:hidden items-center gap-1.5">
-              <Link
-                href={ROUTES.MEMBERSHIP}
-                className="btn-primary px-2.5 py-2 text-xs rounded-[10px] whitespace-nowrap"
-              >
-                Register
-              </Link>
+              {(role === null || role === "member") && (
+                <Link
+                  href={ROUTES.MEMBERSHIP}
+                  className="btn-primary px-2.5 py-2 text-xs rounded-[10px] whitespace-nowrap"
+                >
+                  Register
+                </Link>
+              )}
 
               <button
                 type="button"
@@ -354,13 +379,13 @@ export default function HeaderClient({
           fallback={
             <MobileNavLinks
               pathname={null}
-              isAuthenticated={isAuthenticated}
+              role={role}
               onNavigate={() => setMobileMenuOpen(false)}
             />
           }
         >
           <MobileNavWithPathname
-            isAuthenticated={isAuthenticated}
+            role={role}
             onNavigate={() => setMobileMenuOpen(false)}
           />
         </Suspense>

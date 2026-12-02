@@ -4,10 +4,10 @@ import {
   createMockMemberProfile,
   findMockMemberById,
 } from "@/data/mock-members";
-import { MOCK_MEMBER_SESSION_COOKIE } from "@/lib/mock-member-session";
+import { MOCK_USER_SESSION_COOKIE } from "@/lib/mock-user-session";
 
 export async function GET() {
-  const memberId = (await cookies()).get(MOCK_MEMBER_SESSION_COOKIE)?.value;
+  const memberId = (await cookies()).get(MOCK_USER_SESSION_COOKIE)?.value;
   const member = memberId ? findMockMemberById(memberId) : undefined;
   if (!member) {
     return NextResponse.json(

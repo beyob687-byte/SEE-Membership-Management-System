@@ -9,6 +9,7 @@ import type {
 
 export interface MockMember {
   id: string;
+  role: "member";
   email: string;
   password: string;
   memberId: string;
@@ -21,9 +22,22 @@ export interface MockMember {
   organization: MemberOrganizationInfo;
 }
 
+export interface MockStaffUser {
+  id: string;
+  loginId: string;
+  role: "admin" | "finance";
+  email: string;
+  password: string;
+  displayName: string;
+  initials: string;
+}
+
+export type MockUser = MockMember | MockStaffUser;
+
 export const MOCK_MEMBERS: readonly MockMember[] = [
   {
     id: "member-green-innovation",
+    role: "member",
     email: "abebe@greeninnovation.et",
     password: "Green2026!",
     memberId: "SEE-2026-0418",
@@ -58,6 +72,7 @@ export const MOCK_MEMBERS: readonly MockMember[] = [
   },
   {
     id: "member-blue-nile-health",
+    role: "member",
     email: "selam@bluenilehealth.et",
     password: "Health2026!",
     memberId: "SEE-2026-0274",
@@ -92,6 +107,7 @@ export const MOCK_MEMBERS: readonly MockMember[] = [
   },
   {
     id: "member-dawit-alemu",
+    role: "member",
     email: "dawit@impactbridge.org",
     password: "Impact2026!",
     memberId: "SEE-2026-0531",
@@ -128,6 +144,7 @@ export const MOCK_MEMBERS: readonly MockMember[] = [
   },
   {
     id: "member-mariam-tadesse",
+    role: "member",
     email: "mariam@astu.edu.et",
     password: "Student2026!",
     memberId: "SEE-2026-0612",
@@ -164,6 +181,7 @@ export const MOCK_MEMBERS: readonly MockMember[] = [
   },
   {
     id: "member-ethiopia-community-fund",
+    role: "member",
     email: "fitsum@ethiopiacommunityfund.org",
     password: "Community2026!",
     memberId: "SEE-2026-0199",
@@ -198,21 +216,54 @@ export const MOCK_MEMBERS: readonly MockMember[] = [
   },
 ];
 
-export function authenticateMockMember(
+export const MOCK_STAFF_USERS: readonly MockStaffUser[] = [
+  {
+    id: "staff-admin-see",
+    loginId: "ADM-001",
+    role: "admin",
+    email: "admin@see.com",
+    password: "1234",
+    displayName: "SEE Registry Administrator",
+    initials: "SA",
+  },
+  {
+    id: "staff-finance-see",
+    loginId: "FIN-001",
+    role: "finance",
+    email: "finance@see.com",
+    password: "1234",
+    displayName: "SEE Finance Officer",
+    initials: "FO",
+  },
+];
+
+export const MOCK_USERS: readonly MockUser[] = [
+  ...MOCK_MEMBERS,
+  ...MOCK_STAFF_USERS,
+];
+
+export function authenticateMockUser(
   identifier: string,
   password: string
-): MockMember | undefined {
+): MockUser | undefined {
   const normalizedIdentifier = identifier.trim().toLowerCase();
-  return MOCK_MEMBERS.find(
-    (member) =>
-      (member.email.toLowerCase() === normalizedIdentifier ||
-        member.memberId.toLowerCase() === normalizedIdentifier) &&
-      member.password === password
-  );
+  return MOCK_USERS.find((user) => {
+    const loginId =
+      user.role === "member" ? user.memberId : user.loginId;
+    return (
+      (user.email.toLowerCase() === normalizedIdentifier ||
+        loginId.toLowerCase() === normalizedIdentifier) &&
+      user.password === password
+    );
+  });
 }
 
 export function findMockMemberById(id: string): MockMember | undefined {
   return MOCK_MEMBERS.find((member) => member.id === id);
+}
+
+export function findMockUserById(id: string): MockUser | undefined {
+  return MOCK_USERS.find((user) => user.id === id);
 }
 
 export function createMockMemberProfile(

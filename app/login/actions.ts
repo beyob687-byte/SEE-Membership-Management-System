@@ -2,10 +2,15 @@
 
 import { cookies } from "next/headers";
 import { loginSchema } from "@/lib/login-schema";
-import { MOCK_MEMBER_SESSION_COOKIE } from "@/lib/mock-member-session";
-import { authenticateMockMember } from "@/data/mock-members";
+import {
+  MOCK_USER_SESSION_COOKIE,
+  type MockUserRole,
+} from "@/lib/mock-user-session";
+import { authenticateMockUser } from "@/data/mock-members";
 
-type MockLoginResult = { success: true } | { success: false; message: string };
+type MockLoginResult =
+  | { success: true; role: MockUserRole }
+  | { success: false; message: string };
 
 export async function loginWithMockCredentials(
   identifier: string,
@@ -19,24 +24,24 @@ export async function loginWithMockCredentials(
     };
   }
 
-  const member = authenticateMockMember(
+  const user = authenticateMockUser(
     parsed.data.identifier,
     parsed.data.password
   );
-  if (!member) {
+  if (!user) {
     return {
       success: false,
-      message: "That email/member ID and password do not match a demo account.",
+      message: "That email/account ID and password do not match a demo account.",
     };
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(MOCK_MEMBER_SESSION_COOKIE, member.id, {
+  cookieStore.set(MOCK_USER_SESSION_COOKIE, user.id, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 60 * 60 * 24,
   });
-  return { success: true };
+  return { success: true, role: user.role };
 }

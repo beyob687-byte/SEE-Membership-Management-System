@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { signOut } from "@/app/profile/actions";
 import {
   LayoutGrid,
   Users,
@@ -13,14 +14,12 @@ import {
   PanelLeftOpen,
 } from "lucide-react";
 import "./sidebar.css";
-import { ADMIN_SESSION_STORAGE_KEY } from "../lib/session";
 
 interface SidebarProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
-  onLogout?: () => void;
 }
 
 const NAV_ITEMS = [
@@ -51,24 +50,8 @@ export default function Sidebar({
   onToggleCollapse,
   mobileOpen,
   onCloseMobile,
-  onLogout,
 }: SidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
-
-  const handleLogoutClick = () => {
-    onCloseMobile();
-    if (onLogout) {
-      onLogout();
-      return;
-    }
-    try {
-      window.localStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    router.replace("/admin/login");
-  };
 
   return (
     <>
@@ -135,15 +118,17 @@ export default function Sidebar({
         </div>
 
         <div className="sidebar-footer">
-          <button
-            type="button"
-            className="logout-btn"
-            onClick={handleLogoutClick}
-            title={collapsed ? "Logout" : undefined}
-          >
-            <LogOut size={18} strokeWidth={1.9} />
-            <span className="nav-label">Logout</span>
-          </button>
+          <form action={signOut}>
+            <button
+              type="submit"
+              className="logout-btn"
+              onClick={onCloseMobile}
+              title={collapsed ? "Sign out" : undefined}
+            >
+              <LogOut size={18} strokeWidth={1.9} />
+              <span className="nav-label">Sign out</span>
+            </button>
+          </form>
         </div>
       </aside>
     </>

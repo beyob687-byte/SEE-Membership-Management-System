@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "@/components/LoginForm";
-import { MOCK_MEMBERS } from "@/data/mock-members";
+import { MOCK_USERS } from "@/data/mock-members";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Member Sign In | Social Enterprise Ethiopia",
-  description: "Sign in to your Social Enterprise Ethiopia member account.",
+  title: "Sign In | Social Enterprise Ethiopia",
+  description: "Sign in to the Social Enterprise Ethiopia portal.",
 };
 
 export default function LoginPage() {
@@ -32,10 +32,10 @@ export default function LoginPage() {
             </div>
 
             <div className="relative py-12">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#72c8bd]">Member portal</span>
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#72c8bd]">SEE portal</span>
               <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight xl:text-4xl">Stay connected to your impact.</h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
-                Use a demo member email or member ID together with its password to open that member profile.
+                Use a demo email or account ID and password to open your role dashboard.
               </p>
               <div className="mt-8 flex items-center gap-3 text-xs font-semibold text-white/70">
                 <span className="h-px w-8 bg-[#72c8bd]" />
@@ -48,7 +48,7 @@ export default function LoginPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 3.75 5.25 6v5.25c0 4.18 2.87 7.96 6.75 9 3.88-1.04 6.75-4.82 6.75-9V6L12 3.75Z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="m9 12 2 2 4-4" />
               </svg>
-              Member services and support
+              Role-based services and support
             </div>
           </aside>
 
@@ -63,14 +63,14 @@ export default function LoginPage() {
               </Link>
             </div>
             <LoginForm
-              demoAccounts={MOCK_MEMBERS.map(
-                ({ displayName, email, memberId, password }) => ({
-                  displayName,
-                  email,
-                  memberId,
-                  password,
-                })
-              )}
+              demoAccounts={MOCK_USERS.map((user) => ({
+                displayName: user.displayName,
+                email: user.email,
+                loginId:
+                  user.role === "member" ? user.memberId : user.loginId,
+                password: user.password,
+                role: user.role,
+              }))}
             />
           </section>
         </div>

@@ -5,14 +5,14 @@ import {
   createMockMemberProfile,
   findMockMemberById,
 } from "@/data/mock-members";
-import { MOCK_MEMBER_SESSION_COOKIE } from "@/lib/mock-member-session";
+import { MOCK_USER_SESSION_COOKIE } from "@/lib/mock-user-session";
 import { ROUTES } from "@/lib/routes";
 
 export const instant = false;
 
 export default async function ProfilePage() {
-  const memberId = (await cookies()).get(MOCK_MEMBER_SESSION_COOKIE)?.value;
-  const member = memberId ? findMockMemberById(memberId) : undefined;
+  const userId = (await cookies()).get(MOCK_USER_SESSION_COOKIE)?.value;
+  const member = userId ? findMockMemberById(userId) : undefined;
   if (!member) redirect(ROUTES.LOGIN);
 
   return (
