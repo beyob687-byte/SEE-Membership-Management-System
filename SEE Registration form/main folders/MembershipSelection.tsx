@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { PrivatePolicyModal } from "@/components/private_policy";
 
 import { membershipOptions } from "./membershipOptions";
 import { membershipSchema } from "./membershipSchema";
@@ -9,6 +10,7 @@ import { membershipSchema } from "./membershipSchema";
 export default function MembershipSelection() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [pendingRegistrationUrl, setPendingRegistrationUrl] = useState<string | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
 
   const activeCategory = membershipOptions.find(
@@ -44,9 +46,15 @@ export default function MembershipSelection() {
       subcategory: result.data.subcategory,
     });
 
-    router.push(
+    setPendingRegistrationUrl(
       `/membership-preview/registration?${params.toString()}`
     );
+  };
+
+  const handlePrivacyAgreement = () => {
+    if (!pendingRegistrationUrl) return;
+    router.push(pendingRegistrationUrl);
+    setPendingRegistrationUrl(null);
   };
 
   return (
@@ -200,6 +208,13 @@ export default function MembershipSelection() {
           </section>
         )}
       </section>
+
+      {pendingRegistrationUrl && (
+        <PrivatePolicyModal
+          onCancel={() => setPendingRegistrationUrl(null)}
+          onAgree={handlePrivacyAgreement}
+        />
+      )}
     </main>
   );
 }
