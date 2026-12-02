@@ -8,6 +8,7 @@
     Wallet,
     Calendar,
     Bell,
+    LogOut,
     Download,
     ArrowRight,
     Printer,
@@ -16,6 +17,7 @@
     CheckCircle2,
     Paperclip,
     } from "lucide-react";
+    import { signOut } from "@/app/profile/actions";
     import DashboardCharts from "./charts/dashboardCharts";
 
     interface ApplicationItem {
@@ -179,6 +181,13 @@
                 <div className="avatar-pill" title={adminUser.fullName}>
                 {adminUser.initials}
                 </div>
+
+                <form action={signOut}>
+                <button type="submit" className="admin-topbar-signout">
+                    <LogOut size={15} aria-hidden="true" />
+                    <span>Sign out</span>
+                </button>
+                </form>
             </div>
             </header>
 

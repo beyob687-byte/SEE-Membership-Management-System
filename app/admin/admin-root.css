@@ -45,6 +45,13 @@ body:has(.see-admin-root) :is(header, footer):not(.see-admin-root :is(header, fo
   display: none !important;
 }
 
+@media (max-width: 900px) {
+  .see-admin-root .admin-main {
+    margin-left: 0 !important;
+    padding: 20px 16px !important;
+  }
+}
+
 @media print {
   .see-admin-root {
     position: static !important;

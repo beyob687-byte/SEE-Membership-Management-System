@@ -117,19 +117,21 @@ export default function Sidebar({
           </nav>
         </div>
 
-        <div className="sidebar-footer">
-          <form action={signOut}>
-            <button
-              type="submit"
-              className="logout-btn"
-              onClick={onCloseMobile}
-              title={collapsed ? "Sign out" : undefined}
-            >
-              <LogOut size={18} strokeWidth={1.9} />
-              <span className="nav-label">Sign out</span>
-            </button>
-          </form>
-        </div>
+        {pathname !== "/admin" && (
+          <div className="sidebar-footer">
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="logout-btn"
+                onClick={onCloseMobile}
+                title={collapsed ? "Sign out" : undefined}
+              >
+                <LogOut size={18} strokeWidth={1.9} />
+                <span className="nav-label">Sign out</span>
+              </button>
+            </form>
+          </div>
+        )}
       </aside>
     </>
   );
