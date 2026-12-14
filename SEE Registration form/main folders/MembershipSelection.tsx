@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import useSWR from "swr";
 import { PrivatePolicyModal } from "@/components/private_policy";
+import {
+  fetchMembershipTypes,
+  formatMembershipFee,
+  type BackendMembershipType,
+} from "@/lib/membership";
+import { ROUTES } from "@/lib/routes";
 
 import { membershipOptions } from "./membershipOptions";
 import { membershipSchema } from "./membershipSchema";
@@ -10,8 +17,26 @@ import { membershipSchema } from "./membershipSchema";
 export default function MembershipSelection() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [pendingRegistrationUrl, setPendingRegistrationUrl] = useState<string | null>(null);
+  const [pendingRegistrationUrl, setPendingRegistrationUrl] = useState<
+    string | null
+  >(null);
   const panelRef = useRef<HTMLElement | null>(null);
+
+  const { data: liveMemberships, isLoading: loadingMemberships } = useSWR(
+    "/memberships",
+    fetchMembershipTypes,
+    { revalidateOnFocus: false }
+  );
+
+  const liveBySubcategory = useMemo(() => {
+    const map = new Map<string, BackendMembershipType>();
+    for (const item of liveMemberships ?? []) {
+      if (item.subcategory) {
+        map.set(item.subcategory.trim().toLowerCase(), item);
+      }
+    }
+    return map;
+  }, [liveMemberships]);
 
   const activeCategory = membershipOptions.find(
     (category) => category.id === selectedCategory
@@ -46,9 +71,7 @@ export default function MembershipSelection() {
       subcategory: result.data.subcategory,
     });
 
-    setPendingRegistrationUrl(
-      `/membership-preview/registration?${params.toString()}`
-    );
+    setPendingRegistrationUrl(`${ROUTES.REGISTRATION}?${params.toString()}`);
   };
 
   const handlePrivacyAgreement = () => {
@@ -65,7 +88,8 @@ export default function MembershipSelection() {
           Membership
         </h1>
         <p className="hero-animate-2 mt-3 sm:mt-4 text-base sm:text-lg text-gray-600 leading-relaxed">
-          Choose the membership category that fits your enterprise or role, and join Ethiopia&apos;s growing social enterprise community.
+          Choose the membership category that fits your enterprise or role, and
+          join Ethiopia&apos;s growing social enterprise community.
         </p>
       </div>
 
@@ -104,25 +128,30 @@ export default function MembershipSelection() {
                 onClick={() =>
                   setSelectedCategory(isSelected ? null : category.id)
                 }
-                className={`group flex min-h-[13rem] w-full flex-col items-start rounded-2xl border p-6 text-left shadow-xs transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${isSelected
+                className={`group flex min-h-[13rem] w-full flex-col items-start rounded-2xl border p-6 text-left shadow-xs transition-all duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
+                  isSelected
                     ? "border-[#007a6e] bg-[#f0f8f7] ring-1 ring-[#007a6e] shadow-sm"
                     : "border-gray-200/80 bg-white hover:border-[#007a6e]/40 hover:-translate-y-1 hover:shadow-md"
-                  }`}
+                }`}
               >
                 {/* Title & expand indicator */}
                 <div className="flex w-full items-start justify-between gap-3">
                   <h3
-                    className={`text-lg font-bold leading-snug transition-colors ${isSelected ? "text-[#007a6e]" : "text-black group-hover:text-[#007a6e]"
-                      }`}
+                    className={`text-lg font-bold leading-snug transition-colors ${
+                      isSelected
+                        ? "text-[#007a6e]"
+                        : "text-black group-hover:text-[#007a6e]"
+                    }`}
                   >
                     {category.title}
                   </h3>
                   <span
                     aria-hidden="true"
-                    className={`mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-base font-bold transition-all duration-200 ${isSelected
+                    className={`mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-base font-bold transition-all duration-200 ${
+                      isSelected
                         ? "bg-[#007a6e] text-white rotate-45"
                         : "bg-gray-100 text-gray-500 group-hover:bg-[#007a6e]/10 group-hover:text-[#007a6e]"
-                      }`}
+                    }`}
                   >
                     +
                   </span>
@@ -135,8 +164,11 @@ export default function MembershipSelection() {
 
                 {/* Card footer status */}
                 <span
-                  className={`mt-auto pt-6 text-xs font-semibold uppercase tracking-wider transition-colors ${isSelected ? "text-[#007a6e]" : "text-gray-400 group-hover:text-gray-600"
-                    }`}
+                  className={`mt-auto pt-6 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    isSelected
+                      ? "text-[#007a6e]"
+                      : "text-gray-400 group-hover:text-gray-600"
+                  }`}
                 >
                   {isSelected ? "Selected category" : "View membership types"}
                 </span>
@@ -166,44 +198,61 @@ export default function MembershipSelection() {
                 </h3>
               </div>
               <p className="max-w-xl text-sm text-gray-600">
-                Choose the membership type that best describes you or your organization.
+                Choose the membership type that best describes you or your
+                organization.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {activeCategory.subcategories.map((subcategory) => (
-                <article
-                  key={subcategory.id}
-                  className="flex h-full flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:border-[#007a6e]/40 hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <h4 className="text-base sm:text-lg font-bold text-black leading-snug">
-                    {subcategory.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                    {subcategory.description}
-                  </p>
+              {activeCategory.subcategories.map((subcategory) => {
+                const liveType = liveBySubcategory.get(
+                  subcategory.id.toLowerCase()
+                );
+                const isInactive = liveType ? !liveType.is_active : false;
+                const displayTitle = liveType?.title || subcategory.title;
+                const displayFee = loadingMemberships
+                  ? subcategory.fee
+                  : formatMembershipFee(liveType, subcategory.fee);
 
-                  {/* Fee in a light #007a6e tinted box */}
-                  <div className="mt-5 rounded-lg px-3.5 py-2.5 text-sm font-semibold bg-[#007a6e]/10 text-[#007a6e]">
-                    {subcategory.fee}
-                  </div>
-
-                  {/* Filled #007a6e "Register" button */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleSubcategoryClick(
-                        activeCategory.id,
-                        subcategory.id
-                      )
-                    }
-                    className="btn-primary mt-5 w-full py-2.5 px-4 text-sm font-semibold rounded-lg shadow-xs"
+                return (
+                  <article
+                    key={subcategory.id}
+                    className="flex h-full flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:border-[#007a6e]/40 hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    Register
-                    <span aria-hidden="true" className="ml-1.5">→</span>
-                  </button>
-                </article>
-              ))}
+                    <h4 className="text-base sm:text-lg font-bold text-black leading-snug">
+                      {displayTitle}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                      {subcategory.description}
+                    </p>
+
+                    {/* Fee in a light #007a6e tinted box */}
+                    <div className="mt-5 rounded-lg px-3.5 py-2.5 text-sm font-semibold bg-[#007a6e]/10 text-[#007a6e]">
+                      {displayFee}
+                    </div>
+
+                    {/* Filled #007a6e "Register" button */}
+                    <button
+                      type="button"
+                      disabled={isInactive}
+                      onClick={() =>
+                        handleSubcategoryClick(
+                          activeCategory.id,
+                          subcategory.id
+                        )
+                      }
+                      className="btn-primary mt-5 w-full py-2.5 px-4 text-sm font-semibold rounded-lg shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isInactive ? "Currently Unavailable" : "Register"}
+                      {!isInactive && (
+                        <span aria-hidden="true" className="ml-1.5">
+                          →
+                        </span>
+                      )}
+                    </button>
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}

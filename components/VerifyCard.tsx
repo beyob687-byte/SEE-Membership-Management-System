@@ -1,57 +1,131 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError, apiFetch } from "@/lib/api";
+import { formatProfileDate } from "@/lib/profile";
+
+interface CertificateVerifyResponse {
+  holder_name: string;
+  cert_number: string;
+  issued_on: string;
+  valid_until: string;
+  result: "valid" | "expired" | "revoked";
+}
+
+type VerifyState =
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "found"; data: CertificateVerifyResponse }
+  | { kind: "not_found"; code: string }
+  | { kind: "error"; message: string };
+
+const RESULT_BADGE_STYLES: Record<
+  CertificateVerifyResponse["result"],
+  {
+    label: string;
+    containerClass: string;
+    badgeClass: string;
+    dotClass: string;
+  }
+> = {
+  valid: {
+    label: "Valid & Active",
+    containerClass: "border-[#007a6e]/30 bg-[#f0f8f7]",
+    badgeClass: "bg-[#007a6e] text-white",
+    dotClass: "bg-white",
+  },
+  expired: {
+    label: "Expired",
+    containerClass: "border-amber-200 bg-amber-50",
+    badgeClass: "bg-amber-600 text-white",
+    dotClass: "bg-white",
+  },
+  revoked: {
+    label: "Revoked",
+    containerClass: "border-rose-200 bg-rose-50",
+    badgeClass: "bg-rose-600 text-white",
+    dotClass: "bg-white",
+  },
+};
 
 export default function VerifyCard() {
   const [certInput, setCertInput] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [helperNotice, setHelperNotice] = useState<string | null>(null);
+  const [verifyState, setVerifyState] = useState<VerifyState>({ kind: "idle" });
   const [isInputFocused, setIsInputFocused] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatusMessage(null);
-
-    // Basic front-end validation
-    const trimmed = certInput.trim();
-    if (!trimmed) {
-      setError("Please enter a Certificate ID or scan/upload a QR code.");
+  const verifyCode = useCallback(async (rawCode: string) => {
+    const code = rawCode.trim();
+    if (!code) {
+      setValidationError(
+        "Please enter a Certificate ID or verification code."
+      );
+      setVerifyState({ kind: "idle" });
       return;
     }
 
-    setError(null);
+    setValidationError(null);
+    setHelperNotice(null);
+    setVerifyState({ kind: "loading" });
 
-    // TODO: Connect to future verification API endpoint (e.g. POST /api/verify-certificate)
-    // For now, simulate certificate verification check on the front end
-    setStatusMessage(
-      `Checking certificate "${trimmed}"... (Verification API stub)`
+    try {
+      const data = await apiFetch<CertificateVerifyResponse>(
+        `/certificates/verify/${encodeURIComponent(code)}`,
+        { auth: false }
+      );
+      setVerifyState({ kind: "found", data });
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) {
+        setVerifyState({ kind: "not_found", code });
+      } else {
+        setVerifyState({
+          kind: "error",
+          message:
+            err instanceof ApiError
+              ? err.message
+              : "Could not verify certificate right now. Please try again.",
+        });
+      }
+    }
+  }, []);
+
+  // Automatically verify if arrived via QR link `/?verify=<code>`
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const codeFromQuery = new URLSearchParams(window.location.search).get(
+      "verify"
     );
+    if (codeFromQuery && codeFromQuery.trim()) {
+      setCertInput(codeFromQuery.trim());
+      void verifyCode(codeFromQuery.trim());
+    }
+  }, [verifyCode]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void verifyCode(certInput);
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setError(null);
-      setCertInput(`QR_IMAGE:${file.name}`);
-      setStatusMessage(`Loaded QR image: ${file.name}`);
+      setValidationError(null);
+      setHelperNotice(
+        `Selected QR image "${file.name}". Automatic QR decoding will be added soon — you can enter the certificate ID or verification code directly above.`
+      );
     }
   };
 
   const handleCameraScan = () => {
-    setError(null);
-    setStatusMessage(
-      "Camera scanner preview will open once camera integration is connected."
+    setValidationError(null);
+    setHelperNotice(
+      "Point your device camera at the SEE certificate QR code to open the verification link directly, or enter the code above."
     );
   };
 
-  const handleTrySample = () => {
-    setError(null);
-    setCertInput("SEE-2026-0418");
-    setStatusMessage(
-      'Checking certificate "SEE-2026-0418"... (Verification API stub)'
-    );
-  };
+  const isLoading = verifyState.kind === "loading";
 
   return (
     <div
@@ -61,7 +135,7 @@ export default function VerifyCard() {
           : "border-slate-200/80 shadow-[0_14px_40px_-12px_rgba(15,35,56,0.12)]"
       }`}
     >
-      {/* Card Header styling */}
+      {/* Card Header */}
       <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
         <div className="flex items-center space-x-2.5">
           <div className="w-9 h-9 rounded-xl bg-[#007a6e]/10 flex items-center justify-center text-[#007a6e]">
@@ -94,22 +168,12 @@ export default function VerifyCard() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
-          {/* Label + Try sample ID helper */}
-          <div className="flex items-center justify-between mb-1.5">
-            <label
-              htmlFor="certificate-input"
-              className="block text-xs font-semibold text-slate-700 tracking-wide uppercase"
-            >
-              Certificate ID or QR
-            </label>
-            <button
-              type="button"
-              onClick={handleTrySample}
-              className="text-[11px] font-semibold text-[#007a6e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm cursor-pointer"
-            >
-              Try sample ID
-            </button>
-          </div>
+          <label
+            htmlFor="certificate-input"
+            className="block text-xs font-semibold text-slate-700 tracking-wide uppercase mb-1.5"
+          >
+            Certificate ID or QR
+          </label>
 
           {/* Large text input with camera and upload icon buttons inside right edge */}
           <div className="relative rounded-xl shadow-xs">
@@ -119,17 +183,21 @@ export default function VerifyCard() {
               value={certInput}
               onChange={(e) => {
                 setCertInput(e.target.value);
-                if (error) setError(null);
+                if (validationError) setValidationError(null);
               }}
               onFocus={() => setIsInputFocused(true)}
               onBlur={() => setIsInputFocused(false)}
-              placeholder="e.g. SEE-2026-XXXX or scan QR"
-              aria-invalid={error ? "true" : "false"}
+              placeholder="e.g. SEE-2026-000123 or verification code"
+              aria-invalid={validationError ? "true" : "false"}
               aria-describedby={
-                error ? "cert-error" : statusMessage ? "cert-status" : undefined
+                validationError
+                  ? "cert-error"
+                  : helperNotice
+                    ? "cert-helper"
+                    : undefined
               }
               className={`block w-full rounded-xl py-3.5 pl-4 pr-24 text-sm sm:text-base text-slate-900 placeholder-slate-400 border transition-all duration-150 ease-out focus:outline-none ${
-                error
+                validationError
                   ? "border-red-400 ring-2 ring-red-200"
                   : "border-slate-300 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/20"
               }`}
@@ -137,7 +205,6 @@ export default function VerifyCard() {
 
             {/* Icon buttons container inside right edge */}
             <div className="absolute inset-y-0 right-1.5 flex items-center space-x-1">
-              {/* Camera icon button (Scan QR) */}
               <button
                 type="button"
                 onClick={handleCameraScan}
@@ -166,7 +233,6 @@ export default function VerifyCard() {
                 </svg>
               </button>
 
-              {/* Upload icon button (Upload QR image) */}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -190,7 +256,6 @@ export default function VerifyCard() {
                 </svg>
               </button>
 
-              {/* Hidden file input */}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -203,8 +268,7 @@ export default function VerifyCard() {
             </div>
           </div>
 
-          {/* Validation error message */}
-          {error && (
+          {validationError && (
             <p
               id="cert-error"
               role="alert"
@@ -222,42 +286,114 @@ export default function VerifyCard() {
                   clipRule="evenodd"
                 />
               </svg>
-              <span>{error}</span>
+              <span>{validationError}</span>
             </p>
           )}
         </div>
 
-        {/* Full-width "Check certificate" button, filled #007a6e */}
+        {/* Full-width "Check certificate" button */}
         <button
           type="submit"
-          className="btn-primary w-full py-3.5 px-4 text-base rounded-[10px] font-semibold shadow-sm cursor-pointer"
+          disabled={isLoading}
+          className="btn-primary w-full py-3.5 px-4 text-base rounded-[10px] font-semibold shadow-sm cursor-pointer disabled:opacity-70 disabled:cursor-wait"
         >
-          Check certificate
+          {isLoading ? "Verifying certificate..." : "Check certificate"}
         </button>
 
-        {/* Elevated status feedback box */}
-        {statusMessage && !error && (
+        {/* Helper info notice (camera/upload) */}
+        {helperNotice && !validationError && (
           <div
-            id="cert-status"
+            id="cert-helper"
             role="status"
             aria-live="polite"
-            className="animate-event-fade-up rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] p-3.5 text-xs font-medium text-[#007a6e] flex items-start gap-2"
+            className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600 leading-relaxed"
           >
-            <svg
-              className="w-4 h-4 flex-shrink-0 mt-0.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-              aria-hidden="true"
+            {helperNotice}
+          </div>
+        )}
+
+        {/* Verification Result: Found (valid / expired / revoked) */}
+        {verifyState.kind === "found" && (() => {
+          const { data } = verifyState;
+          const style =
+            RESULT_BADGE_STYLES[data.result] ?? RESULT_BADGE_STYLES.expired;
+
+          return (
+            <div
+              role="status"
+              aria-live="polite"
+              className={`animate-event-fade-up rounded-xl border p-4 space-y-3 ${style.containerClass}`}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-              />
-            </svg>
-            <span className="leading-relaxed">{statusMessage}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${style.badgeClass}`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${style.dotClass}`}
+                    aria-hidden="true"
+                  />
+                  {style.label}
+                </span>
+                <span className="font-mono text-xs font-bold text-slate-800 bg-white/80 px-2.5 py-0.5 rounded-md border border-slate-200">
+                  {data.cert_number}
+                </span>
+              </div>
+
+              <div className="pt-2 border-t border-black/5 space-y-1.5 text-xs">
+                <div>
+                  <span className="text-slate-500">Certificate Holder</span>
+                  <p className="text-sm font-extrabold text-slate-900">
+                    {data.holder_name}
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <span className="text-slate-500 block">Issued On</span>
+                    <strong className="text-slate-800">
+                      {formatProfileDate(data.issued_on)}
+                    </strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">Valid Until</span>
+                    <strong className="text-slate-800">
+                      {formatProfileDate(data.valid_until)}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Verification Result: 404 Not Found */}
+        {verifyState.kind === "not_found" && (
+          <div
+            role="alert"
+            aria-live="polite"
+            className="animate-event-fade-up rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-900 space-y-1"
+          >
+            <div className="flex items-center gap-2 font-bold text-rose-800">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-rose-600 text-white">
+                Not Found
+              </span>
+              <span>Certificate not found</span>
+            </div>
+            <p className="leading-relaxed text-rose-800/90">
+              No SEE membership certificate matched{" "}
+              <strong className="font-mono">{verifyState.code}</strong>. Please
+              check the certificate number or verification code and try again.
+            </p>
+          </div>
+        )}
+
+        {/* Verification Result: Network / Server Error */}
+        {verifyState.kind === "error" && (
+          <div
+            role="alert"
+            aria-live="polite"
+            className="animate-event-fade-up rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs font-medium text-amber-900"
+          >
+            {verifyState.message}
           </div>
         )}
       </form>

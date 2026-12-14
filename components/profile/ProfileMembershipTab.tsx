@@ -1,243 +1,487 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import type { MemberProfileBundle } from "@/types/profile";
-import { formatEtb } from "@/lib/profile";
+import { ApiError, getBackendAssetUrl } from "@/lib/api";
+import {
+  deleteMyApplication,
+  formatDetailLabel,
+  formatDetailValue,
+  formatEtb,
+  formatProfileDate,
+  getCertificateExpiry,
+  getCertificateIssuedAt,
+  getCertificateNumber,
+  getCertificateStatus,
+  parseApplicationDetails,
+  parseMembershipReasons,
+} from "@/lib/profile";
+import { ROUTES } from "@/lib/routes";
+import type { BackendApplication, MemberDashboardData } from "@/types/profile";
 import QrCodePreview from "./QrCodePreview";
 import StatusBadge from "./StatusBadge";
 
 interface ProfileMembershipTabProps {
-  profile: MemberProfileBundle;
-  onOpenPayModal: () => void;
-  onOpenVerifyPreview: () => void;
+  data: MemberDashboardData;
+  onRefresh: () => Promise<void>;
 }
 
 export default function ProfileMembershipTab({
-  profile,
-  onOpenPayModal,
-  onOpenVerifyPreview,
+  data,
+  onRefresh,
 }: ProfileMembershipTabProps) {
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+  const { applications, certificates } = data;
+  const activeCert = certificates[0] ?? null;
 
-  const handleCopyLink = async () => {
-    const url =
-      typeof window !== "undefined"
-        ? `${window.location.origin}${profile.certificate.verifyPath}`
-        : profile.certificate.verifyPath;
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+
+  const certNumber = getCertificateNumber(activeCert);
+  const certIssued = getCertificateIssuedAt(activeCert);
+  const certExpiry = getCertificateExpiry(activeCert);
+  const certStatus = activeCert ? getCertificateStatus(activeCert) : null;
+  const verificationCode = activeCert?.verification_code ?? null;
+
+  const verifyUrl =
+    verificationCode && typeof window !== "undefined"
+      ? `${window.location.origin}/?verify=${encodeURIComponent(verificationCode)}`
+      : verificationCode
+        ? `/?verify=${encodeURIComponent(verificationCode)}`
+        : null;
+
+  const handleCopyVerifyLink = async () => {
+    if (!verifyUrl) return;
     try {
-      await navigator.clipboard?.writeText(url);
+      await navigator.clipboard?.writeText(verifyUrl);
     } catch {
-      // Clipboard may be unavailable in restricted contexts; still give feedback
+      // Ignore clipboard failures in restricted contexts
     }
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  const handleDownloadCertificate = () => {
-    setDownloadNotice(
-      `Certificate ${profile.certificate.certificateId} PDF export will connect to the certificate generator.`
-    );
-    setTimeout(() => setDownloadNotice(null), 3500);
+  const handleDeleteApplication = async (applicationId: string) => {
+    setActionError(null);
+    setActionSuccess(null);
+    setDeletingId(applicationId);
+    try {
+      await deleteMyApplication(applicationId);
+      setConfirmDeleteId(null);
+      setActionSuccess("Pending application withdrawn successfully.");
+      await onRefresh();
+    } catch (err) {
+      setActionError(
+        err instanceof ApiError
+          ? err.message
+          : "Could not delete the application. Please try again."
+      );
+    } finally {
+      setDeletingId(null);
+    }
   };
+
+  const latestApp: BackendApplication | null = applications[0] ?? null;
+  const certHolderName =
+    activeCert?.applications?.full_name ||
+    latestApp?.full_name ||
+    data.user.full_name;
+  const certTierTitle =
+    activeCert?.membership_types?.title ||
+    activeCert?.applications?.membership_types?.title ||
+    latestApp?.membership_types?.title ||
+    "SEE Membership";
 
   return (
     <div className="benefit-panel-enter space-y-6">
-      {/* 4-Step Lifecycle Strip */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-        <h2 className="text-sm font-bold text-slate-900 mb-4">
-          Membership &amp; Verification Lifecycle
-        </h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          {profile.lifecycleSteps.map((step) => (
-            <div
-              key={step.number}
-              className={`p-3.5 rounded-xl border ${
-                step.completed
-                  ? "bg-[#f0f8f7] border-[#007a6e]/25"
-                  : "bg-slate-50 border-slate-200/80"
-              }`}
-            >
-              <div
-                className={`font-mono font-bold ${
-                  step.completed ? "text-[#007a6e]" : "text-slate-400"
-                }`}
-              >
-                {step.number} {step.completed ? "✓" : "•"}
-              </div>
-              <div className="font-bold text-slate-900 mt-1">{step.title}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
-                {step.subtitle}
-              </div>
-            </div>
-          ))}
+      {actionError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
+        >
+          {actionError}
         </div>
-      </section>
+      )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Digital Certificate Credential */}
-        <section className="lg:col-span-7 bg-gradient-to-br from-white to-[#f0f8f7] rounded-2xl border border-[#007a6e]/25 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+      {actionSuccess && (
+        <div
+          role="status"
+          className="rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] px-4 py-3 text-xs font-semibold text-[#007a6e]"
+        >
+          {actionSuccess}
+        </div>
+      )}
+
+      {/* Digital Certificate Credential */}
+      <section className="bg-gradient-to-br from-white to-[#f0f8f7] rounded-2xl border border-[#007a6e]/25 p-6 sm:p-7 shadow-sm">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#007a6e]/15">
           <div>
-            <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#007a6e]/15">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#007a6e]">
-                  Digital Membership Certificate
-                </span>
-                <h2 className="text-xl font-extrabold text-slate-900 mt-1">
-                  {profile.organization.organizationName}
-                </h2>
-              </div>
-              <StatusBadge
-                variant={profile.certificate.isActive ? "verified" : "pending_review"}
-              />
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-4 text-xs">
-              <div>
-                <span className="text-slate-500 block">Certificate ID</span>
-                <strong className="font-mono text-sm text-slate-900 tabular-nums">
-                  {profile.certificate.isActive
-                    ? profile.certificate.certificateId
-                    : "Pending Activation"}
-                </strong>
-              </div>
-              <div>
-                <span className="text-slate-500 block">Category &amp; Tier</span>
-                <strong className="text-slate-900">
-                  {profile.tier.subcategoryTitle}
-                </strong>
-              </div>
-              <div>
-                <span className="text-slate-500 block">Issued Date</span>
-                <strong className="text-slate-900">
-                  {profile.certificate.issuedDate}
-                </strong>
-              </div>
-              <div>
-                <span className="text-slate-500 block">Expiration Date</span>
-                <strong className="text-slate-900">
-                  {profile.certificate.expiresDate}
-                </strong>
-              </div>
-            </div>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#007a6e]">
+              Digital Membership Certificate
+            </span>
+            <h2 className="text-xl font-extrabold text-slate-900 mt-1">
+              {certHolderName}
+            </h2>
           </div>
+          <StatusBadge
+            variant={certStatus ?? "pending_review"}
+            labelOverride={activeCert ? undefined : "Not Issued Yet"}
+          />
+        </div>
 
-          <div className="mt-6 pt-5 border-t border-[#007a6e]/15 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <QrCodePreview size="sm" dimmed={!profile.certificate.isActive} />
-                <p className="text-[11px] text-slate-600 max-w-[200px] leading-relaxed">
-                  Scannable QR code verifies membership status via the public SEE
-                  registry.
-                </p>
+        {activeCert ? (
+          <>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div>
+                <span className="text-slate-500 block">Certificate Number</span>
+                <strong className="font-mono text-sm text-slate-900 tabular-nums">
+                  {certNumber || "—"}
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Membership Tier</span>
+                <strong className="text-slate-900">{certTierTitle}</strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Issued On</span>
+                <strong className="text-slate-900">
+                  {formatProfileDate(certIssued)}
+                </strong>
+              </div>
+              <div>
+                <span className="text-slate-500 block">Valid Until</span>
+                <strong className="text-slate-900">
+                  {formatProfileDate(certExpiry)}
+                </strong>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-5 border-t border-[#007a6e]/15 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <QrCodePreview
+                  size="md"
+                  dimmed={certStatus !== "valid"}
+                  verificationCode={verificationCode}
+                  verifyUrl={verifyUrl}
+                  certificateNumber={certNumber}
+                  showLabel
+                />
+                <div className="text-xs text-slate-600 space-y-1 max-w-xs">
+                  <p className="font-semibold text-slate-800">
+                    Verification Code:{" "}
+                    <span className="font-mono text-[#007a6e]">
+                      {verificationCode}
+                    </span>
+                  </p>
+                  <p className="text-[11px] leading-relaxed">
+                    Anyone can verify this certificate on the SEE public home
+                    page using the certificate number or verification code.
+                  </p>
+                </div>
               </div>
 
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={handleCopyLink}
-                  className="btn-outline text-xs px-3 py-2 rounded-lg cursor-pointer"
+                  onClick={handleCopyVerifyLink}
+                  className="btn-outline text-xs px-3.5 py-2 rounded-lg cursor-pointer"
                 >
                   {copiedLink ? "Copied ✓" : "Copy Verify Link"}
                 </button>
-                <button
-                  type="button"
-                  onClick={onOpenVerifyPreview}
-                  className="btn-outline text-xs px-3 py-2 rounded-lg cursor-pointer"
-                >
-                  Public Preview
-                </button>
-                <button
-                  type="button"
-                  disabled={!profile.certificate.isActive}
-                  onClick={handleDownloadCertificate}
-                  className="btn-primary text-xs px-4 py-2 rounded-lg cursor-pointer"
-                >
-                  Download PDF
-                </button>
+                {verificationCode && (
+                  <Link
+                    href={`/?verify=${encodeURIComponent(verificationCode)}`}
+                    className="btn-primary text-xs px-4 py-2 rounded-lg"
+                  >
+                    Open Public Verify
+                  </Link>
+                )}
               </div>
             </div>
-
-            {downloadNotice && (
-              <p role="status" className="text-xs font-medium text-[#007a6e]">
-                {downloadNotice}
-              </p>
-            )}
-          </div>
-        </section>
-
-        {/* Membership Tier & Renewal Card */}
-        <section className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Current Membership Tier
-            </span>
-            <h2 className="text-lg font-extrabold text-slate-900 mt-1">
-              {profile.tier.subcategoryTitle}
-            </h2>
-            <p className="text-xs text-slate-600 mt-1">
-              {profile.tier.categoryTitle} · {profile.tier.billingCycleLabel}
+          </>
+        ) : (
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-600">
+            <p className="max-w-xl leading-relaxed">
+              No active certificate has been issued for your account yet. Your
+              official SEE membership certificate with a unique certificate
+              number and QR verification code will unlock once your application
+              is approved and annual fee payment is confirmed.
             </p>
-
-            <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="text-2xl font-extrabold text-[#007a6e] tabular-nums">
-                {formatEtb(profile.tier.annualFeeEtb)}{" "}
-                <span className="text-xs font-medium text-slate-500">/ year</span>
-              </div>
-              <div className="text-xs text-slate-500 mt-1">
-                Next payment deadline:{" "}
-                <strong className="text-slate-800">
-                  {profile.tier.nextPaymentDeadline}
-                </strong>
-              </div>
-            </div>
-
-            {typeof profile.tier.volunteerHoursTarget === "number" && (
-              <div className="mt-4 p-3.5 rounded-xl bg-[#f0f8f7] border border-[#007a6e]/15 text-xs">
-                <div className="flex justify-between font-semibold text-slate-800">
-                  <span>Student Volunteer Track</span>
-                  <span className="tabular-nums text-[#007a6e]">
-                    {profile.tier.volunteerHoursLogged ?? 0} /{" "}
-                    {profile.tier.volunteerHoursTarget} hrs
-                  </span>
-                </div>
-                <div className="mt-2 h-2 rounded-full bg-white overflow-hidden">
-                  <div
-                    className="h-full bg-[#007a6e] rounded-full"
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        ((profile.tier.volunteerHoursLogged ?? 0) /
-                          profile.tier.volunteerHoursTarget) *
-                          100
-                      )}%`,
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-
-            <ul className="mt-4 space-y-2 text-xs text-slate-600">
-              {profile.tier.benefits.map((benefit) => (
-                <li key={benefit} className="flex items-start gap-2">
-                  <span className="text-[#007a6e] font-bold mt-0.5" aria-hidden="true">
-                    ✓
-                  </span>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
+            <QrCodePreview size="sm" dimmed />
           </div>
+        )}
+      </section>
 
-          <button
-            type="button"
-            onClick={onOpenPayModal}
-            className="btn-primary mt-5 w-full py-2.5 text-sm rounded-[10px] cursor-pointer"
+      {/* Applications List (Submitted Details + Documents + Delete Pending) */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              My Membership Applications
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Review your submitted application details and supporting
+              documents.
+            </p>
+          </div>
+          <Link
+            href={ROUTES.MEMBERSHIP}
+            className="btn-outline text-xs px-3.5 py-2 rounded-lg"
           >
-            Make Annual Payment
-          </button>
-        </section>
-      </div>
+            + New Application
+          </Link>
+        </div>
+
+        {applications.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200/80 p-10 text-center shadow-xs">
+            <h3 className="text-base font-bold text-slate-900">
+              No membership applications yet
+            </h3>
+            <p className="mt-2 text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+              Choose the membership category that best matches your enterprise,
+              institution, or individual profile to get started.
+            </p>
+            <div className="mt-6">
+              <Link
+                href={ROUTES.MEMBERSHIP}
+                className="btn-primary text-sm px-6 py-2.5 rounded-xl inline-flex"
+              >
+                Choose Membership Category
+              </Link>
+            </div>
+          </div>
+        ) : (
+          applications.map((app) => {
+            const status = (app.status || "pending").toLowerCase();
+            const isPending = status === "pending";
+            const details = parseApplicationDetails(app.details);
+            const detailEntries = Object.entries(details).filter(
+              ([, val]) =>
+                val !== null &&
+                val !== undefined &&
+                val !== "" &&
+                !(Array.isArray(val) && val.length === 0)
+            );
+            const reasons = parseMembershipReasons(app.membership_reasons);
+            const docs = app.documents ?? [];
+
+            return (
+              <article
+                key={app.id}
+                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-5"
+              >
+                {/* Application Header */}
+                <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        {app.membership_types?.title || "Membership Application"}
+                      </h3>
+                      <StatusBadge variant={status} />
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Submitted {formatProfileDate(app.created_at)}
+                      {app.membership_types && (
+                        <>
+                          {" · "}
+                          <span className="font-semibold text-[#007a6e]">
+                            {formatEtb(
+                              app.membership_types.annual_fee,
+                              app.membership_types.currency || "ETB"
+                            )}
+                            /yr
+                          </span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+
+                  {isPending && (
+                    <div className="flex items-center gap-2">
+                      {confirmDeleteId === app.id ? (
+                        <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs">
+                          <span className="font-medium text-rose-800">
+                            Withdraw application?
+                          </span>
+                          <button
+                            type="button"
+                            disabled={deletingId === app.id}
+                            onClick={() => handleDeleteApplication(app.id)}
+                            className="rounded-lg bg-rose-600 px-2.5 py-1 font-semibold text-white hover:bg-rose-700 cursor-pointer disabled:opacity-60"
+                          >
+                            {deletingId === app.id ? "Deleting..." : "Confirm"}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deletingId === app.id}
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="rounded-lg px-2 py-1 font-medium text-slate-600 hover:bg-white cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(app.id)}
+                          className="rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                        >
+                          Delete Pending Application
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* Rejection Reason */}
+                {status === "rejected" && app.rejection_reason && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-900"
+                  >
+                    <strong className="font-bold">Rejection Reason:</strong>{" "}
+                    {app.rejection_reason}
+                  </div>
+                )}
+
+                {/* Applicant Contact Info */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    Applicant Information
+                  </h4>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
+                      <dt className="text-slate-500">Full Name</dt>
+                      <dd className="font-semibold text-slate-900 mt-0.5">
+                        {app.full_name || "—"}
+                      </dd>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
+                      <dt className="text-slate-500">Email</dt>
+                      <dd className="font-semibold text-slate-900 mt-0.5 break-all">
+                        {app.email || "—"}
+                      </dd>
+                    </div>
+                    <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
+                      <dt className="text-slate-500">Phone</dt>
+                      <dd className="font-semibold text-slate-900 mt-0.5">
+                        {app.phone || "—"}
+                      </dd>
+                    </div>
+                    {app.national_id && (
+                      <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
+                        <dt className="text-slate-500">National ID</dt>
+                        <dd className="font-semibold text-slate-900 mt-0.5">
+                          {app.national_id}
+                        </dd>
+                      </div>
+                    )}
+                    {app.referral_source && (
+                      <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100">
+                        <dt className="text-slate-500">Referral Source</dt>
+                        <dd className="font-semibold text-slate-900 mt-0.5">
+                          {app.referral_source}
+                        </dd>
+                      </div>
+                    )}
+                    {reasons.length > 0 && (
+                      <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-100 sm:col-span-2 lg:col-span-3">
+                        <dt className="text-slate-500">
+                          Reasons for Joining SEE
+                        </dt>
+                        <dd className="font-semibold text-slate-900 mt-0.5">
+                          {reasons.join(", ")}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                </div>
+
+                {/* Category-Specific Submitted Details */}
+                {detailEntries.length > 0 && (
+                  <div>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                      Submitted Membership Details
+                    </h4>
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      {detailEntries.map(([key, val]) => (
+                        <div
+                          key={key}
+                          className="p-3 rounded-xl bg-slate-50/80 border border-slate-100"
+                        >
+                          <dt className="text-slate-500">
+                            {formatDetailLabel(key)}
+                          </dt>
+                          <dd className="font-semibold text-slate-900 mt-0.5 break-words whitespace-pre-line">
+                            {formatDetailValue(val)}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+
+                {/* Uploaded Documents */}
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    Uploaded Supporting Documents ({docs.length})
+                  </h4>
+                  {docs.length === 0 ? (
+                    <p className="text-xs text-slate-500">
+                      No supporting documents were attached to this application.
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                      {docs.map((doc) => {
+                        const docUrl = getBackendAssetUrl(doc.storage_path);
+                        const docLabel = formatDetailLabel(
+                          doc.document_type ||
+                            doc.doc_type ||
+                            doc.field_name ||
+                            "Document"
+                        );
+                        const fileName =
+                          doc.file_name ||
+                          doc.original_name ||
+                          doc.storage_path.split("/").pop() ||
+                          "View document";
+
+                        return (
+                          <div
+                            key={doc.id}
+                            className="p-3.5 rounded-xl border border-slate-200/80 bg-slate-50/50 flex items-center justify-between gap-3"
+                          >
+                            <div className="min-w-0">
+                              <span className="font-bold text-slate-900 block">
+                                {docLabel}
+                              </span>
+                              <span className="font-mono text-[11px] text-slate-600 block truncate mt-0.5">
+                                {fileName}
+                              </span>
+                            </div>
+                            {docUrl && (
+                              <a
+                                href={docUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-outline text-xs px-3 py-1.5 rounded-lg shrink-0"
+                              >
+                                View File
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })
+        )}
+      </section>
     </div>
   );
 }

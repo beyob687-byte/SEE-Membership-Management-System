@@ -1,12 +1,28 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState, type ComponentType, type FormEvent } from "react";
-import { useSearchParams } from "next/navigation";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentType,
+  type FormEvent,
+} from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import useSWR from "swr";
 import { z } from "zod";
 
+import { useAuth } from "@/components/AuthProvider";
+import { ApiError } from "@/lib/api";
 import { ROUTES } from "@/lib/routes";
-import { submitRegistration, type RegistrationSubmissionResult } from "@/lib/membership";
+import {
+  fetchMembershipTypes,
+  formatMembershipFee,
+  mapBackendFieldToFrontend,
+  submitRegistration,
+  type RegistrationSubmissionResult,
+} from "@/lib/membership";
 
 import CommonForm from "../../../SEE Registration form/Common form/CommonForm";
 import type { CommonFormData } from "../../../SEE Registration form/Common form/commonTypes";
@@ -45,7 +61,9 @@ import { honoraryMemberSchema } from "../../../SEE Registration form/main folder
 import "../../../SEE Registration form/styles/common-membership.css";
 
 // Helper to extract Zod issues into field errors map
-function getFieldErrors(issues: readonly { path: PropertyKey[]; message: string }[]): RegistrationFieldErrors {
+function getFieldErrors(
+  issues: readonly { path: PropertyKey[]; message: string }[]
+): RegistrationFieldErrors {
   const fieldErrors: RegistrationFieldErrors = {};
   for (const issue of issues) {
     const fieldName = issue.path.map(String).join(".");
@@ -142,7 +160,6 @@ const defaultHonoraryData: HonoraryMemberFormData = {
   contributionToSEE: "",
 };
 
-// Unified configuration entry interface
 interface MembershipConfigEntry {
   title: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -151,14 +168,18 @@ interface MembershipConfigEntry {
   defaultValues: Record<string, unknown>;
 }
 
-// Helper to look up title from membershipOptions
 function findTitleFromOptions(catId: string, subId: string): string {
   const category = membershipOptions.find((c) => c.id === catId);
   const subcategory = category?.subcategories.find((s) => s.id === subId);
   return subcategory?.title || `${catId} - ${subId}`;
 }
 
-// Single configuration map keyed by "category/subcategory"
+function findFeeFromOptions(catId: string, subId: string): string {
+  const category = membershipOptions.find((c) => c.id === catId);
+  const subcategory = category?.subcategories.find((s) => s.id === subId);
+  return subcategory?.fee || "";
+}
+
 const membershipConfigMap: Record<string, MembershipConfigEntry> = {
   "enterprise/early-stage": {
     title: findTitleFromOptions("enterprise", "early-stage"),
@@ -182,25 +203,37 @@ const membershipConfigMap: Record<string, MembershipConfigEntry> = {
     title: findTitleFromOptions("individual", "individual-member"),
     Form: IndividualMemberForm,
     schema: individualMemberSchema,
-    defaultValues: defaultIndividualMemberData as unknown as Record<string, unknown>,
+    defaultValues: defaultIndividualMemberData as unknown as Record<
+      string,
+      unknown
+    >,
   },
   "institutional/small-institution": {
     title: findTitleFromOptions("institutional", "small-institution"),
     Form: InstitutionalForm,
     schema: institutionalSchema,
-    defaultValues: defaultInstitutionalData as unknown as Record<string, unknown>,
+    defaultValues: defaultInstitutionalData as unknown as Record<
+      string,
+      unknown
+    >,
   },
   "institutional/medium-institution": {
     title: findTitleFromOptions("institutional", "medium-institution"),
     Form: InstitutionalForm,
     schema: institutionalSchema,
-    defaultValues: defaultInstitutionalData as unknown as Record<string, unknown>,
+    defaultValues: defaultInstitutionalData as unknown as Record<
+      string,
+      unknown
+    >,
   },
   "institutional/large-institution": {
     title: findTitleFromOptions("institutional", "large-institution"),
     Form: InstitutionalForm,
     schema: institutionalSchema,
-    defaultValues: defaultInstitutionalData as unknown as Record<string, unknown>,
+    defaultValues: defaultInstitutionalData as unknown as Record<
+      string,
+      unknown
+    >,
   },
   "founding-honorary/founding": {
     title: findTitleFromOptions("founding-honorary", "founding"),
@@ -216,20 +249,88 @@ const membershipConfigMap: Record<string, MembershipConfigEntry> = {
   },
 };
 
+function focusFirstInvalidField(
+  form: HTMLFormElement,
+  errors: RegistrationFieldErrors
+) {
+  const firstInvalidField = Array.from(
+    form.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >("input, select, textarea")
+  ).find((field) => {
+    const fieldName =
+      field.dataset.validationField || field.getAttribute("name");
+    return fieldName ? Boolean(errors[fieldName]) : false;
+  });
+
+  if (firstInvalidField) {
+    window.requestAnimationFrame(() => {
+      firstInvalidField.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      firstInvalidField.focus({ preventScroll: true });
+    });
+  }
+}
+
 function RegistrationContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  const { user, isAuthenticated, isLoading: authLoading, logout } = useAuth();
+
   const category = searchParams.get("category") || "";
   const subcategory = searchParams.get("subcategory") || "";
   const configKey = `${category}/${subcategory}`;
   const config = membershipConfigMap[configKey];
 
+  const {
+    data: liveMemberships,
+    error: membershipsError,
+    isLoading: loadingMemberships,
+  } = useSWR("/memberships", fetchMembershipTypes, {
+    revalidateOnFocus: false,
+  });
+
+  const matchedMembershipType = useMemo(() => {
+    if (!liveMemberships || !subcategory) return null;
+    return (
+      liveMemberships.find(
+        (item) =>
+          item.subcategory?.trim().toLowerCase() ===
+          subcategory.trim().toLowerCase()
+      ) ?? null
+    );
+  }, [liveMemberships, subcategory]);
+
   // Common Form data state
-  const [commonData, setCommonData] = useState<CommonFormData>(initialCommonData);
+  const [commonData, setCommonData] =
+    useState<CommonFormData>(initialCommonData);
+
+  // Prefill full name and email from authenticated user when empty
+  useEffect(() => {
+    if (!user) return;
+    setCommonData((prev) => ({
+      ...prev,
+      fullName: prev.fullName || user.full_name || "",
+      email: prev.email || user.email || "",
+    }));
+  }, [user]);
 
   // Single state object for the selected type's data
-  const [specificData, setSpecificData] = useState<Record<string, unknown>>(() =>
-    config ? { ...config.defaultValues } : {}
+  const [specificData, setSpecificData] = useState<Record<string, unknown>>(
+    () => (config ? { ...config.defaultValues } : {})
   );
+
+  // Submission & Validation States
+  const [validationAttempted, setValidationAttempted] = useState(false);
+  const [backendFieldErrors, setBackendFieldErrors] =
+    useState<RegistrationFieldErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStage, setSubmitStage] = useState<string>("");
+  const [submittedResult, setSubmittedResult] =
+    useState<RegistrationSubmissionResult | null>(null);
+  const [errorSummary, setErrorSummary] = useState<string | null>(null);
 
   // Reset specific data whenever the category/subcategory selection changes
   useEffect(() => {
@@ -237,14 +338,9 @@ function RegistrationContent() {
       setSpecificData({ ...config.defaultValues });
     }
     setValidationAttempted(false);
+    setBackendFieldErrors({});
     setErrorSummary(null);
-  }, [configKey]);
-
-  // Submission & Validation States
-  const [validationAttempted, setValidationAttempted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedResult, setSubmittedResult] = useState<RegistrationSubmissionResult | null>(null);
-  const [errorSummary, setErrorSummary] = useState<string | null>(null);
+  }, [configKey, config]);
 
   // Run validation using commonSchema + active configuration schema
   const validatedFieldErrors = useMemo(() => {
@@ -263,62 +359,113 @@ function RegistrationContent() {
     return errors;
   }, [commonData, specificData, config]);
 
+  const combinedErrors = useMemo<RegistrationFieldErrors>(() => {
+    if (!validationAttempted && Object.keys(backendFieldErrors).length === 0) {
+      return {};
+    }
+    return {
+      ...(validationAttempted ? validatedFieldErrors : {}),
+      ...backendFieldErrors,
+    };
+  }, [validationAttempted, validatedFieldErrors, backendFieldErrors]);
+
+  const currentRegistrationPath = useMemo(() => {
+    const params = new URLSearchParams();
+    if (category) params.set("category", category);
+    if (subcategory) params.set("subcategory", subcategory);
+    const qs = params.toString();
+    return qs ? `${ROUTES.REGISTRATION}?${qs}` : ROUTES.REGISTRATION;
+  }, [category, subcategory]);
+
+  const loginHref = `${ROUTES.LOGIN}?next=${encodeURIComponent(currentRegistrationPath)}`;
+  const registerHref = `${ROUTES.REGISTER}?next=${encodeURIComponent(currentRegistrationPath)}`;
+
   // Submit Handler
-  const handleRegistrationSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleRegistrationSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ) => {
     event.preventDefault();
     setValidationAttempted(true);
+    setBackendFieldErrors({});
 
     const form = event.currentTarget;
-    const errorCount = Object.keys(validatedFieldErrors).length;
 
+    if (!isAuthenticated) {
+      setErrorSummary(
+        "Please sign in or create an account before submitting your membership application."
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    if (!matchedMembershipType?.id) {
+      setErrorSummary(
+        "Could not resolve this membership tier from the server. Please refresh the page or make sure the backend API is running."
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const errorCount = Object.keys(validatedFieldErrors).length;
     if (errorCount > 0) {
       setErrorSummary(
         `Please correct the ${errorCount} error${errorCount > 1 ? "s" : ""} highlighted in the form below.`
       );
-
-      // Find and focus first invalid field smoothly
-      const firstInvalidField = Array.from(
-        form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-          "input, select, textarea"
-        )
-      ).find((field) => {
-        const fieldName =
-          field.dataset.validationField || field.getAttribute("name");
-        return fieldName ? Boolean(validatedFieldErrors[fieldName]) : false;
-      });
-
-      if (firstInvalidField) {
-        window.requestAnimationFrame(() => {
-          firstInvalidField.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-          });
-          firstInvalidField.focus({ preventScroll: true });
-        });
-      }
+      focusFirstInvalidField(form, validatedFieldErrors);
       return;
     }
 
     setErrorSummary(null);
     setIsSubmitting(true);
+    setSubmitStage("Uploading documents and submitting application...");
 
     try {
       const result = await submitRegistration({
+        membershipTypeId: matchedMembershipType.id,
         category,
         subcategory,
         common: commonData,
         specific: specificData,
       });
 
+      setSubmitStage("Application submitted! Redirecting to your profile...");
       setSubmittedResult(result);
-    } catch {
-      setErrorSummary("An unexpected error occurred while submitting your application. Please try again.");
+      router.push(ROUTES.PROFILE);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        if (err.status === 401) {
+          logout();
+          setErrorSummary(
+            "Your session has expired. Please sign in again to submit your application."
+          );
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const mappedErrors: RegistrationFieldErrors = {};
+        for (const [key, msg] of Object.entries(err.fieldErrors || {})) {
+          mappedErrors[mapBackendFieldToFrontend(key)] = msg;
+        }
+        setBackendFieldErrors(mappedErrors);
+        setErrorSummary(err.message);
+
+        if (Object.keys(mappedErrors).length > 0) {
+          focusFirstInvalidField(form, mappedErrors);
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else {
+        setErrorSummary(
+          "An unexpected error occurred while submitting your application. Please try again."
+        );
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  // 1. Success State Screen
+  // 1. Success State Screen (also redirects to /profile)
   if (submittedResult?.success) {
     return (
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
@@ -336,7 +483,11 @@ function RegistrationContent() {
               stroke="currentColor"
               aria-hidden="true"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4.5 12.75l6 6 9-13.5"
+              />
             </svg>
           </div>
 
@@ -349,21 +500,30 @@ function RegistrationContent() {
           </h1>
 
           <p className="mt-4 text-base text-gray-600 leading-relaxed max-w-lg mx-auto">
-            Thank you for applying for Social Enterprise Ethiopia membership. Our team will
-            review your submitted details and documents and reach out with verification and next steps.
+            Thank you for applying for Social Enterprise Ethiopia membership.
+            Redirecting you to your member profile dashboard to track your
+            application status...
           </p>
 
           {submittedResult.applicationId && (
             <div className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gray-100 px-3.5 py-1.5 text-xs font-mono font-medium text-gray-700">
               <span>Application ID:</span>
-              <strong className="text-black">{submittedResult.applicationId}</strong>
+              <strong className="text-black">
+                {submittedResult.applicationId}
+              </strong>
             </div>
           )}
 
-          <div className="mt-8 pt-6 border-t border-gray-100">
+          <div className="mt-8 pt-6 border-t border-gray-100 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={ROUTES.PROFILE}
+              className="btn-primary text-sm sm:text-base px-8 py-3 rounded-xl shadow-sm inline-flex"
+            >
+              Go to Member Profile
+            </Link>
             <Link
               href={ROUTES.HOME}
-              className="btn-primary text-sm sm:text-base px-8 py-3 rounded-xl shadow-sm inline-flex"
+              className="btn-outline text-sm sm:text-base px-6 py-3 rounded-xl inline-flex"
             >
               Back to Home
             </Link>
@@ -400,7 +560,8 @@ function RegistrationContent() {
           </h1>
 
           <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-            Please return to the membership selection page to choose a category and membership type first.
+            Please return to the membership selection page to choose a category
+            and membership type first.
           </p>
 
           <div className="mt-8">
@@ -416,7 +577,12 @@ function RegistrationContent() {
     );
   }
 
-  const { Form: SpecificForm, title: membershipTitle } = config;
+  const { Form: SpecificForm, title: fallbackTitle } = config;
+  const membershipTitle = matchedMembershipType?.title || fallbackTitle;
+  const displayFee = formatMembershipFee(
+    matchedMembershipType,
+    findFeeFromOptions(category, subcategory)
+  );
 
   return (
     <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
@@ -425,17 +591,62 @@ function RegistrationContent() {
         onSubmit={handleRegistrationSubmit}
         noValidate
       >
-        <RegistrationFieldErrorsProvider
-          errors={validationAttempted ? validatedFieldErrors : {}}
-        >
+        <RegistrationFieldErrorsProvider errors={combinedErrors}>
           {/* Header */}
           <header className="membership-registration__header">
             <p className="membership-registration__eyebrow">
               SEE Membership Registration
             </p>
             <h1>Registration Form</h1>
-            <p>Complete the information below to apply for your SEE membership certificate.</p>
+            <p>
+              Complete the information below to apply for your SEE membership
+              certificate.
+            </p>
           </header>
+
+          {/* Auth Required Banner for Unauthenticated Users */}
+          {!authLoading && !isAuthenticated && (
+            <div
+              role="status"
+              className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-xs"
+            >
+              <div className="space-y-1">
+                <p className="font-bold text-amber-950">
+                  Account sign-in required to submit
+                </p>
+                <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
+                  You must be signed in to submit a membership application and
+                  track your approval. Sign in or create a free account and you
+                  will be brought right back to this form.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Link
+                  href={loginHref}
+                  className="btn-primary text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href={registerHref}
+                  className="btn-outline bg-white text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap"
+                >
+                  Create Account
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {/* Backend membership lookup warning */}
+          {!loadingMemberships && (membershipsError || !matchedMembershipType) && (
+            <div
+              role="alert"
+              className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs sm:text-sm text-amber-900"
+            >
+              Unable to load live tier details from the SEE server. Please ensure
+              the backend API is running before submitting your application.
+            </div>
+          )}
 
           {/* Error Summary Banner if attempted and failed */}
           {errorSummary && (
@@ -459,16 +670,28 @@ function RegistrationContent() {
                 />
               </svg>
               <div>
-                <strong className="font-semibold">Incomplete Application:</strong> {errorSummary}
+                <strong className="font-semibold">
+                  Submission Attention Needed:
+                </strong>{" "}
+                {errorSummary}
               </div>
             </div>
           )}
 
-          {/* Selected Membership Summary Card with "Change membership type" link */}
+          {/* Selected Membership Summary Card with live fee & "Change membership type" link */}
           <section className="membership-selected-card">
             <div>
-              <p className="membership-selected-card__label">Selected Membership</p>
-              <h2 className="membership-selected-card__title">{membershipTitle}</h2>
+              <p className="membership-selected-card__label">
+                Selected Membership
+              </p>
+              <h2 className="membership-selected-card__title">
+                {membershipTitle}
+              </h2>
+              {displayFee && (
+                <p className="mt-1.5 inline-flex items-center rounded-lg bg-[#007a6e]/10 px-2.5 py-1 text-xs font-semibold text-[#007a6e]">
+                  {loadingMemberships ? "Loading live fee..." : displayFee}
+                </p>
+              )}
             </div>
             <Link
               href={ROUTES.MEMBERSHIP}
@@ -482,7 +705,9 @@ function RegistrationContent() {
           <section className="membership-form-card">
             <div className="membership-form-card__header">
               <h2>Common Information</h2>
-              <p>This information is required for all membership categories.</p>
+              <p>
+                This information is required for all membership categories.
+              </p>
             </div>
             <CommonForm value={commonData} onChange={setCommonData} />
           </section>
@@ -491,7 +716,9 @@ function RegistrationContent() {
           <section className="membership-form-card">
             <div className="membership-form-card__header">
               <h2>Membership-Specific Information</h2>
-              <p>Complete the specific details required for {membershipTitle}.</p>
+              <p>
+                Complete the specific details required for {membershipTitle}.
+              </p>
             </div>
 
             <SpecificForm
@@ -501,15 +728,61 @@ function RegistrationContent() {
               }
             />
 
+            {/* Upload / Submission Progress Indicator */}
+            {isSubmitting && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-6 rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] p-4 space-y-2"
+              >
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#007a6e]">
+                  <svg
+                    className="animate-spin h-4 w-4 shrink-0"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v8H4z"
+                    />
+                  </svg>
+                  <span>{submitStage || "Submitting application..."}</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#007a6e]/15">
+                  <div className="h-full w-2/3 animate-pulse rounded-full bg-[#007a6e]" />
+                </div>
+              </div>
+            )}
+
             {/* Submit Action */}
-            <div className="mt-8 pt-6 border-t border-gray-100 flex items-center justify-end">
+            <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              {!authLoading && !isAuthenticated ? (
+                <p className="text-xs text-amber-800 font-medium">
+                  Sign in required to submit this application.
+                </p>
+              ) : (
+                <span className="text-xs text-gray-500">
+                  Signed in as{" "}
+                  <strong className="text-gray-800">{user?.email}</strong>
+                </span>
+              )}
+
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="btn-primary min-h-[3rem] px-8 py-3 text-base font-semibold rounded-xl shadow-sm w-full sm:w-auto"
+                disabled={isSubmitting || loadingMemberships}
+                className="btn-primary min-h-[3rem] px-8 py-3 text-base font-semibold rounded-xl shadow-sm w-full sm:w-auto cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting ? (
-                  <span className="flex items-center gap-2">
+                  <span className="flex items-center justify-center gap-2">
                     <svg
                       className="animate-spin h-5 w-5 text-white"
                       fill="none"
@@ -529,7 +802,7 @@ function RegistrationContent() {
                         d="M4 12a8 8 0 018-8v8H4z"
                       />
                     </svg>
-                    Submitting Application...
+                    Uploading &amp; Submitting...
                   </span>
                 ) : (
                   "Submit Registration"

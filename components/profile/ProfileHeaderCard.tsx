@@ -1,22 +1,36 @@
 "use client";
 
-import type { MemberProfileBundle } from "@/types/profile";
-import { formatEtb } from "@/lib/profile";
+import Link from "next/link";
+import type { MemberDashboardData } from "@/types/profile";
+import {
+  formatEtb,
+  getCertificateNumber,
+  getCertificateStatus,
+  getInitials,
+} from "@/lib/profile";
+import { ROUTES } from "@/lib/routes";
 import StatusBadge from "./StatusBadge";
 
 interface ProfileHeaderCardProps {
-  profile: MemberProfileBundle;
-  onPayClick: () => void;
-  onRequestEventClick: () => void;
+  data: MemberDashboardData;
+  onNavigateTab: (tab: "membership" | "payments") => void;
 }
 
 export default function ProfileHeaderCard({
-  profile,
-  onPayClick,
-  onRequestEventClick,
+  data,
+  onNavigateTab,
 }: ProfileHeaderCardProps) {
-  const showExpiringBanner = profile.status === "expiring";
-  const showPendingBanner = profile.status === "pending";
+  const { user, applications, certificates, payments } = data;
+  const latestApp = applications[0] ?? null;
+  const activeCert = certificates[0] ?? null;
+  const certNumber = getCertificateNumber(activeCert);
+  const certStatus = activeCert ? getCertificateStatus(activeCert) : null;
+
+  const appStatus = latestApp ? (latestApp.status || "pending").toLowerCase() : "none";
+  const tierTitle = latestApp?.membership_types?.title || "No Membership Tier Yet";
+  const pendingPayment = payments.find(
+    (p) => (p.status || "").toLowerCase() === "pending"
+  );
 
   return (
     <div className="space-y-4">
@@ -30,98 +44,155 @@ export default function ProfileHeaderCard({
             aria-hidden="true"
             className="w-14 h-14 rounded-2xl bg-[#16324f] text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-xs"
           >
-            {profile.initials}
+            {getInitials(user.full_name)}
           </div>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
-                {profile.displayName}
+                {user.full_name}
               </h1>
-              <StatusBadge variant={profile.status} />
+              <StatusBadge
+                variant={
+                  certStatus === "valid"
+                    ? "active"
+                    : appStatus
+                }
+                labelOverride={
+                  certStatus === "valid"
+                    ? "Active Member · Verified"
+                    : appStatus === "pending"
+                      ? "Application Pending"
+                      : appStatus === "approved"
+                        ? "Application Approved"
+                        : appStatus === "rejected"
+                          ? "Application Rejected"
+                          : "No Application Yet"
+                }
+              />
             </div>
 
             <p className="mt-1 text-xs sm:text-sm text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>
-                Member ID:{" "}
-                <strong className="font-mono font-semibold text-slate-800 tabular-nums">
-                  {profile.certificate.isActive ? profile.memberId : "Pending"}
-                </strong>
-              </span>
+              <span>{user.email}</span>
               <span aria-hidden="true">·</span>
-              <span>{profile.tier.subcategoryTitle}</span>
-              <span aria-hidden="true">·</span>
-              <span>{profile.location}</span>
+              <span>{tierTitle}</span>
+              {certNumber && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Certificate:{" "}
+                    <strong className="font-mono font-semibold text-slate-800 tabular-nums">
+                      {certNumber}
+                    </strong>
+                  </span>
+                </>
+              )}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onRequestEventClick}
-            className="btn-outline text-xs sm:text-sm px-4 py-2.5 rounded-[10px] cursor-pointer"
-          >
-            + Request Event
-          </button>
-          <button
-            type="button"
-            onClick={onPayClick}
-            className="btn-primary text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-[10px] shadow-sm cursor-pointer"
-          >
-            Pay Annual Fee
-          </button>
+          {!latestApp || appStatus === "rejected" ? (
+            <Link
+              href={ROUTES.MEMBERSHIP}
+              className="btn-primary text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-[10px] shadow-sm"
+            >
+              {appStatus === "rejected" ? "Submit New Application" : "Apply for Membership"}
+            </Link>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigateTab("membership")}
+                className="btn-outline text-xs sm:text-sm px-4 py-2.5 rounded-[10px] cursor-pointer"
+              >
+                View Application
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateTab("payments")}
+                className="btn-primary text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-[10px] shadow-sm cursor-pointer"
+              >
+                Payments &amp; Fees
+              </button>
+            </>
+          )}
         </div>
       </section>
 
-      {/* Contextual Alert Strip (only shown when renewal is due or verification pending) */}
-      {showExpiringBanner && (
+      {/* Rejection Alert Banner */}
+      {appStatus === "rejected" && latestApp && (
         <div
-          role="status"
-          className="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-amber-950"
+          role="alert"
+          className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-rose-950"
         >
           <div>
             <p className="text-sm font-bold">
-              Annual membership renewal due in {profile.tier.daysUntilRenewal} days (
-              {profile.tier.nextPaymentDeadline})
+              Your {tierTitle} application was not approved
             </p>
-            <p className="text-xs text-amber-900/85 mt-0.5">
-              Complete your {formatEtb(profile.tier.annualFeeEtb)} renewal payment to keep
-              certificate{" "}
-              <span className="font-mono font-semibold">{profile.certificate.certificateId}</span>{" "}
-              active without interruption.
+            <p className="text-xs text-rose-900/90 mt-1 leading-relaxed">
+              <strong>Reason:</strong>{" "}
+              {latestApp.rejection_reason ||
+                "No specific reason was provided. Please review your details and contact SEE if needed."}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onPayClick}
-            className="btn-primary text-xs px-4 py-2.5 rounded-[10px] shrink-0 cursor-pointer"
+          <Link
+            href={ROUTES.MEMBERSHIP}
+            className="btn-primary text-xs px-4 py-2.5 rounded-[10px] shrink-0"
           >
-            Renew Now ({formatEtb(profile.tier.annualFeeEtb)})
-          </button>
+            Re-apply Now
+          </Link>
         </div>
       )}
 
-      {showPendingBanner && (
+      {/* Pending Review Banner */}
+      {appStatus === "pending" && (
         <div
           role="status"
           className="rounded-2xl border border-sky-200 bg-sky-50/90 p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sky-950"
         >
           <div>
             <p className="text-sm font-bold">
-              Membership verification in progress
+              Membership application pending Secretariat review
             </p>
             <p className="text-xs text-sky-900/85 mt-0.5">
-              Your digital certificate will unlock automatically once Secretariat review
-              and annual payment are confirmed.
+              We have received your application for {tierTitle}. Once approved
+              and your membership fee is confirmed, your digital certificate
+              will appear here automatically.
             </p>
           </div>
           <button
             type="button"
-            onClick={onPayClick}
-            className="btn-primary text-xs px-4 py-2.5 rounded-[10px] shrink-0 cursor-pointer"
+            onClick={() => onNavigateTab("membership")}
+            className="btn-outline bg-white text-xs px-4 py-2 rounded-[10px] shrink-0 cursor-pointer"
           >
-            Complete Annual Payment
+            Review Submission
+          </button>
+        </div>
+      )}
+
+      {/* Pending Payment Notice */}
+      {pendingPayment && (
+        <div
+          role="status"
+          className="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-amber-950"
+        >
+          <div>
+            <p className="text-sm font-bold">
+              Pending Membership Fee:{" "}
+              {formatEtb(pendingPayment.amount, pendingPayment.currency || "ETB")}
+            </p>
+            <p className="text-xs text-amber-900/85 mt-0.5">
+              A membership fee invoice is awaiting payment. Online Chapa
+              checkout integration is coming soon.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigateTab("payments")}
+            className="btn-outline bg-white text-xs px-4 py-2 rounded-[10px] shrink-0 cursor-pointer"
+          >
+            View Payment Details
           </button>
         </div>
       )}

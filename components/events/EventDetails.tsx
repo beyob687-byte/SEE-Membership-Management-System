@@ -4,25 +4,40 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import useSWR from "swr";
-import { fetcher } from "@/lib/fecter";
+import { ApiError, apiFetch } from "@/lib/api";
 import { EventItem } from "@/types/event";
 import {
   formatEventDate,
+  getEventDateValue,
   getEventInitials,
   getOrganizationName,
-  normalizeEventsResponse,
 } from "@/lib/event-utils";
 
 interface EventDetailsProps {
   id: string;
 }
 
+const fetchEventById = (eventId: string) =>
+  apiFetch<EventItem | { event: EventItem }>(
+    `/events/${encodeURIComponent(eventId)}`,
+    { auth: false }
+  );
+
 export default function EventDetails({ id }: EventDetailsProps) {
-  const { data, error, isLoading, mutate } = useSWR("/api/events", fetcher);
+  const { data, error, isLoading, mutate } = useSWR(
+    id ? `/events/${id}` : null,
+    () => fetchEventById(id)
+  );
   const [imageError, setImageError] = useState(false);
 
-  const events = normalizeEventsResponse(data);
-  const event = events.find((e: EventItem) => String(e.id) === String(id));
+  const event: EventItem | null =
+    data && typeof data === "object"
+      ? "event" in data && data.event
+        ? data.event
+        : (data as EventItem)
+      : null;
+
+  const isNotFound = error instanceof ApiError && error.status === 404;
 
   // 1. Loading State
   if (isLoading) {
@@ -33,15 +48,9 @@ export default function EventDetails({ id }: EventDetailsProps) {
         aria-busy="true"
         className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16"
       >
-        {/* Back link skeleton */}
         <div className="h-6 w-36 rounded-md skeleton-shimmer bg-gray-200 mb-8" />
-
-        {/* Two-column layout skeleton */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-          {/* Image skeleton */}
           <div className="aspect-[4/3] sm:aspect-[16/10] w-full rounded-2xl skeleton-shimmer bg-gray-200 shadow-sm" />
-
-          {/* Info skeleton */}
           <div className="space-y-6">
             <div className="h-4 w-32 rounded skeleton-shimmer bg-gray-200" />
             <div className="h-9 w-4/5 rounded-md skeleton-shimmer bg-gray-200" />
@@ -59,8 +68,8 @@ export default function EventDetails({ id }: EventDetailsProps) {
     );
   }
 
-  // 2. Error State
-  if (error) {
+  // 2. Error State (non-404)
+  if (error && !isNotFound) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
         <div
@@ -94,7 +103,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
             <button
               type="button"
               onClick={() => mutate()}
-              className="btn-primary text-sm px-5 py-2.5 rounded-lg"
+              className="btn-primary text-sm px-5 py-2.5 rounded-lg cursor-pointer"
             >
               Retry
             </button>
@@ -111,7 +120,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
   }
 
   // 3. Not Found State
-  if (!event) {
+  if (isNotFound || !event) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
         <div
@@ -131,7 +140,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
               />
             </svg>
           </div>
@@ -139,7 +148,8 @@ export default function EventDetails({ id }: EventDetailsProps) {
             Event not found
           </h2>
           <p className="text-sm text-gray-600 mb-6">
-            The event you are looking for does not exist or may have been removed.
+            The event you are looking for does not exist or may have been
+            removed.
           </p>
           <Link
             href="/events"
@@ -153,14 +163,13 @@ export default function EventDetails({ id }: EventDetailsProps) {
   }
 
   // 4. Success State
-  const formattedDate = formatEventDate(event.event_Date);
+  const formattedDate = formatEventDate(getEventDateValue(event));
   const organizationName = getOrganizationName(event);
   const hasValidImage = Boolean(event.image_url) && !imageError;
   const hasRegistrationUrl = Boolean(event.registration_url?.trim());
 
   return (
     <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-      {/* "Back to events" link at the top with left-nudging arrow on hover */}
       <div className="mb-8">
         <Link
           href="/events"
@@ -184,9 +193,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
         </Link>
       </div>
 
-      {/* Two-column layout on desktop: image on one side, info on the other */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-        {/* Left column: Large event image */}
         <div className="animate-event-fade-up opacity-0 rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm bg-gray-50 relative aspect-[4/3] sm:aspect-[16/10] w-full">
           {hasValidImage ? (
             <Image
@@ -210,12 +217,10 @@ export default function EventDetails({ id }: EventDetailsProps) {
           )}
         </div>
 
-        {/* Right column: Event information */}
         <div
           style={{ animationDelay: "100ms" }}
           className="animate-event-fade-up opacity-0 flex flex-col"
         >
-          {/* Metadata badges (Organizer & Date) */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
             {organizationName && (
               <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#007a6e]/10 text-[#007a6e]">
@@ -243,12 +248,10 @@ export default function EventDetails({ id }: EventDetailsProps) {
             )}
           </div>
 
-          {/* Event name as H1 */}
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-black tracking-tight leading-[1.2]">
             {event.event_name}
           </h1>
 
-          {/* Full description (preserving line breaks) */}
           {event.description && (
             <div className="mt-6 pt-6 border-t border-gray-100">
               <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
@@ -260,7 +263,6 @@ export default function EventDetails({ id }: EventDetailsProps) {
             </div>
           )}
 
-          {/* Register Button */}
           <div className="mt-8 sm:mt-10 pt-6 border-t border-gray-100">
             {hasRegistrationUrl ? (
               <a

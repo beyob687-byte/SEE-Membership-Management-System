@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { EventItem } from "@/types/event";
-import { formatEventDate, getEventInitials, getOrganizationName } from "@/lib/event-utils";
+import {
+  formatEventDate,
+  getEventDateValue,
+  getEventInitials,
+  getOrganizationName,
+} from "@/lib/event-utils";
 
 interface EventCardProps {
   event: EventItem;
@@ -19,7 +24,7 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
   const hasValidImage = Boolean(event.image_url) && !imageError;
   const hasRegistrationUrl = Boolean(event.registration_url?.trim());
   const organization = getOrganizationName(event);
-  const eventDate = formatEventDate(event.event_Date);
+  const eventDate = formatEventDate(getEventDateValue(event));
 
   return (
     <article

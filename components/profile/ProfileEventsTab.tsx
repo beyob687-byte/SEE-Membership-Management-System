@@ -1,150 +1,142 @@
 "use client";
 
 import Link from "next/link";
-import type { MemberProfileBundle } from "@/types/profile";
-import { formatProfileDate } from "@/lib/profile";
-import StatusBadge from "./StatusBadge";
+import useSWR from "swr";
+import { apiFetch } from "@/lib/api";
+import {
+  formatEventDate,
+  getEventDateValue,
+  getOrganizationName,
+  normalizeEventsResponse,
+  sortEventsByDateAsc,
+} from "@/lib/event-utils";
+import { ROUTES } from "@/lib/routes";
+import type { EventItem } from "@/types/event";
 
-interface ProfileEventsTabProps {
-  profile: MemberProfileBundle;
-  onOpenEventRequestModal: () => void;
-}
+const fetchPublicEvents = () =>
+  apiFetch<EventItem[]>("/events", { auth: false });
 
-export default function ProfileEventsTab({
-  profile,
-  onOpenEventRequestModal,
-}: ProfileEventsTabProps) {
+export default function ProfileEventsTab() {
+  const { data, isLoading, error, mutate } = useSWR(
+    "/events",
+    fetchPublicEvents,
+    { revalidateOnFocus: false }
+  );
+
+  const events = sortEventsByDateAsc(normalizeEventsResponse(data));
+
   return (
     <div className="benefit-panel-enter space-y-6">
-      {/* Event Creation Requests */}
       <section className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-base font-bold text-slate-900">
-              Event Creation Requests
+              Upcoming SEE Events
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Submit event proposals to SEE administrators and track approval status.
+              Workshops, networking sessions, and ecosystem events published by
+              Social Enterprise Ethiopia.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenEventRequestModal}
-            className="btn-primary text-xs px-4 py-2.5 rounded-[10px] cursor-pointer"
-          >
-            + Submit Event Request
-          </button>
-        </div>
-
-        {profile.eventRequests.length === 0 ? (
-          <div className="py-10 text-center">
-            <p className="text-sm font-semibold text-slate-800">
-              No event requests submitted yet
-            </p>
-            <p className="text-xs text-slate-500 mt-1">
-              Propose a workshop, demo day, or meetup for SEE administrator review.
-            </p>
-          </div>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {profile.eventRequests.map((req) => (
-              <article
-                key={req.id}
-                className="rounded-xl border border-slate-200/80 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 hover:border-[#007a6e]/35 transition-colors"
-              >
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-mono text-slate-400">
-                      {req.id}
-                    </span>
-                    <StatusBadge variant={req.status} />
-                    <span className="text-[11px] text-slate-400">
-                      · Submitted {req.submittedAt}
-                    </span>
-                  </div>
-
-                  <h3 className="text-sm font-bold text-slate-900 pt-0.5">
-                    {req.eventName}
-                  </h3>
-
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {req.description}
-                  </p>
-
-                  <p className="text-xs text-slate-500">
-                    Proposed Date:{" "}
-                    <strong className="text-slate-700">
-                      {formatProfileDate(req.proposedDate)}
-                    </strong>
-                    {req.adminNote && (
-                      <>
-                        {" · "}
-                        <span className="text-slate-600">{req.adminNote}</span>
-                      </>
-                    )}
-                  </p>
-                </div>
-
-                {req.status === "changes_requested" && (
-                  <button
-                    type="button"
-                    onClick={onOpenEventRequestModal}
-                    className="btn-outline text-xs px-3 py-1.5 rounded-lg shrink-0 cursor-pointer"
-                  >
-                    Revise &amp; Resubmit
-                  </button>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Event Participation History */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-        <div className="flex items-center justify-between gap-2 mb-4">
-          <h2 className="text-base font-bold text-slate-900">
-            Event Participation History
-          </h2>
           <Link
-            href="/events"
+            href={ROUTES.EVENTS}
             className="text-xs font-semibold text-[#007a6e] hover:underline"
           >
-            Browse all events →
+            View all events →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {profile.eventParticipation.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between hover:border-[#007a6e]/30 transition-colors"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="font-semibold text-[#007a6e]">{item.date}</span>
-                  <StatusBadge variant={item.status} />
-                </div>
-                <h3 className="text-sm font-bold text-slate-900 mt-2 leading-snug">
-                  {item.eventName}
-                </h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Host: {item.organizationName}
-                </p>
-              </div>
+        {isLoading && (
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[0, 1].map((idx) => (
+              <div
+                key={idx}
+                className="h-32 rounded-xl border border-slate-100 skeleton-shimmer bg-slate-100"
+              />
+            ))}
+          </div>
+        )}
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-600 font-medium">{item.role}</span>
-                <Link
-                  href={item.eventHref || "/events"}
-                  className="font-semibold text-[#007a6e] hover:underline"
+        {!isLoading && error && (
+          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 flex items-center justify-between gap-3">
+            <span>Unable to load events right now.</span>
+            <button
+              type="button"
+              onClick={() => mutate()}
+              className="btn-outline bg-white text-xs px-3 py-1.5 rounded-lg cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {!isLoading && !error && events.length === 0 && (
+          <div className="py-10 text-center">
+            <p className="text-sm font-semibold text-slate-800">
+              No upcoming events right now
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
+              Check back soon for new SEE workshops, demo days, and networking
+              sessions.
+            </p>
+          </div>
+        )}
+
+        {!isLoading && !error && events.length > 0 && (
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {events.slice(0, 6).map((event) => {
+              const dateLabel = formatEventDate(getEventDateValue(event));
+              const orgName = getOrganizationName(event);
+
+              return (
+                <article
+                  key={event.id}
+                  className="rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between hover:border-[#007a6e]/35 transition-colors"
                 >
-                  View Event →
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-semibold text-[#007a6e]">
+                        {dateLabel || "Date TBA"}
+                      </span>
+                      {orgName && (
+                        <span className="text-slate-500 truncate max-w-[60%]">
+                          {orgName}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-sm font-bold text-slate-900 mt-2 leading-snug">
+                      {event.event_name}
+                    </h3>
+                    {event.description && (
+                      <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                        {event.description}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <Link
+                      href={`/events/${event.id}`}
+                      className="font-semibold text-[#007a6e] hover:underline"
+                    >
+                      View Details →
+                    </Link>
+                    {event.registration_url && (
+                      <a
+                        href={event.registration_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-slate-700 hover:text-[#007a6e]"
+                      >
+                        Register ↗
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );

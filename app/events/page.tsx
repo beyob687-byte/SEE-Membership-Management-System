@@ -1,12 +1,22 @@
 "use client";
 
 import useSWR from "swr";
-import { fetcher } from "@/lib/fecter";
-import { normalizeEventsResponse, sortEventsByDateAsc } from "@/lib/event-utils";
+import { apiFetch } from "@/lib/api";
+import {
+  normalizeEventsResponse,
+  sortEventsByDateAsc,
+} from "@/lib/event-utils";
 import EventsGrid from "@/components/events/EventsGrid";
+import type { EventItem } from "@/types/event";
+
+const fetchEventsList = () =>
+  apiFetch<EventItem[] | { events: EventItem[] }>("/events", { auth: false });
 
 export default function EventsPage() {
-  const { data, error, isLoading, mutate } = useSWR("/api/events", fetcher);
+  const { data, error, isLoading, mutate } = useSWR(
+    "/events",
+    fetchEventsList
+  );
 
   const events = normalizeEventsResponse(data);
   const upcomingEventCount = sortEventsByDateAsc(events).length;
@@ -23,11 +33,14 @@ export default function EventsPage() {
               Events
             </h1>
             <p className="hero-animate-2 mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
-              Discover upcoming events, workshops and meetups from Social Enterprise Ethiopia.
+              Discover upcoming events, workshops and meetups from Social
+              Enterprise Ethiopia.
             </p>
           </div>
           <span className="inline-flex items-center rounded-lg border border-[#007a6e]/20 bg-[#f0f8f7] px-3 py-1.5 text-xs font-semibold text-[#007a6e]">
-            {isLoading ? "Loading events" : `${upcomingEventCount} Upcoming ${upcomingEventCount === 1 ? "Event" : "Events"}`}
+            {isLoading
+              ? "Loading events"
+              : `${upcomingEventCount} Upcoming ${upcomingEventCount === 1 ? "Event" : "Events"}`}
           </span>
         </div>
 
