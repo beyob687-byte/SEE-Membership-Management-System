@@ -1,11 +1,11 @@
-const DEFAULT_API_URL = "http://localhost:5000/api";
+const DEFAULT_API_URL = "https://see-backend-1.onrender.com/api";
 
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL
 ).replace(/\/+$/, "");
 
 /**
- * Resolves the origin/root of the backend API server (e.g. "http://localhost:5000")
+ * Resolves the origin/root of the backend API server (e.g. "https://see-backend-1.onrender.com")
  * so static uploads such as `storage_path` can be linked directly.
  */
 export const API_ORIGIN = (() => {
