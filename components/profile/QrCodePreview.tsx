@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 
 interface QrCodePreviewProps {
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "certificate";
   dimmed?: boolean;
   verificationCode?: string | null;
   verifyUrl?: string | null;
@@ -85,7 +85,9 @@ export default function QrCodePreview({
       ? "w-16 h-16 p-1.5"
       : size === "lg"
         ? "w-28 h-28 p-2"
-        : "w-20 h-20 p-2";
+        : size === "certificate"
+          ? "w-24 h-24 sm:w-28 sm:h-28 p-1.5"
+          : "w-20 h-20 p-2";
 
   return (
     <div className="inline-flex flex-col items-center gap-1.5 shrink-0">

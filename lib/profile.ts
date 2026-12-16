@@ -1,5 +1,5 @@
 import { apiFetch } from "./api";
-import { fetchCurrentUser } from "./auth";
+import { fetchCurrentUser, type AuthUser } from "./auth";
 import type {
   BackendApplication,
   BackendCertificate,
@@ -198,6 +198,104 @@ export function getCertificateStatus(
     }
   }
   return "valid";
+}
+
+function pickFirstNonEmptyString(values: unknown[]): string {
+  for (const value of values) {
+    if (typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
+  }
+  return "";
+}
+
+export function getCertificateHolderName(
+  cert?: BackendCertificate | null,
+  fallbackApp?: BackendApplication | null,
+  fallbackUser?: AuthUser | null
+): string {
+  const certDetails = parseApplicationDetails(cert?.applications?.details);
+  const appDetails = parseApplicationDetails(fallbackApp?.details);
+
+  const resolved = pickFirstNonEmptyString([
+    certDetails.companyName,
+    certDetails.organizationName,
+    certDetails.institutionName,
+    certDetails.nomineeName,
+    appDetails.companyName,
+    appDetails.organizationName,
+    appDetails.institutionName,
+    appDetails.nomineeName,
+    cert?.applications?.full_name,
+    fallbackApp?.full_name,
+    fallbackUser?.full_name,
+  ]);
+
+  return resolved || "SEE Member";
+}
+
+export function getCertificateTitle(
+  cert?: BackendCertificate | null,
+  fallbackApp?: BackendApplication | null
+): string {
+  return (
+    pickFirstNonEmptyString([
+      cert?.membership_types?.title,
+      cert?.applications?.membership_types?.title,
+      fallbackApp?.membership_types?.title,
+    ]) || "SEE Member"
+  );
+}
+
+export function getCertificateVerifyUrl(
+  cert?: BackendCertificate | null
+): string | null {
+  const code = cert?.verification_code?.trim();
+  if (!code) return null;
+
+  const path = `/?verify=${encodeURIComponent(code)}`;
+  if (typeof window !== "undefined" && window.location?.origin) {
+    return `${window.location.origin}${path}`;
+  }
+  return path;
+}
+
+export function getPaymentCertificates(
+  payment?: BackendPayment | null
+): BackendCertificate[] {
+  if (!payment?.certificates) return [];
+  return Array.isArray(payment.certificates)
+    ? payment.certificates.filter(Boolean)
+    : [payment.certificates];
+}
+
+export async function verifyChapaPayment(
+  txRef: string
+): Promise<BackendPayment> {
+  const data = await apiFetch<
+    | BackendPayment
+    | {
+        payment?: BackendPayment;
+        certificate?: BackendCertificate | null;
+        certificates?: BackendCertificate | BackendCertificate[] | null;
+      }
+  >(`/payments/verify/${encodeURIComponent(txRef.trim())}`, {
+    method: "GET",
+  });
+
+  if (data && typeof data === "object" && "payment" in data && data.payment) {
+    const payment: BackendPayment = { ...data.payment };
+    if (!payment.certificates) {
+      if (data.certificates) {
+        payment.certificates = data.certificates;
+      } else if (data.certificate) {
+        payment.certificates = data.certificate;
+      }
+    }
+    return payment;
+  }
+
+  return data as BackendPayment;
 }
 
 function normalizeList<T>(data: unknown, key: string): T[] {
