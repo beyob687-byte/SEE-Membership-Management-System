@@ -278,6 +278,8 @@ function RegistrationContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, isAuthenticated, isLoading: authLoading, logout } = useAuth();
+  const [accountPassword, setAccountPassword] = useState("");
+  const [accountConfirmPassword, setAccountConfirmPassword] = useState("");
 
   const category = searchParams.get("category") || "";
   const subcategory = searchParams.get("subcategory") || "";
@@ -415,6 +417,19 @@ function RegistrationContent() {
       return;
     }
 
+    if (!isAuthenticated) {
+      if (accountPassword.length < 8) {
+        setErrorSummary("Password must be at least 8 characters to create your account.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (accountPassword !== accountConfirmPassword) {
+        setErrorSummary("Passwords do not match.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+    }
+
     setErrorSummary(null);
     setIsSubmitting(true);
     setSubmitStage("Uploading documents and submitting application...");
@@ -426,11 +441,16 @@ function RegistrationContent() {
         subcategory,
         common: commonData,
         specific: specificData,
+        password: !isAuthenticated ? accountPassword : undefined,
       });
 
       setSubmitStage("Application submitted! Redirecting to your profile...");
       setSubmittedResult(result);
-      router.push(ROUTES.PROFILE);
+      if (!isAuthenticated) {
+        window.location.href = ROUTES.PROFILE;
+      } else {
+        router.push(ROUTES.PROFILE);
+      }
     } catch (err) {
       if (err instanceof ApiError) {
         if (err.status === 401) {
@@ -766,9 +786,46 @@ function RegistrationContent() {
             {/* Submit Action */}
             <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               {!authLoading && !isAuthenticated ? (
-                <p className="text-xs text-amber-800 font-medium">
-                  Sign in required to submit this application.
-                </p>
+                <div className="w-full mb-4 p-4 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3">
+                  <div>
+                    <h3 className="text-sm font-semibold text-gray-900">
+                      Create Your Member Account
+                    </h3>
+                    <p className="text-xs text-gray-500">
+                      Set a password to access your profile, pay your membership fee, and download your certificate.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-gray-700 mb-1">
+                        Password *
+                      </label>
+                      <input
+                        type="password"
+                        value={accountPassword}
+                        onChange={(e) => setAccountPassword(e.target.value)}
+                        placeholder="At least 8 characters"
+                        minLength={8}
+                        required={!isAuthenticated}
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-gray-700 mb-1">
+                        Confirm Password *
+                      </label>
+                      <input
+                        type="password"
+                        value={accountConfirmPassword}
+                        onChange={(e) => setAccountConfirmPassword(e.target.value)}
+                        placeholder="Re-enter password"
+                        minLength={8}
+                        required={!isAuthenticated}
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
+                      />
+                    </div>
+                  </div>
+                </div>
               ) : (
                 <span className="text-xs text-gray-500">
                   Signed in as{" "}

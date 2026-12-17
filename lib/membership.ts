@@ -25,6 +25,7 @@ export interface RegistrationPayload {
   subcategory: string;
   common: CommonFormData;
   specific: Record<string, unknown>;
+  password?: string;
 }
 
 export interface RegistrationSubmissionResult {
@@ -198,11 +199,29 @@ export async function submitRegistration(
   }
 
   formData.append("details", JSON.stringify(details));
+  if (payload.password) {
+    formData.append("password", payload.password);
+  }
 
-  const created = await apiFetch<Record<string, unknown>>("/applications", {
+  const endpoint = payload.password ? "/applications/apply" : "/applications";
+  const created = await apiFetch<Record<string, unknown>>(endpoint, {
     method: "POST",
     body: formData,
   });
+
+  if (
+    payload.password &&
+    created &&
+    typeof created === "object" &&
+    "token" in created &&
+    typeof created.token === "string" &&
+    "user" in created &&
+    created.user &&
+    typeof window !== "undefined"
+  ) {
+    localStorage.setItem("see_auth_token", created.token);
+    localStorage.setItem("see_auth_user", JSON.stringify(created.user));
+  }
 
   const nested =
     created &&
