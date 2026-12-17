@@ -279,7 +279,7 @@ export async function verifyChapaPayment(
         certificate?: BackendCertificate | null;
         certificates?: BackendCertificate | BackendCertificate[] | null;
       }
-  >(`/payments/verify/${encodeURIComponent(txRef.trim())}`, {
+  >(`/payments/chapa/verify/${encodeURIComponent(txRef.trim())}`, {
     method: "GET",
   });
 

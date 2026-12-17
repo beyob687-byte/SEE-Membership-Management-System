@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { HEADER_NAV_LINKS } from "@/data/content";
 import { useAuth } from "@/components/AuthProvider";
 import { getDashboardRouteForRole, type UserRole } from "@/lib/auth";
@@ -47,11 +47,6 @@ function DesktopNavLinks({ pathname }: { pathname: string | null }) {
       })}
     </nav>
   );
-}
-
-function DesktopNavWithPathname() {
-  const pathname = usePathname();
-  return <DesktopNavLinks pathname={pathname} />;
 }
 
 function getDashboardLabel(role: UserRole): string {
@@ -108,23 +103,6 @@ function DashboardIconButton({
             : userName?.split(" ")[0] || "Profile"}
       </span>
     </Link>
-  );
-}
-
-function DashboardIconWithPathname({
-  role,
-  userName,
-}: {
-  role: UserRole;
-  userName?: string;
-}) {
-  const pathname = usePathname();
-  return (
-    <DashboardIconButton
-      pathname={pathname}
-      role={role}
-      userName={userName}
-    />
   );
 }
 
@@ -210,7 +188,7 @@ function MobileNavLinks({
             }}
             className="btn-outline w-full text-left text-sm py-2.5 px-3.5 rounded-xl cursor-pointer"
           >
-            Sign out
+            Logout
           </button>
         ) : (
           <Link
@@ -226,36 +204,20 @@ function MobileNavLinks({
   );
 }
 
-function MobileNavWithPathname({
-  role,
-  userName,
-  onNavigate,
-  onLogout,
-}: {
-  role: UserRole | null;
-  userName?: string;
-  onNavigate: () => void;
-  onLogout: () => void;
-}) {
-  const pathname = usePathname();
-  return (
-    <MobileNavLinks
-      pathname={pathname}
-      role={role}
-      userName={userName}
-      onNavigate={onNavigate}
-      onLogout={onLogout}
-    />
-  );
-}
-
 export default function HeaderClient() {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, isAuthenticated, logout } = useAuth();
-  const role: UserRole | null = isAuthenticated && user ? user.role : null;
+  const [mounted, setMounted] = useState(false);
+  const role: UserRole | null =
+    mounted && isAuthenticated && user ? user.role : null;
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -317,58 +279,68 @@ export default function HeaderClient() {
             </Link>
           </div>
 
-          <Suspense fallback={<DesktopNavLinks pathname={null} />}>
-            <DesktopNavWithPathname />
-          </Suspense>
+          <DesktopNavLinks pathname={mounted ? pathname : null} />
 
           <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2.5">
             <div className="hidden md:flex items-center gap-2.5">
-              {role && (
-                <Suspense
-                  fallback={
-                    <DashboardIconButton
-                      pathname={null}
-                      role={role}
-                      userName={user?.full_name}
-                    />
-                  }
-                >
-                  <DashboardIconWithPathname
+              {role ? (
+                <>
+                  <DashboardIconButton
+                    pathname={pathname}
                     role={role}
                     userName={user?.full_name}
                   />
-                </Suspense>
-              )}
 
-              {role ? (
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
-                >
-                  Sign out
-                </button>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
+                  >
+                    Logout
+                  </button>
+                </>
               ) : (
-                <Link
-                  href={ROUTES.LOGIN}
-                  className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
-                >
-                  Login
-                </Link>
-              )}
+                <>
+                  <Link
+                    href={ROUTES.LOGIN}
+                    className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
+                  >
+                    Login
+                  </Link>
 
-              {(role === null || role === "member") && (
-                <Link
-                  href={ROUTES.MEMBERSHIP}
-                  className="btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
-                >
-                  Register Now
-                </Link>
+                  <Link
+                    href={ROUTES.MEMBERSHIP}
+                    className="btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
+                  >
+                    Register Now
+                  </Link>
+                </>
               )}
             </div>
 
             <div className="flex md:hidden items-center gap-1.5">
-              {(role === null || role === "member") && (
+              {role ? (
+                <Link
+                  href={getDashboardRouteForRole(role)}
+                  aria-label={getDashboardLabel(role)}
+                  className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#007a6e] hover:border-[#007a6e]/35"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="1.8"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </Link>
+              ) : (
                 <Link
                   href={ROUTES.MEMBERSHIP}
                   className="btn-primary px-2.5 py-2 text-xs rounded-[10px] whitespace-nowrap"
@@ -426,24 +398,13 @@ export default function HeaderClient() {
             : "max-h-0 opacity-0 py-0 pointer-events-none"
         }`}
       >
-        <Suspense
-          fallback={
-            <MobileNavLinks
-              pathname={null}
-              role={role}
-              userName={user?.full_name}
-              onNavigate={() => setMobileMenuOpen(false)}
-              onLogout={handleLogout}
-            />
-          }
-        >
-          <MobileNavWithPathname
-            role={role}
-            userName={user?.full_name}
-            onNavigate={() => setMobileMenuOpen(false)}
-            onLogout={handleLogout}
-          />
-        </Suspense>
+        <MobileNavLinks
+          pathname={mounted ? pathname : null}
+          role={role}
+          userName={user?.full_name}
+          onNavigate={() => setMobileMenuOpen(false)}
+          onLogout={handleLogout}
+        />
       </div>
     </header>
   );

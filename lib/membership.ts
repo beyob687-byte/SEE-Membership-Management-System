@@ -1,5 +1,6 @@
 import type { CommonFormData } from "@/SEE Registration form/Common form/commonTypes";
 import { apiFetch } from "./api";
+import { normalizeAuthUser, saveAuthSession, type AuthUser } from "./auth";
 
 export interface BackendMembershipType {
   id: string;
@@ -33,6 +34,8 @@ export interface RegistrationSubmissionResult {
   message?: string;
   applicationId?: string;
   application?: CreatedApplicationResponse;
+  token?: string;
+  user?: AuthUser;
 }
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -206,8 +209,12 @@ export async function submitRegistration(
   const endpoint = payload.password ? "/applications/apply" : "/applications";
   const created = await apiFetch<Record<string, unknown>>(endpoint, {
     method: "POST",
+    auth: !payload.password,
     body: formData,
   });
+
+  let issuedToken: string | undefined;
+  let issuedUser: AuthUser | undefined;
 
   if (
     payload.password &&
@@ -216,11 +223,14 @@ export async function submitRegistration(
     "token" in created &&
     typeof created.token === "string" &&
     "user" in created &&
-    created.user &&
-    typeof window !== "undefined"
+    created.user
   ) {
-    localStorage.setItem("see_auth_token", created.token);
-    localStorage.setItem("see_auth_user", JSON.stringify(created.user));
+    const normalizedUser = normalizeAuthUser(created.user);
+    if (normalizedUser) {
+      issuedToken = created.token;
+      issuedUser = normalizedUser;
+      saveAuthSession(created.token, normalizedUser);
+    }
   }
 
   const nested =
@@ -243,5 +253,7 @@ export async function submitRegistration(
     message: "Your membership application has been submitted successfully.",
     applicationId: application?.id ? String(application.id) : undefined,
     application,
+    ...(issuedToken ? { token: issuedToken } : {}),
+    ...(issuedUser ? { user: issuedUser } : {}),
   };
 }

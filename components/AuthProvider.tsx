@@ -11,12 +11,15 @@ import {
 } from "react";
 import { ApiError, AUTH_TOKEN_STORAGE_KEY } from "@/lib/api";
 import {
+  AUTH_CHANGE_EVENT,
   clearAuthSession,
   fetchCurrentUser,
   getStoredAuthToken,
   getStoredAuthUser,
   loginWithApi,
+  normalizeAuthUser,
   registerWithApi,
+  saveAuthSession,
   setStoredAuthUser,
   type AuthResponse,
   type AuthUser,
@@ -33,6 +36,7 @@ interface AuthContextValue {
     email: string,
     password: string
   ) => Promise<AuthResponse>;
+  applySession: (token: string, user: AuthUser) => void;
   logout: () => void;
   refreshUser: () => Promise<AuthUser | null>;
   setUser: (user: AuthUser | null) => void;
@@ -52,10 +56,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setUser = useCallback((nextUser: AuthUser | null) => {
-    setUserState(nextUser);
-    if (nextUser) {
-      setStoredAuthUser(nextUser);
+    const normalized = nextUser ? normalizeAuthUser(nextUser) : null;
+    setUserState(normalized);
+    if (normalized) {
+      setStoredAuthUser(normalized);
     }
+  }, []);
+
+  const applySession = useCallback((nextToken: string, nextUser: AuthUser) => {
+    const normalized = normalizeAuthUser(nextUser);
+    if (!normalized || !nextToken) return;
+    saveAuthSession(nextToken, normalized);
+    setToken(nextToken);
+    setUserState(normalized);
   }, []);
 
   const refreshUser = useCallback(async (): Promise<AuthUser | null> => {
@@ -137,17 +150,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     };
 
+    const handleAuthChanged = () => {
+      const nextToken = getStoredAuthToken();
+      const nextUser = getStoredAuthUser();
+      setToken(nextToken);
+      setUserState(nextToken ? nextUser : null);
+    };
+
     window.addEventListener("storage", handleStorage);
+    window.addEventListener(AUTH_CHANGE_EVENT, handleAuthChanged);
     return () => {
       active = false;
       window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(AUTH_CHANGE_EVENT, handleAuthChanged);
     };
   }, [refreshUser]);
 
   const login = useCallback(async (email: string, password: string) => {
     const data = await loginWithApi(email, password);
     setToken(data.token);
-    setUserState(data.user);
+    setUserState(normalizeAuthUser(data.user));
     return data;
   }, []);
 
@@ -155,7 +177,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (full_name: string, email: string, password: string) => {
       const data = await registerWithApi(full_name, email, password);
       setToken(data.token);
-      setUserState(data.user);
+      setUserState(normalizeAuthUser(data.user));
       return data;
     },
     []
@@ -166,14 +188,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       token,
       isLoading,
-      isAuthenticated: Boolean(token && user),
+      isAuthenticated: Boolean(token && user?.id && user?.role),
       login,
       register,
+      applySession,
       logout,
       refreshUser,
       setUser,
     }),
-    [user, token, isLoading, login, register, logout, refreshUser, setUser]
+    [
+      user,
+      token,
+      isLoading,
+      login,
+      register,
+      applySession,
+      logout,
+      refreshUser,
+      setUser,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

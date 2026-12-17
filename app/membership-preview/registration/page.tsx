@@ -277,7 +277,13 @@ function focusFirstInvalidField(
 function RegistrationContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, isAuthenticated, isLoading: authLoading, logout } = useAuth();
+  const {
+    user,
+    isAuthenticated,
+    isLoading: authLoading,
+    applySession,
+    logout,
+  } = useAuth();
   const [accountPassword, setAccountPassword] = useState("");
   const [accountConfirmPassword, setAccountConfirmPassword] = useState("");
 
@@ -380,7 +386,6 @@ function RegistrationContent() {
   }, [category, subcategory]);
 
   const loginHref = `${ROUTES.LOGIN}?next=${encodeURIComponent(currentRegistrationPath)}`;
-  const registerHref = `${ROUTES.REGISTER}?next=${encodeURIComponent(currentRegistrationPath)}`;
 
   // Submit Handler
   const handleRegistrationSubmit = async (
@@ -391,14 +396,6 @@ function RegistrationContent() {
     setBackendFieldErrors({});
 
     const form = event.currentTarget;
-
-    if (!isAuthenticated) {
-      setErrorSummary(
-        "Please sign in or create an account before submitting your membership application."
-      );
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
 
     if (!matchedMembershipType?.id) {
       setErrorSummary(
@@ -418,8 +415,10 @@ function RegistrationContent() {
     }
 
     if (!isAuthenticated) {
-      if (accountPassword.length < 8) {
-        setErrorSummary("Password must be at least 8 characters to create your account.");
+      if (accountPassword.length < 6) {
+        setErrorSummary(
+          "Password must be at least 6 characters to create your account."
+        );
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -444,13 +443,13 @@ function RegistrationContent() {
         password: !isAuthenticated ? accountPassword : undefined,
       });
 
+      if (result.token && result.user) {
+        applySession(result.token, result.user);
+      }
+
       setSubmitStage("Application submitted! Redirecting to your profile...");
       setSubmittedResult(result);
-      if (!isAuthenticated) {
-        window.location.href = ROUTES.PROFILE;
-      } else {
-        router.push(ROUTES.PROFILE);
-      }
+      router.push(ROUTES.PROFILE);
     } catch (err) {
       if (err instanceof ApiError) {
         if (err.status === 401) {
@@ -624,34 +623,26 @@ function RegistrationContent() {
             </p>
           </header>
 
-          {/* Auth Required Banner for Unauthenticated Users */}
+          {/* Returning Member Prompt for Unauthenticated Users */}
           {!authLoading && !isAuthenticated && (
             <div
               role="status"
-              className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-xs"
+              className="rounded-2xl border border-[#007a6e]/20 bg-[#f0f8f7]/60 p-4 sm:p-5 text-sm text-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs"
             >
-              <div className="space-y-1">
-                <p className="font-bold text-amber-950">
-                  Account sign-in required to submit
+              <div className="space-y-0.5">
+                <p className="font-semibold text-slate-900">
+                  New to SEE? Complete this form and set your password at the bottom.
                 </p>
-                <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
-                  You must be signed in to submit a membership application and
-                  track your approval. Sign in or create a free account and you
-                  will be brought right back to this form.
+                <p className="text-xs sm:text-sm text-slate-600">
+                  Your member account and application will be created together on submission.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <Link
                   href={loginHref}
-                  className="btn-primary text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap"
+                  className="btn-outline bg-white text-xs sm:text-sm px-4 py-2 rounded-xl whitespace-nowrap"
                 >
-                  Sign In
-                </Link>
-                <Link
-                  href={registerHref}
-                  className="btn-outline bg-white text-xs sm:text-sm px-4 py-2.5 rounded-xl whitespace-nowrap"
-                >
-                  Create Account
+                  Already have an account? Sign In
                 </Link>
               </div>
             </div>
@@ -783,53 +774,74 @@ function RegistrationContent() {
               </div>
             )}
 
-            {/* Submit Action */}
-            <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              {!authLoading && !isAuthenticated ? (
-                <div className="w-full mb-4 p-4 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3">
+            {/* Inline Account Creation for Unauthenticated Applicants */}
+            {!authLoading && !isAuthenticated && (
+              <div className="mt-8 p-5 rounded-xl border border-gray-200 bg-gray-50/70 space-y-3.5">
+                <div>
+                  <h3 className="text-sm sm:text-base font-semibold text-gray-900">
+                    Create Your Member Account
+                  </h3>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-0.5">
+                    Set a password for{" "}
+                    <strong className="text-gray-800">
+                      {commonData.email.trim() || "your email address"}
+                    </strong>{" "}
+                    to access your profile, pay your membership fee, and download your certificate.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-gray-900">
-                      Create Your Member Account
-                    </h3>
-                    <p className="text-xs text-gray-500">
-                      Set a password to access your profile, pay your membership fee, and download your certificate.
-                    </p>
+                    <label
+                      htmlFor="reg-account-password"
+                      className="block text-xs font-semibold text-gray-700 mb-1"
+                    >
+                      Password *
+                    </label>
+                    <input
+                      id="reg-account-password"
+                      type="password"
+                      autoComplete="new-password"
+                      value={accountPassword}
+                      onChange={(e) => setAccountPassword(e.target.value)}
+                      placeholder="At least 6 characters"
+                      minLength={6}
+                      required={!isAuthenticated}
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
+                    />
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-gray-700 mb-1">
-                        Password *
-                      </label>
-                      <input
-                        type="password"
-                        value={accountPassword}
-                        onChange={(e) => setAccountPassword(e.target.value)}
-                        placeholder="At least 8 characters"
-                        minLength={8}
-                        required={!isAuthenticated}
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-gray-700 mb-1">
-                        Confirm Password *
-                      </label>
-                      <input
-                        type="password"
-                        value={accountConfirmPassword}
-                        onChange={(e) => setAccountConfirmPassword(e.target.value)}
-                        placeholder="Re-enter password"
-                        minLength={8}
-                        required={!isAuthenticated}
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
-                      />
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="reg-account-confirm-password"
+                      className="block text-xs font-semibold text-gray-700 mb-1"
+                    >
+                      Confirm Password *
+                    </label>
+                    <input
+                      id="reg-account-confirm-password"
+                      type="password"
+                      autoComplete="new-password"
+                      value={accountConfirmPassword}
+                      onChange={(e) => setAccountConfirmPassword(e.target.value)}
+                      placeholder="Re-enter password"
+                      minLength={6}
+                      required={!isAuthenticated}
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
+                    />
                   </div>
                 </div>
-              ) : (
+              </div>
+            )}
+
+            {/* Submit Action */}
+            <div className="mt-6 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              {isAuthenticated && user ? (
                 <span className="text-xs text-gray-500">
                   Signed in as{" "}
-                  <strong className="text-gray-800">{user?.email}</strong>
+                  <strong className="text-gray-800">{user.email}</strong>
+                </span>
+              ) : (
+                <span className="text-xs text-gray-500">
+                  Submitting creates your SEE member account and application together.
                 </span>
               )}
 
