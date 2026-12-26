@@ -2,8 +2,9 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { signOut } from "@/app/profile/actions";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/components/AuthProvider";
+import { ROUTES } from "@/lib/routes";
 import {
   LayoutGrid,
   Users,
@@ -52,6 +53,14 @@ export default function Sidebar({
   onCloseMobile,
 }: SidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { logout } = useAuth();
+
+  const handleLogout = () => {
+    onCloseMobile();
+    logout();
+    router.push(ROUTES.LOGIN);
+  };
 
   return (
     <>
@@ -119,17 +128,15 @@ export default function Sidebar({
 
         {pathname !== "/admin" && (
           <div className="sidebar-footer">
-            <form action={signOut}>
-              <button
-                type="submit"
-                className="logout-btn"
-                onClick={onCloseMobile}
-                title={collapsed ? "Sign out" : undefined}
-              >
-                <LogOut size={18} strokeWidth={1.9} />
-                <span className="nav-label">Sign out</span>
-              </button>
-            </form>
+            <button
+              type="button"
+              className="logout-btn"
+              onClick={handleLogout}
+              title={collapsed ? "Sign out" : undefined}
+            >
+              <LogOut size={18} strokeWidth={1.9} />
+              <span className="nav-label">Sign out</span>
+            </button>
           </div>
         )}
       </aside>
