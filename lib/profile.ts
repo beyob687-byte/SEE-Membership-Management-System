@@ -269,6 +269,25 @@ export function getPaymentCertificates(
     : [payment.certificates];
 }
 
+export interface ChapaInitializeResponse {
+  checkout_url: string;
+  tx_ref: string;
+  chapa_reference?: string;
+}
+
+export async function initializeChapaPayment(
+  paymentId: string,
+  returnUrl?: string
+): Promise<ChapaInitializeResponse> {
+  return apiFetch<ChapaInitializeResponse>(
+    `/payments/${encodeURIComponent(paymentId)}/chapa/initialize`,
+    {
+      method: "POST",
+      body: returnUrl ? { return_url: returnUrl } : {},
+    }
+  );
+}
+
 export async function verifyChapaPayment(
   txRef: string
 ): Promise<BackendPayment> {

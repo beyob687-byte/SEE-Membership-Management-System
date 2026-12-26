@@ -23,6 +23,7 @@ import {
   submitRegistration,
   type RegistrationSubmissionResult,
 } from "@/lib/membership";
+import { initializeChapaPayment } from "@/lib/profile";
 
 import CommonForm from "../../../SEE Registration form/Common form/CommonForm";
 import type { CommonFormData } from "../../../SEE Registration form/Common form/commonTypes";
@@ -445,6 +446,31 @@ function RegistrationContent() {
 
       if (result.token && result.user) {
         applySession(result.token, result.user);
+      }
+
+      const appPayments = Array.isArray(result.application?.payments)
+        ? (result.application.payments as Array<{ id?: string; status?: string }>)
+        : [];
+      const pendingPayment = appPayments.find(
+        (p) => p && typeof p.id === "string" && (p.status || "").toLowerCase() === "pending"
+      );
+
+      if (pendingPayment?.id) {
+        try {
+          setSubmitStage("Initializing Chapa checkout...");
+          const returnUrl =
+            typeof window !== "undefined"
+              ? `${window.location.origin}/profile/payment-callback`
+              : undefined;
+          const chapa = await initializeChapaPayment(pendingPayment.id, returnUrl);
+          if (chapa.checkout_url) {
+            setSubmitStage("Redirecting to Chapa payment...");
+            window.location.href = chapa.checkout_url;
+            return;
+          }
+        } catch {
+          // Fall back to /profile where the user can retry Chapa payment
+        }
       }
 
       setSubmitStage("Application submitted! Redirecting to your profile...");

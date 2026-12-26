@@ -1,7 +1,13 @@
 "use client";
 
+import { useState } from "react";
+import { ApiError } from "@/lib/api";
 import type { MemberDashboardData } from "@/types/profile";
-import { formatEtb, formatProfileDate } from "@/lib/profile";
+import {
+  formatEtb,
+  formatProfileDate,
+  initializeChapaPayment,
+} from "@/lib/profile";
 import StatusBadge from "./StatusBadge";
 
 interface ProfilePaymentsTabProps {
@@ -11,9 +17,39 @@ interface ProfilePaymentsTabProps {
 export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
   const { payments, applications } = data;
   const latestTier = applications[0]?.membership_types ?? null;
-  const pendingCount = payments.filter(
+  const pendingPayments = payments.filter(
     (p) => (p.status || "").toLowerCase() === "pending"
-  ).length;
+  );
+  const pendingCount = pendingPayments.length;
+  const firstPendingPayment = pendingPayments[0] ?? null;
+
+  const [payingId, setPayingId] = useState<string | null>(null);
+  const [payError, setPayError] = useState<string | null>(null);
+
+  const handlePayWithChapa = async (paymentId: string) => {
+    setPayError(null);
+    setPayingId(paymentId);
+    try {
+      const returnUrl =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/profile/payment-callback`
+          : undefined;
+      const chapa = await initializeChapaPayment(paymentId, returnUrl);
+      if (chapa.checkout_url) {
+        window.location.href = chapa.checkout_url;
+        return;
+      }
+      setPayError("Chapa did not return a checkout URL. Please try again.");
+    } catch (err) {
+      setPayError(
+        err instanceof ApiError
+          ? err.message
+          : "Could not start Chapa checkout. Please try again."
+      );
+    } finally {
+      setPayingId(null);
+    }
+  };
 
   return (
     <div className="benefit-panel-enter space-y-6">
@@ -37,19 +73,34 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
           </h2>
           <p className="text-xs text-slate-500 mt-1">
             {latestTier?.fee_note ||
-              "Online Chapa payment checkout will be enabled in the next release."}
+              "Pay your annual membership fee securely via Chapa."}
           </p>
         </div>
 
         <button
           type="button"
-          disabled
-          title="Chapa online payment checkout is coming soon"
-          className="btn-primary px-5 py-2.5 text-xs sm:text-sm rounded-[10px] opacity-60 cursor-not-allowed"
+          disabled={!firstPendingPayment || payingId !== null}
+          onClick={() =>
+            firstPendingPayment && void handlePayWithChapa(firstPendingPayment.id)
+          }
+          className="btn-primary px-5 py-2.5 text-xs sm:text-sm rounded-[10px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Pay with Chapa (Coming Soon)
+          {payingId === firstPendingPayment?.id
+            ? "Redirecting to Chapa..."
+            : firstPendingPayment
+              ? "Pay with Chapa"
+              : "No Pending Payment"}
         </button>
       </section>
+
+      {payError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800"
+        >
+          {payError}
+        </div>
+      )}
 
       {pendingCount > 0 && (
         <div
@@ -57,9 +108,8 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
           className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs text-amber-950"
         >
           You have <strong>{pendingCount}</strong> pending payment
-          {pendingCount > 1 ? "s" : ""}. Direct Chapa checkout is coming in the
-          next phase — please check back soon or contact SEE Finance if you need
-          assistance.
+          {pendingCount > 1 ? "s" : ""}. Click <strong>Pay with Chapa</strong>{" "}
+          to complete your payment and receive your certificate.
         </div>
       )}
 
@@ -138,11 +188,13 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
                           {isPending ? (
                             <button
                               type="button"
-                              disabled
-                              title="Chapa checkout coming soon"
-                              className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-500 cursor-not-allowed"
+                              disabled={payingId !== null}
+                              onClick={() => void handlePayWithChapa(payment.id)}
+                              className="inline-flex items-center rounded-lg bg-[#007a6e] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#00665c] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                             >
-                              Chapa (Coming soon)
+                              {payingId === payment.id
+                                ? "Redirecting..."
+                                : "Pay with Chapa"}
                             </button>
                           ) : (
                             <span className="text-[11px] text-slate-400">
@@ -193,10 +245,13 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
                       <div className="pt-1">
                         <button
                           type="button"
-                          disabled
-                          className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-500 cursor-not-allowed"
+                          disabled={payingId !== null}
+                          onClick={() => void handlePayWithChapa(payment.id)}
+                          className="w-full rounded-lg bg-[#007a6e] px-3 py-2 text-xs font-semibold text-white hover:bg-[#00665c] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                         >
-                          Pay with Chapa (Coming soon)
+                          {payingId === payment.id
+                            ? "Redirecting to Chapa..."
+                            : "Pay with Chapa"}
                         </button>
                       </div>
                     )}
