@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import { Suspense } from "react";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -29,7 +30,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Navbar />
+        <Suspense
+          fallback={
+            <header className="site-header" aria-hidden="true">
+              <nav className="navbar container" />
+            </header>
+          }
+        >
+          <Navbar />
+        </Suspense>
         {children}
         <Footer />
       </body>

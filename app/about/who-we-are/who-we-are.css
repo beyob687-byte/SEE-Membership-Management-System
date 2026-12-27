@@ -1,0 +1,267 @@
+
+.who-we-are-page {
+  background: #ffffff;
+  color: #26342f;
+}
+
+/* Shared container */
+.who-container {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+}
+
+/* Hero */
+.who-hero {
+  padding: 75px 0 65px;
+  background: #ffffff;
+}
+
+.who-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #16816f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.who-hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: #25332e;
+}
+
+.who-hero-description {
+  max-width: 600px;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #6b7771;
+}
+
+.who-back-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: #16816f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.who-back-link:hover {
+  color: #0e6658;
+}
+
+/* Introduction */
+.who-section {
+  padding: 70px 0;
+  background: #ffffff;
+}
+
+.who-intro-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.4fr;
+  gap: 60px;
+}
+
+.who-section-heading h2,
+.who-work-heading h2 {
+  margin: 15px 0 0;
+  font-size: 30px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #26342f;
+}
+
+.who-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #eaf5f0;
+  color: #16816f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.who-section-content p {
+  margin: 0 0 20px;
+  color: #68756f;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Vision and Mission */
+.who-purpose-section {
+  padding: 65px 0;
+  background: #f5f8f6;
+}
+
+.who-purpose-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.who-purpose-card {
+  padding: 35px;
+  border: 1px solid #e1e9e4;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.who-purpose-card h2 {
+  margin: 24px 0 14px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #26342f;
+}
+
+.who-purpose-card p {
+  margin: 0;
+  color: #68756f;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* What We Do */
+.who-work-heading {
+  max-width: 620px;
+  margin-bottom: 35px;
+}
+
+.who-work-heading > p {
+  margin-top: 15px;
+  color: #68756f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.who-work-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.who-work-item {
+  padding: 26px;
+  border: 1px solid #e1e9e4;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.who-work-item:hover {
+  border-color: #16816f;
+  transform: translateY(-3px);
+}
+
+.who-work-item h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #26342f;
+}
+
+.who-work-item p {
+  margin: 0;
+  color: #68756f;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Closing section */
+.who-closing {
+  padding: 65px 20px;
+  background: #eaf5f0;
+  text-align: center;
+}
+
+.who-closing h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: #26342f;
+}
+
+.who-closing p {
+  max-width: 650px;
+  margin: 18px auto 25px;
+  color: #68756f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.who-closing-link {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: #16816f;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.who-closing-link:hover {
+  background: #106b5c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .who-hero {
+    padding: 55px 0;
+  }
+
+  .who-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .who-purpose-grid,
+  .who-work-list {
+    grid-template-columns: 1fr;
+  }
+
+  .who-section,
+  .who-purpose-section {
+    padding: 50px 0;
+  }
+
+  .who-purpose-card {
+    padding: 26px;
+  }
+
+  .who-section-heading h2,
+  .who-work-heading h2 {
+    font-size: 26px;
+  }
+
+  .who-closing h2 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .who-container {
+    width: min(100% - 32px, 920px);
+  }
+
+  .who-hero h1 {
+    font-size: 36px;
+  }
+
+  .who-hero-description {
+    font-size: 15px;
+  }
+
+  .who-work-item {
+    padding: 22px;
+  }
+}
