@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { InstitutionalFormProps } from "./institutionalTypes";
@@ -8,35 +9,16 @@ import {
 import FileUploadField from "../../Common form/FileUploadField";
 
 const institutionTypes = [
-  "CSO",
-  "NGO",
-  "University",
-  "Research Institute",
-  "Development Agency",
+  "NGO / CSO",
+  "Government Body",
+  "Academic Institution",
+  "Research or Policy Institution",
+  "Development Organization",
+  "Service Provider",
+  "Incubator / Accelerator / Hub",
+  "Foundation",
+  "Corporate Ecosystem Enabler",
   "Other",
-];
-
-const collaborationOptions = [
-  "Social Enterprise Partnerships",
-  "Community Programs",
-  "Policy Advocacy",
-  "Grant-Funded Initiatives",
-  "B2B Procurement",
-  "Supplier Partnerships",
-  "Research",
-  "Training",
-  "Mentorship",
-  "Funding Support",
-];
-
-const supportProgramOptions = [
-  "Incubation",
-  "Mentorship",
-  "Research",
-  "Training",
-  "Funding",
-  "Business Development",
-  "Technical Support",
 ];
 
 export default function InstitutionalForm({
@@ -47,16 +29,21 @@ export default function InstitutionalForm({
 }: InstitutionalFormProps) {
   const errors = useRegistrationFieldErrors();
 
-  const handleCheckboxToggle = (
-    field: "collaborationAreas" | "supportPrograms",
-    item: string
-  ) => {
-    const list = value[field] || [];
-    const updated = list.includes(item)
-      ? list.filter((i) => i !== item)
-      : [...list, item];
-    onChange({ ...value, [field]: updated });
+  // Automatically classify institution by full-time staff count.
+  const getInstitutionCategory = () => {
+    const count = Number(value.fullTimeStaffCount);
+
+    if (value.fullTimeStaffCount === "" || count < 1) {
+      return "";
+    }
+
+    if (count <= 20) return "Small Institution";
+    if (count <= 100) return "Medium Institution";
+
+    return "Large Institution";
   };
+
+  const institutionCategory = getInstitutionCategory();
 
   return (
     <div className="see-membership-form">
@@ -66,354 +53,728 @@ export default function InstitutionalForm({
         <p>{description}</p>
       </div>
 
-      {/* Institutional Profile */}
+      {/* 1. Institutional Information */}
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Institution Profile</h4>
+          <h4 className="font-bold text-gray-900">
+            Institutional Information
+          </h4>
         </div>
 
-        {/* Institution Name */}
+        {/* Institution Type - Mandatory */}
         <div className="see-form-field">
-          <label htmlFor="institutionName" className="flex items-center">
-            <span>Institution Name</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="institutionType">
+            Institution Type <span>*</span>
           </label>
-          <input
-            id="institutionName"
-            name="institutionName"
-            type="text"
-            data-validation-field="institutionName"
-            value={value.institutionName}
-            onChange={(e) =>
-              onChange({ ...value, institutionName: e.target.value })
-            }
-            placeholder="e.g. Ethiopian Development Foundation"
-            aria-invalid={Boolean(errors.institutionName)}
-            aria-describedby={
-              errors.institutionName ? "error-institutionName" : undefined
-            }
-          />
-          <RegistrationFieldError
-            fieldName="institutionName"
-            error={errors.institutionName}
-          />
-        </div>
 
-        {/* Institution Type */}
-        <div className="see-form-field">
-          <label htmlFor="institutionType" className="flex items-center">
-            <span>Institution Type</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
-          </label>
           <select
             id="institutionType"
             name="institutionType"
             data-validation-field="institutionType"
             value={value.institutionType}
             onChange={(e) =>
-              onChange({ ...value, institutionType: e.target.value })
+              onChange({
+                ...value,
+                institutionType: e.target.value,
+              })
             }
             aria-invalid={Boolean(errors.institutionType)}
-            aria-describedby={
-              errors.institutionType ? "error-institutionType" : undefined
-            }
           >
             <option value="">Select institution type</option>
-            {institutionTypes.map((t) => (
-              <option key={t} value={t}>
-                {t}
+
+            {institutionTypes.map((type) => (
+              <option key={type} value={type}>
+                {type}
               </option>
             ))}
           </select>
+
           <RegistrationFieldError
             fieldName="institutionType"
             error={errors.institutionType}
           />
         </div>
 
-        {/* Registration Type */}
+        {/* Year Established - Mandatory */}
         <div className="see-form-field">
-          <label htmlFor="registrationType" className="flex items-center">
-            <span>Registration Authority / Type</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="yearEstablished">
+            Year Established <span>*</span>
           </label>
-          <input
-            id="registrationType"
-            name="registrationType"
-            type="text"
-            data-validation-field="registrationType"
-            value={value.registrationType}
-            onChange={(e) =>
-              onChange({ ...value, registrationType: e.target.value })
-            }
-            placeholder="e.g. ACSO Registered CSO or Ministry of Trade"
-            aria-invalid={Boolean(errors.registrationType)}
-            aria-describedby={
-              errors.registrationType ? "error-registrationType" : undefined
-            }
-          />
-          <RegistrationFieldError
-            fieldName="registrationType"
-            error={errors.registrationType}
-          />
-        </div>
 
-        {/* Sector */}
-        <div className="see-form-field">
-          <label htmlFor="inst-sector" className="flex items-center">
-            <span>Primary Focus Sector</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
-          </label>
           <input
-            id="inst-sector"
-            name="sector"
-            type="text"
-            data-validation-field="sector"
-            value={value.sector}
-            onChange={(e) => onChange({ ...value, sector: e.target.value })}
-            placeholder="e.g. Education, Health, Economic Empowerment"
-            aria-invalid={Boolean(errors.sector)}
-            aria-describedby={errors.sector ? "error-sector" : undefined}
-          />
-          <RegistrationFieldError fieldName="sector" error={errors.sector} />
-        </div>
-
-        {/* Year Established */}
-        <div className="see-form-field">
-          <label htmlFor="inst-yearEstablished">Year Established</label>
-          <input
-            id="inst-yearEstablished"
+            id="yearEstablished"
             name="yearEstablished"
             type="number"
+            min="1900"
+            max={new Date().getFullYear()}
             data-validation-field="yearEstablished"
             value={value.yearEstablished}
             onChange={(e) =>
               onChange({
                 ...value,
                 yearEstablished:
-                  e.target.value === "" ? "" : Number(e.target.value),
+                  e.target.value === ""
+                    ? ""
+                    : Number(e.target.value),
               })
             }
             placeholder="e.g. 2018"
-            min="1900"
-            max={new Date().getFullYear()}
+            aria-invalid={Boolean(errors.yearEstablished)}
+          />
+
+          <RegistrationFieldError
+            fieldName="yearEstablished"
+            error={errors.yearEstablished}
           />
         </div>
 
-        {/* Address */}
+        {/* Legal Registration Type - Mandatory */}
         <div className="see-form-field">
-          <label htmlFor="inst-address" className="flex items-center">
-            <span>Address</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="legalRegistrationType">
+            Legal Registration Type <span>*</span>
           </label>
+
           <input
-            id="inst-address"
-            name="address"
+            id="legalRegistrationType"
+            name="legalRegistrationType"
             type="text"
-            data-validation-field="address"
-            value={value.address}
-            onChange={(e) => onChange({ ...value, address: e.target.value })}
-            placeholder="e.g. Kirkos Sub-city, Addis Ababa"
-            aria-invalid={Boolean(errors.address)}
-            aria-describedby={errors.address ? "error-address" : undefined}
+            data-validation-field="legalRegistrationType"
+            value={value.legalRegistrationType}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                legalRegistrationType: e.target.value,
+              })
+            }
+            placeholder="Enter applicable legal form"
+            aria-invalid={Boolean(errors.legalRegistrationType)}
           />
-          <RegistrationFieldError fieldName="address" error={errors.address} />
+
+          <RegistrationFieldError
+            fieldName="legalRegistrationType"
+            error={errors.legalRegistrationType}
+          />
         </div>
 
-        {/* Website */}
-        <div className="see-form-field see-form-field--full">
-          <label htmlFor="inst-website">Website</label>
+        {/* Government Body Established by Law */}
+        <div className="see-form-field">
+          <label htmlFor="governmentBodyEstablishedByLaw">
+            Is this a government body established by law? *
+          </label>
+
+          <select
+            id="governmentBodyEstablishedByLaw"
+            value={value.governmentBodyEstablishedByLaw ? "Yes" : "No"}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                governmentBodyEstablishedByLaw: e.target.value === "Yes",
+              })
+            }
+          >
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+
+        {/* Registration Number - Conditional */}
+        <div className="see-form-field">
+          <label htmlFor="registrationNumber">
+            Registration Number
+          </label>
+
           <input
-            id="inst-website"
+            id="registrationNumber"
+            name="registrationNumber"
+            type="text"
+            value={value.registrationNumber}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                registrationNumber: e.target.value,
+              })
+            }
+            placeholder="Enter official registration number"
+          />
+
+          <p className="text-xs text-gray-500">
+            Not required for government bodies established by law.
+          </p>
+        </div>
+
+        {/* Physical Address - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="physicalAddress">
+            Physical Address <span>*</span>
+          </label>
+
+          <textarea
+            id="physicalAddress"
+            name="physicalAddress"
+            data-validation-field="physicalAddress"
+            value={value.physicalAddress}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                physicalAddress: e.target.value,
+              })
+            }
+            rows={2}
+            placeholder="Enter sub-city, woreda, street or landmark"
+            aria-invalid={Boolean(errors.physicalAddress)}
+          />
+
+          <RegistrationFieldError
+            fieldName="physicalAddress"
+            error={errors.physicalAddress}
+          />
+        </div>
+
+        {/* Full-Time Staff Count - Mandatory */}
+        <div className="see-form-field">
+          <label htmlFor="fullTimeStaffCount">
+            Number of Full-Time Staff <span>*</span>
+          </label>
+
+          <input
+            id="fullTimeStaffCount"
+            name="fullTimeStaffCount"
+            type="number"
+            min="1"
+            step="1"
+            data-validation-field="fullTimeStaffCount"
+            value={value.fullTimeStaffCount}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                fullTimeStaffCount:
+                  e.target.value === ""
+                    ? ""
+                    : Number(e.target.value),
+              })
+            }
+            placeholder="Enter number of full-time staff"
+            aria-invalid={Boolean(errors.fullTimeStaffCount)}
+          />
+
+          <RegistrationFieldError
+            fieldName="fullTimeStaffCount"
+            error={errors.fullTimeStaffCount}
+          />
+        </div>
+
+        {/* Automatic Institution Category */}
+        {institutionCategory && (
+          <div className="see-form-field">
+            <label>Institution Category</label>
+
+            <div className="p-3 rounded-lg border border-gray-200 bg-[#eef6f7]">
+              <p className="font-semibold text-[#164e63]">
+                {institutionCategory}
+              </p>
+
+              <p className="text-sm text-gray-600 mt-1">
+                Automatically classified according to the
+                number of full-time staff.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Annual Budget Range - Optional */}
+        <div className="see-form-field">
+          <label htmlFor="annualBudgetRange">
+            Annual Budget Range (Optional)
+          </label>
+
+          <input
+            id="annualBudgetRange"
+            name="annualBudgetRange"
+            type="text"
+            value={value.annualBudgetRange}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                annualBudgetRange: e.target.value,
+              })
+            }
+            placeholder="Enter annual budget range"
+          />
+        </div>
+
+        {/* Website - Optional */}
+        <div className="see-form-field">
+          <label htmlFor="website">
+            Website (Optional)
+          </label>
+
+          <input
+            id="website"
             name="website"
             type="url"
-            data-validation-field="website"
             value={value.website}
-            onChange={(e) => onChange({ ...value, website: e.target.value })}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                website: e.target.value,
+              })
+            }
             placeholder="https://example.org"
+          />
+        </div>
+
+        {/* Institutional Profile Text */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="institutionalProfileText">
+            Institutional Profile Description
+          </label>
+
+          <textarea
+            id="institutionalProfileText"
+            name="institutionalProfileText"
+            value={value.institutionalProfileText}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                institutionalProfileText: e.target.value,
+              })
+            }
+            rows={4}
+            placeholder="Provide a brief profile of your institution (optional)."
+          />
+        </div>
+
+        {/* Logo - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <FileUploadField
+            id="institutionLogo"
+            name="institutionLogo"
+            label="Institutional Logo (Optional)"
+            file={value.institutionLogo}
+            onChange={(file) =>
+              onChange({
+                ...value,
+                institutionLogo: file,
+              })
+            }
+            error={errors.institutionLogo}
           />
         </div>
       </div>
 
-      {/* Contact Person Details */}
+      {/* 2. Engagement and Interests */}
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Contact Person</h4>
+          <h4 className="font-bold text-gray-900">
+            Engagement and Interests
+          </h4>
         </div>
 
-        <div className="see-form-field">
-          <label htmlFor="inst-contactPersonName" className="flex items-center">
-            <span>Contact Person Full Name</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+        {/* Main Areas of Work - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="mainAreasOfWork">
+            Main Areas of Work <span>*</span>
           </label>
+
+          <textarea
+            id="mainAreasOfWork"
+            name="mainAreasOfWork"
+            data-validation-field="mainAreasOfWork"
+            value={value.mainAreasOfWork}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                mainAreasOfWork: e.target.value,
+              })
+            }
+            rows={3}
+            placeholder="Describe your institution's major operational areas."
+            aria-invalid={Boolean(errors.mainAreasOfWork)}
+          />
+
+          <RegistrationFieldError
+            fieldName="mainAreasOfWork"
+            error={errors.mainAreasOfWork}
+          />
+        </div>
+
+        {/* Geographic Coverage - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="geographicCoverage">
+            Geographic Coverage <span>*</span>
+          </label>
+
+          <textarea
+            id="geographicCoverage"
+            name="geographicCoverage"
+            data-validation-field="geographicCoverage"
+            value={value.geographicCoverage}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                geographicCoverage: e.target.value,
+              })
+            }
+            rows={2}
+            placeholder="Describe the areas where your institution operates."
+            aria-invalid={Boolean(errors.geographicCoverage)}
+          />
+
+          <RegistrationFieldError
+            fieldName="geographicCoverage"
+            error={errors.geographicCoverage}
+          />
+        </div>
+
+        {/* Relevant Experience - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="relevantExperience">
+            Relevant Experience (Optional)
+          </label>
+
+          <textarea
+            id="relevantExperience"
+            name="relevantExperience"
+            value={value.relevantExperience}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                relevantExperience: e.target.value,
+              })
+            }
+            rows={3}
+            placeholder="Describe experience supporting social enterprises or entrepreneurship."
+          />
+        </div>
+
+        {/* Areas of Collaboration - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="areasOfCollaboration">
+            Areas of Collaboration <span>*</span>
+          </label>
+
+          <textarea
+            id="areasOfCollaboration"
+            name="areasOfCollaboration"
+            data-validation-field="areasOfCollaboration"
+            value={value.areasOfCollaboration}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                areasOfCollaboration: e.target.value,
+              })
+            }
+            rows={3}
+            placeholder="Describe areas such as training, mentorship, research, market access, advocacy or other collaboration."
+            aria-invalid={Boolean(errors.areasOfCollaboration)}
+          />
+
+          <RegistrationFieldError
+            fieldName="areasOfCollaboration"
+            error={errors.areasOfCollaboration}
+          />
+        </div>
+
+        {/* Expected Contribution - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="expectedContribution">
+            Expected Contribution <span>*</span>
+          </label>
+
+          <textarea
+            id="expectedContribution"
+            name="expectedContribution"
+            data-validation-field="expectedContribution"
+            value={value.expectedContribution}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                expectedContribution: e.target.value,
+              })
+            }
+            rows={3}
+            placeholder="Describe your institution's potential contribution to SEE and its members."
+            aria-invalid={Boolean(errors.expectedContribution)}
+          />
+
+          <RegistrationFieldError
+            fieldName="expectedContribution"
+            error={errors.expectedContribution}
+          />
+        </div>
+
+        {/* Partnership Interests - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="partnershipInterests">
+            Partnership Interests (Optional)
+          </label>
+
+          <textarea
+            id="partnershipInterests"
+            name="partnershipInterests"
+            value={value.partnershipInterests}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                partnershipInterests: e.target.value,
+              })
+            }
+            rows={3}
+            placeholder="Describe potential programme or strategic collaboration interests."
+          />
+        </div>
+
+        {/* Previous Engagement with SEE - Optional */}
+        <div className="see-form-field">
+          <label htmlFor="previousEngagement">
+            Previous Engagement with SEE (Optional)
+          </label>
+
+          <select
+            id="previousEngagement"
+            name="previousEngagement"
+            value={value.previousEngagement}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                previousEngagement: e.target.value as "" | "Yes" | "No",
+              })
+            }
+          >
+            <option value="">Select an option</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+      </div>
+
+      {/* 3. Authorized Representative */}
+      <div className="see-form-section">
+        <div className="see-form-field--full">
+          <h4 className="font-bold text-gray-900">
+            Authorized Representative
+          </h4>
+
+          <p className="text-sm text-gray-600">
+            Provide the details of the institution's authorized representative.
+          </p>
+        </div>
+
+        {/* Representative Full Name - Mandatory */}
+        <div className="see-form-field">
+          <label htmlFor="contactPersonName">
+            Representative's Full Name <span>*</span>
+          </label>
+
           <input
-            id="inst-contactPersonName"
+            id="contactPersonName"
             name="contactPersonName"
             type="text"
             data-validation-field="contactPersonName"
             value={value.contactPersonName}
             onChange={(e) =>
-              onChange({ ...value, contactPersonName: e.target.value })
+              onChange({
+                ...value,
+                contactPersonName: e.target.value,
+              })
             }
-            placeholder="e.g. Sara Haile"
+            placeholder="Enter representative's full name"
             aria-invalid={Boolean(errors.contactPersonName)}
-            aria-describedby={
-              errors.contactPersonName ? "error-contactPersonName" : undefined
-            }
           />
+
           <RegistrationFieldError
             fieldName="contactPersonName"
             error={errors.contactPersonName}
           />
         </div>
 
+        {/* Position / Title - Mandatory */}
         <div className="see-form-field">
-          <label htmlFor="inst-contactPersonPosition" className="flex items-center">
-            <span>Contact Person Position</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="contactPersonPosition">
+            Position / Title <span>*</span>
           </label>
+
           <input
-            id="inst-contactPersonPosition"
+            id="contactPersonPosition"
             name="contactPersonPosition"
             type="text"
             data-validation-field="contactPersonPosition"
             value={value.contactPersonPosition}
             onChange={(e) =>
-              onChange({ ...value, contactPersonPosition: e.target.value })
+              onChange({
+                ...value,
+                contactPersonPosition: e.target.value,
+              })
             }
             placeholder="e.g. Executive Director"
             aria-invalid={Boolean(errors.contactPersonPosition)}
-            aria-describedby={
-              errors.contactPersonPosition
-                ? "error-contactPersonPosition"
-                : undefined
-            }
           />
+
           <RegistrationFieldError
             fieldName="contactPersonPosition"
             error={errors.contactPersonPosition}
           />
         </div>
-      </div>
 
-      {/* Engagement & Programs */}
-      <div className="see-form-section">
-        <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Programs & Collaboration</h4>
-        </div>
-
-        <div className="see-form-field see-form-field--full">
-          <label htmlFor="thematicFocusAreas">Thematic Focus Areas</label>
-          <input
-            id="thematicFocusAreas"
-            name="thematicFocusAreas"
-            type="text"
-            data-validation-field="thematicFocusAreas"
-            value={value.thematicFocusAreas}
-            onChange={(e) =>
-              onChange({ ...value, thematicFocusAreas: e.target.value })
-            }
-            placeholder="e.g. Youth employment, women empowerment, renewable energy"
-          />
-        </div>
-
-        <div className="see-form-field see-form-field--full">
-          <label htmlFor="beneficiaryGroups">Beneficiary Groups</label>
-          <input
-            id="beneficiaryGroups"
-            name="beneficiaryGroups"
-            type="text"
-            data-validation-field="beneficiaryGroups"
-            value={value.beneficiaryGroups}
-            onChange={(e) =>
-              onChange({ ...value, beneficiaryGroups: e.target.value })
-            }
-            placeholder="e.g. Vulnerable communities, university graduates"
-          />
-        </div>
-
-        {/* Collaboration Areas */}
-        <div className="see-form-field--full mt-2">
-          <label className="font-semibold text-gray-900 mb-2 block">
-            Areas of Collaboration
-          </label>
-          <div className="see-form-grid--2 gap-2.5">
-            {collaborationOptions.map((opt) => {
-              const isChecked = value.collaborationAreas.includes(opt);
-              return (
-                <label
-                  key={opt}
-                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 hover:border-[#007a6e]/30 cursor-pointer text-xs sm:text-sm font-medium"
-                >
-                  <input
-                    type="checkbox"
-                    checked={isChecked}
-                    onChange={() =>
-                      handleCheckboxToggle("collaborationAreas", opt)
-                    }
-                  />
-                  <span>{opt}</span>
-                </label>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Support Programs */}
-        <div className="see-form-field--full mt-2">
-          <label className="font-semibold text-gray-900 mb-2 block">
-            Support Programs Provided
-          </label>
-          <div className="see-form-grid--2 gap-2.5">
-            {supportProgramOptions.map((prog) => {
-              const isChecked = value.supportPrograms.includes(prog);
-              return (
-                <label
-                  key={prog}
-                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 hover:border-[#007a6e]/30 cursor-pointer text-xs sm:text-sm font-medium"
-                >
-                  <input
-                    type="checkbox"
-                    checked={isChecked}
-                    onChange={() =>
-                      handleCheckboxToggle("supportPrograms", prog)
-                    }
-                  />
-                  <span>{prog}</span>
-                </label>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Supporting Documents */}
-      <div className="see-form-section">
-        <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Institutional Documents</h4>
-        </div>
-
+        {/* Representative Email - Mandatory */}
         <div className="see-form-field">
+          <label htmlFor="representativeEmail">
+            Email Address <span>*</span>
+          </label>
+
+          <input
+            id="representativeEmail"
+            name="representativeEmail"
+            type="email"
+            data-validation-field="representativeEmail"
+            value={value.representativeEmail}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                representativeEmail: e.target.value,
+              })
+            }
+            placeholder="Enter representative's email"
+            aria-invalid={Boolean(errors.representativeEmail)}
+          />
+
+          <RegistrationFieldError
+            fieldName="representativeEmail"
+            error={errors.representativeEmail}
+          />
+        </div>
+
+        {/* Representative Phone - Mandatory */}
+        <div className="see-form-field">
+          <label htmlFor="representativePhone">
+            Phone Number <span>*</span>
+          </label>
+
+          <input
+            id="representativePhone"
+            name="representativePhone"
+            type="tel"
+            data-validation-field="representativePhone"
+            value={value.representativePhone}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                representativePhone: e.target.value,
+              })
+            }
+            placeholder="Enter representative's phone number"
+            aria-invalid={Boolean(errors.representativePhone)}
+          />
+
+          <RegistrationFieldError
+            fieldName="representativePhone"
+            error={errors.representativePhone}
+          />
+        </div>
+
+        {/* Is Representative the Legal Head? */}
+        <div className="see-form-field">
+          <label htmlFor="representativeIsLegalHead">
+            Is the representative the institution's legal head? *
+          </label>
+
+          <select
+            id="representativeIsLegalHead"
+            value={value.representativeIsLegalHead ? "Yes" : "No"}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                representativeIsLegalHead: e.target.value === "Yes",
+              })
+            }
+          >
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+
+        {/* Alternative Contact - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="alternativeContact">
+            Alternative Contact (Optional)
+          </label>
+
+          <input
+            id="alternativeContact"
+            name="alternativeContact"
+            type="text"
+            value={value.alternativeContact}
+            onChange={(e) =>
+              onChange({
+                ...value,
+                alternativeContact: e.target.value,
+              })
+            }
+            placeholder="Enter alternate representative's name and contact details"
+          />
+        </div>
+      </div>
+
+      {/* 4. Supporting Documents */}
+      <div className="see-form-section">
+        <div className="see-form-field--full">
+          <h4 className="font-bold text-gray-900">
+            Supporting Documents
+          </h4>
+
+          <p className="text-sm text-gray-600">
+            Upload the supporting documents required for institutional registration.
+          </p>
+        </div>
+
+        {/* Certificate of Registration - Where Applicable */}
+        <div className="see-form-field see-form-field--full">
           <FileUploadField
-            id="registrationDocument"
-            name="registrationDocument"
-            label="Registration Document / Certificate"
-            file={value.registrationDocument}
+            id="registrationCertificate"
+            name="registrationCertificate"
+            label="Certificate of Registration (Where Applicable)"
+            file={value.registrationCertificate}
             onChange={(file) =>
-              onChange({ ...value, registrationDocument: file })
+              onChange({
+                ...value,
+                registrationCertificate: file,
+              })
             }
-            error={errors.registrationDocument}
+            error={errors.registrationCertificate}
           />
         </div>
 
-        <div className="see-form-field">
+        {/* Institutional Profile - Mandatory */}
+        <div className="see-form-field see-form-field--full">
           <FileUploadField
-            id="inst-tinDocument"
-            name="tinDocument"
-            label="Tax Identification Number (TIN) Document"
-            file={value.tinDocument}
-            onChange={(file) => onChange({ ...value, tinDocument: file })}
-            error={errors.tinDocument}
+            id="institutionalProfile"
+            name="institutionalProfile"
+            label="Institutional Profile *"
+            file={value.institutionalProfile}
+            onChange={(file) =>
+              onChange({
+                ...value,
+                institutionalProfile: file,
+              })
+            }
+            error={errors.institutionalProfile}
+          />
+        </div>
+
+        {/* Authorization Letter - Conditional */}
+        <div className="see-form-field see-form-field--full">
+          <FileUploadField
+            id="authorizationLetter"
+            name="authorizationLetter"
+            label="Authorization Letter (If Representative Is Not the Institution's Legal Head)"
+            file={value.authorizationLetter}
+            onChange={(file) =>
+              onChange({
+                ...value,
+                authorizationLetter: file,
+              })
+            }
+            error={errors.authorizationLetter}
           />
         </div>
       </div>

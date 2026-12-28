@@ -1,19 +1,75 @@
 "use client";
 
-import type { FoundingMemberFormProps } from "./foundingMemberTypes";
+import type {
+  FoundingMemberFormProps,
+  FoundingMemberFormData,
+} from "./foundingMemberTypes";
+
+const contributionOptions = [
+  "Governance",
+  "Leadership",
+  "Financial support",
+  "Technical expertise",
+  "Institutional development",
+  "Other",
+];
+
+const engagementOptions = [
+  "Advisory",
+  "Strategic",
+  "Networking",
+  "Other",
+];
 
 export default function FoundingMemberForm({
   value,
   onChange,
 }: FoundingMemberFormProps) {
-  const updateField = (
-    field: keyof typeof value,
-    fieldValue: string
+  // Provide default values for fields that may be missing.
+  const safeValue: FoundingMemberFormData = {
+    ...value,
+    status: "Founding",
+    applicantType: value?.applicantType ?? "Individual",
+    currentPositionTitle: value?.currentPositionTitle ?? "",
+    currentOrganization: value?.currentOrganization ?? "",
+    foundingRelationship: value?.foundingRelationship ?? "",
+    yearOfInvolvement: value?.yearOfInvolvement ?? "",
+    foundingOrganization: value?.foundingOrganization ?? "",
+    roleDuringEstablishment: value?.roleDuringEstablishment ?? "",
+    natureOfContribution: Array.isArray(value?.natureOfContribution)
+      ? value.natureOfContribution
+      : [],
+    keyContributions: value?.keyContributions ?? "",
+    supportingEvidence: value?.supportingEvidence ?? "",
+    continuedEngagementInterest: Array.isArray(
+      value?.continuedEngagementInterest
+    )
+      ? value.continuedEngagementInterest
+      : [],
+  };
+
+  const updateField = <K extends keyof FoundingMemberFormData>(
+    field: K,
+    fieldValue: FoundingMemberFormData[K]
   ) => {
     onChange({
-      ...value,
+      ...safeValue,
       [field]: fieldValue,
     });
+  };
+
+  const handleArrayChange = (
+    field: "natureOfContribution" | "continuedEngagementInterest",
+    option: string,
+    checked: boolean
+  ) => {
+    const currentValues = safeValue[field];
+
+    const updatedValues = checked
+      ? [...currentValues, option]
+      : currentValues.filter((item) => item !== option);
+
+    updateField(field, updatedValues);
   };
 
   return (
@@ -21,111 +77,241 @@ export default function FoundingMemberForm({
       <div className="see-form-header">
         <h3>Founding Member Information</h3>
         <p>
-          Please provide information regarding your historical involvement in the founding of SEE.
+          Please provide information about your involvement and
+          contributions to the establishment and development of SEE.
         </p>
       </div>
 
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Founding Record</h4>
+          <h4 className="font-bold text-gray-900">
+            Founding Member Details
+          </h4>
         </div>
 
-        {/* Organization Name */}
-        <div className="see-form-field">
-          <label htmlFor="founding-orgName">
-            Founding Organization Name
-          </label>
-          <input
-            id="founding-orgName"
-            type="text"
-            data-validation-field="organizationName"
-            value={value.organizationName}
-            onChange={(e) => updateField("organizationName", e.target.value)}
-            placeholder="e.g. Social Enterprise Ethiopia Founder Org"
-          />
-        </div>
-
-        {/* Founding Status */}
+        {/* Status Proposed - Mandatory */}
         <div className="see-form-field">
           <label htmlFor="founding-status">
-            Founding Status / Designation
+            Status Proposed
           </label>
           <input
             id="founding-status"
             type="text"
-            data-validation-field="foundingStatus"
-            value={value.foundingStatus}
-            onChange={(e) => updateField("foundingStatus", e.target.value)}
-            placeholder="e.g. Initial Steering Committee"
+            value={safeValue.status}
+            readOnly
           />
         </div>
 
-        {/* Year Joined Inception Team */}
+        {/* Applicant Type - Mandatory */}
+        <div className="see-form-field">
+          <label htmlFor="founding-applicantType">
+            Applicant Type <span>*</span>
+          </label>
+          <select
+            id="founding-applicantType"
+            data-validation-field="applicantType"
+            value={safeValue.applicantType}
+            onChange={(e) =>
+              updateField(
+                "applicantType",
+                e.target.value as "Individual" | "Organization"
+              )
+            }
+          >
+            <option value="Individual">Individual</option>
+            <option value="Organization">Organization</option>
+          </select>
+        </div>
+
+        {/* Current Position - Optional */}
+        <div className="see-form-field">
+          <label htmlFor="founding-position">
+            Current Position / Title (Optional)
+          </label>
+          <input
+            id="founding-position"
+            type="text"
+            value={safeValue.currentPositionTitle}
+            onChange={(e) =>
+              updateField("currentPositionTitle", e.target.value)
+            }
+            placeholder="Enter current professional position or title"
+          />
+        </div>
+
+        {/* Current Organization - Optional */}
+        <div className="see-form-field">
+          <label htmlFor="founding-currentOrganization">
+            Current Organization (Optional)
+          </label>
+          <input
+            id="founding-currentOrganization"
+            type="text"
+            value={safeValue.currentOrganization}
+            onChange={(e) =>
+              updateField("currentOrganization", e.target.value)
+            }
+            placeholder="Enter current organization"
+          />
+        </div>
+
+        {/* Founding Relationship - Mandatory */}
+        <div className="see-form-field">
+          <label htmlFor="founding-relationship">
+            Founding Relationship with SEE <span>*</span>
+          </label>
+          <input
+            id="founding-relationship"
+            type="text"
+            data-validation-field="foundingRelationship"
+            value={safeValue.foundingRelationship}
+            onChange={(e) =>
+              updateField("foundingRelationship", e.target.value)
+            }
+            placeholder="e.g. Founder, founding organization, early leader"
+          />
+        </div>
+
+        {/* Year of Involvement - Mandatory */}
         <div className="see-form-field">
           <label htmlFor="founding-year">
-            Year Joined Inception Team
+            Year of Involvement <span>*</span>
           </label>
           <input
             id="founding-year"
             type="text"
-            data-validation-field="yearJoinedInceptionTeam"
-            value={value.yearJoinedInceptionTeam}
+            data-validation-field="yearOfInvolvement"
+            value={safeValue.yearOfInvolvement}
             onChange={(e) =>
-              updateField("yearJoinedInceptionTeam", e.target.value)
+              updateField("yearOfInvolvement", e.target.value)
             }
             placeholder="e.g. 2018"
           />
         </div>
 
-        {/* Executive Position or Board Role */}
+        {/* Founding Organization - Conditional */}
         <div className="see-form-field">
-          <label htmlFor="founding-boardRole">
-            Executive or Board Role Held
+          <label htmlFor="founding-organization">
+            Founding Organization (If Applicable)
           </label>
           <input
-            id="founding-boardRole"
+            id="founding-organization"
             type="text"
-            data-validation-field="executivePositionOrBoardRole"
-            value={value.executivePositionOrBoardRole}
+            data-validation-field="foundingOrganization"
+            value={safeValue.foundingOrganization}
             onChange={(e) =>
-              updateField("executivePositionOrBoardRole", e.target.value)
+              updateField("foundingOrganization", e.target.value)
             }
-            placeholder="e.g. Founding Board Member"
+            placeholder="Organization represented during SEE's establishment"
           />
         </div>
 
-        {/* Historical Governance Role */}
+        {/* Role During Establishment - Mandatory */}
         <div className="see-form-field see-form-field--full">
-          <label htmlFor="founding-govRole">
-            Historical Governance Contribution
+          <label htmlFor="founding-role">
+            Role During Establishment <span>*</span>
           </label>
           <textarea
-            id="founding-govRole"
-            data-validation-field="historicalGovernanceRole"
-            value={value.historicalGovernanceRole}
+            id="founding-role"
+            data-validation-field="roleDuringEstablishment"
+            value={safeValue.roleDuringEstablishment}
             onChange={(e) =>
-              updateField("historicalGovernanceRole", e.target.value)
+              updateField("roleDuringEstablishment", e.target.value)
             }
             rows={3}
-            placeholder="Summary of your role during the conceptualization and governance of SEE."
+            placeholder="Describe your role during SEE's establishment."
           />
         </div>
 
-        {/* Strategic Track Record */}
+        {/* Nature of Contribution - Mandatory */}
         <div className="see-form-field see-form-field--full">
-          <label htmlFor="founding-trackRecord">
-            Strategic Track Record & Support
+          <label>
+            Nature of Contribution <span>*</span>
+          </label>
+          <p>Select the types of contributions you made to SEE.</p>
+
+          <div className="flex flex-col gap-2 mt-2">
+            {contributionOptions.map((option) => (
+              <label key={option} className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={safeValue.natureOfContribution.includes(option)}
+                  onChange={(e) =>
+                    handleArrayChange(
+                      "natureOfContribution",
+                      option,
+                      e.target.checked
+                    )
+                  }
+                />
+                {option}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        {/* Key Contributions - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="founding-keyContributions">
+            Key Contributions <span>*</span>
           </label>
           <textarea
-            id="founding-trackRecord"
-            data-validation-field="strategicTrackRecord"
-            value={value.strategicTrackRecord}
+            id="founding-keyContributions"
+            data-validation-field="keyContributions"
+            value={safeValue.keyContributions}
             onChange={(e) =>
-              updateField("strategicTrackRecord", e.target.value)
+              updateField("keyContributions", e.target.value)
+            }
+            rows={4}
+            placeholder="Describe your significant contributions to SEE's establishment and development."
+          />
+        </div>
+
+        {/* Supporting Evidence - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="founding-supportingEvidence">
+            Supporting Evidence (Optional)
+          </label>
+          <textarea
+            id="founding-supportingEvidence"
+            value={safeValue.supportingEvidence}
+            onChange={(e) =>
+              updateField("supportingEvidence", e.target.value)
             }
             rows={3}
-            placeholder="Key milestones or institutional support provided to the association."
+            placeholder="Provide details or references to available founding records, minutes, correspondence, or evidence of contributions."
           />
+        </div>
+
+        {/* Continued Engagement - Mandatory */}
+        <div className="see-form-field see-form-field--full">
+          <label>
+            Continued Engagement Interest <span>*</span>
+          </label>
+          <p>
+            Select your areas of interest for continued engagement with SEE.
+          </p>
+
+          <div className="flex flex-col gap-2 mt-2">
+            {engagementOptions.map((option) => (
+              <label key={option} className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={safeValue.continuedEngagementInterest.includes(
+                    option
+                  )}
+                  onChange={(e) =>
+                    handleArrayChange(
+                      "continuedEngagementInterest",
+                      option,
+                      e.target.checked
+                    )
+                  }
+                />
+                {option}
+              </label>
+            ))}
+          </div>
         </div>
       </div>
     </div>

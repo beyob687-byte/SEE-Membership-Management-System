@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -9,35 +10,12 @@ import type {
   IndividualMemberFormData,
   IndividualMemberFormProps,
 } from "./individualMemberTypes";
+
 import {
   getRegistrationFieldAttributes,
   RegistrationFieldError,
   useRegistrationFieldErrors,
 } from "../../../Common form/registrationValidation";
-
-const supportOptions = [
-  "Networking & Collaboration",
-  "Capacity Building & Training",
-  "Policy Advocacy",
-  "Knowledge Sharing",
-  "Mentorship",
-  "Technical & Advisory Support",
-  "Partnership Development",
-  "Funding & Donor Connections",
-];
-
-const skillOptions = [
-  "Business Development",
-  "Social Entrepreneurship",
-  "Marketing & Communication",
-  "Finance & Accounting",
-  "Project Management",
-  "Research",
-  "Monitoring & Evaluation",
-  "Technology & IT",
-  "Legal & Policy",
-  "Mentorship & Coaching",
-];
 
 export default function IndividualMemberForm({
   value,
@@ -46,10 +24,12 @@ export default function IndividualMemberForm({
   const {
     register,
     watch,
+    setValue,
   } = useForm<IndividualMemberFormData>({
     resolver: zodResolver(individualMemberSchema),
     defaultValues: value,
   });
+
   const fieldErrors = useRegistrationFieldErrors();
 
   useEffect(() => {
@@ -62,140 +42,174 @@ export default function IndividualMemberForm({
 
   return (
     <div className="see-membership-form">
+      {/* Header */}
       <div className="see-form-header">
-        <h3>Individual Member Profile</h3>
-        <p>Complete your professional background and areas of interest.</p>
+        <h3>Individual Member Information</h3>
+        <p>
+          Provide your membership type and professional background.
+        </p>
       </div>
 
-      {/* Professional Information */}
+      {/* A. Membership and Professional Information */}
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Professional Background</h4>
+          <h4 className="font-bold text-gray-900">
+            Membership and Professional Information
+          </h4>
         </div>
 
-        {/* Profession */}
+        {/* Individual Membership Type - Mandatory */}
         <div className="see-form-field">
-          <label htmlFor="ind-profession" className="flex items-center">
-            <span>Profession / Occupation</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="individualMembershipType">
+            Individual Membership Type <span>*</span>
           </label>
+
+          <select
+            id="individualMembershipType"
+            {...register("membershipType")}
+            {...getRegistrationFieldAttributes(
+              "membershipType",
+              fieldErrors.membershipType
+            )}
+          >
+            <option value="">Select membership type</option>
+            <option value="Regular Individual">
+              Regular Individual
+            </option>
+            <option value="Student">
+              Student
+            </option>
+          </select>
+
+          <RegistrationFieldError
+            fieldName="membershipType"
+            error={fieldErrors.membershipType}
+          />
+        </div>
+
+        {/* Current Occupation - Mandatory */}
+        <div className="see-form-field">
+          <label htmlFor="ind-profession">
+            Current Occupation <span>*</span>
+          </label>
+
           <input
             id="ind-profession"
+            type="text"
             {...register("profession")}
-            {...getRegistrationFieldAttributes("profession", fieldErrors.profession)}
-            placeholder="e.g. Social Entrepreneur, Consultant, Researcher"
+            {...getRegistrationFieldAttributes(
+              "profession",
+              fieldErrors.profession
+            )}
+            placeholder="e.g. Entrepreneur, Professional, Researcher, Student"
           />
+
           <RegistrationFieldError
             fieldName="profession"
             error={fieldErrors.profession}
           />
         </div>
 
-        {/* Organization */}
+        {/* Organization / Affiliation - Optional */}
         <div className="see-form-field">
-          <label htmlFor="ind-organization">Organization / Workplace</label>
+          <label htmlFor="ind-organization">
+            Organization / Affiliation (Optional)
+          </label>
+
           <input
             id="ind-organization"
+            type="text"
             {...register("organization")}
-            placeholder="Your workplace or affiliated institution"
+            placeholder="Enter your current institution or organization"
           />
         </div>
 
-        {/* Job Title */}
-        <div className="see-form-field">
-          <label htmlFor="ind-jobTitle">Job Title</label>
-          <input
-            id="ind-jobTitle"
-            {...register("jobTitle")}
-            placeholder="e.g. Senior Project Manager"
-          />
-        </div>
-
-        {/* Years of Experience */}
-        <div className="see-form-field">
-          <label htmlFor="ind-experienceYears">Years of Experience</label>
-          <input
-            id="ind-experienceYears"
-            type="number"
-            {...register("experienceYears", {
-              setValueAs: (v) => (v === "" ? "" : Number(v)),
-            })}
-            {...getRegistrationFieldAttributes("experienceYears", fieldErrors.experienceYears)}
-            min="0"
-            placeholder="e.g. 5"
-          />
-          <RegistrationFieldError
-            fieldName="experienceYears"
-            error={fieldErrors.experienceYears}
-          />
-        </div>
-
-        {/* Area of Expertise */}
+        {/* Professional Profile - Optional */}
         <div className="see-form-field see-form-field--full">
-          <label htmlFor="ind-areaOfExpertise" className="flex items-center">
-            <span>Area of Expertise</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="ind-linkedinProfile">
+            Professional Profile (Optional)
           </label>
+
+          <input
+            id="ind-linkedinProfile"
+            type="url"
+            {...register("linkedinProfile")}
+            placeholder="Enter your LinkedIn or other professional profile link"
+          />
+        </div>
+
+        {/* Relevant Experience - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="ind-relevantExperience">
+            Relevant Experience (Optional)
+          </label>
+
           <textarea
-            id="ind-areaOfExpertise"
-            {...register("areaOfExpertise")}
-            {...getRegistrationFieldAttributes("areaOfExpertise", fieldErrors.areaOfExpertise)}
+            id="ind-relevantExperience"
             rows={3}
-            placeholder="Briefly describe your specialized skills and domains of expertise."
+            {...register("relevantExperience")}
+            placeholder="Briefly describe your relevant experience."
           />
+        </div>
+
+        {/* Skills and Expertise - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="ind-skillsAndExpertise">
+            Skills and Expertise (Optional)
+          </label>
+
+          <textarea
+            id="ind-skillsAndExpertise"
+            rows={3}
+            {...register("skillsAndExpertise")}
+            placeholder="Describe the skills and expertise you can contribute."
+          />
+        </div>
+
+        {/* Expected Contribution - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="ind-expectedContribution">
+            Expected Contribution (Optional)
+          </label>
+
+          <textarea
+            id="ind-expectedContribution"
+            rows={3}
+            {...register("expectedContribution")}
+            placeholder="Describe how you intend to contribute to SEE."
+          />
+        </div>
+
+        {/* Profile Photo - Optional */}
+        <div className="see-form-field see-form-field--full">
+          <label htmlFor="ind-profilePhoto">
+            Profile Photo (Optional)
+          </label>
+
+          <input
+            id="ind-profilePhoto"
+            type="file"
+            accept="image/*"
+            onChange={(e) =>
+              setValue(
+                "profilePhoto",
+                e.target.files?.[0] ?? null,
+                {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                }
+              )
+            }
+          />
+
           <RegistrationFieldError
-            fieldName="areaOfExpertise"
-            error={fieldErrors.areaOfExpertise}
+            fieldName="profilePhoto"
+            error={fieldErrors.profilePhoto}
           />
-        </div>
-      </div>
 
-      {/* Skills & Support */}
-      <div className="see-form-section">
-        <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Skills & Collaboration Interests</h4>
-        </div>
-
-        <div className="see-form-field--full">
-          <label className="font-semibold text-gray-900 mb-2 block">
-            Skills You Can Share with the Community
-          </label>
-          <div className="see-form-grid--2 gap-2.5">
-            {skillOptions.map((skill) => (
-              <label
-                key={skill}
-                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 cursor-pointer text-xs sm:text-sm font-medium"
-              >
-                <input
-                  type="checkbox"
-                  value={skill}
-                  {...register("skills")}
-                />
-                <span>{skill}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        <div className="see-form-field--full mt-2">
-          <label className="font-semibold text-gray-900 mb-2 block">
-            How You Wish to Engage with SEE
-          </label>
-          <div className="see-form-grid--2 gap-2.5">
-            {supportOptions.map((support) => (
-              <label
-                key={support}
-                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 cursor-pointer text-xs sm:text-sm font-medium"
-              >
-                <input
-                  type="checkbox"
-                  value={support}
-                  {...register("supportInterests")}
-                />
-                <span>{support}</span>
-              </label>
-            ))}
-          </div>
+          <p className="text-xs text-gray-500">
+            Used for your member profile or directory, with your consent.
+          </p>
         </div>
       </div>
     </div>
