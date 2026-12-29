@@ -281,3 +281,48 @@ export async function deleteAdminEvent(eventId: string): Promise<void> {
     method: "DELETE",
   });
 }
+
+// ============================================================
+// Expenses Management (Finance & Admin)
+// ============================================================
+
+export interface BackendExpense {
+  id: string;
+  description: string;
+  category: string;
+  amount: number;
+  currency: string;
+  expense_date: string;
+  recorded_by?: string | null;
+  created_at?: string;
+}
+
+export async function fetchExpenses(filters?: {
+  startDate?: string;
+  endDate?: string;
+  category?: string;
+}): Promise<BackendExpense[]> {
+  const qs = buildQuery(filters);
+  const data = await apiFetch<unknown>(`/expenses${qs}`, { method: "GET" });
+  return normalizeArray<BackendExpense>(data, ["expenses", "data"]);
+}
+
+export async function createExpense(payload: {
+  description: string;
+  category: string;
+  amount: number;
+  expense_date: string;
+  currency?: string;
+}): Promise<BackendExpense> {
+  return apiFetch<BackendExpense>("/expenses", {
+    method: "POST",
+    body: payload as Record<string, unknown>,
+  });
+}
+
+export async function deleteExpense(expenseId: string): Promise<void> {
+  await apiFetch<unknown>(`/expenses/${encodeURIComponent(expenseId)}`, {
+    method: "DELETE",
+  });
+}
+

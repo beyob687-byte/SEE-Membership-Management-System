@@ -13,7 +13,7 @@ export default function FinanceLayout({
   children: ReactNode;
 }>) {
   return (
-    <RoleGuard allowedRole="finance">
+    <RoleGuard allowedRole={["finance", "admin"]}>
       <div className="finance-shell">
         <FinanceSidebar />
 
