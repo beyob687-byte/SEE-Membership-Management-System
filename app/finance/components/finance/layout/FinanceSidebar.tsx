@@ -75,7 +75,7 @@ export default function FinanceSidebar() {
 
       <div className="finance-sidebar-footer">
         <span className="finance-demo-indicator" />
-        Demo Finance Environment
+        Live Finance Environment
       </div>
     </aside>
   );

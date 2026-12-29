@@ -7,13 +7,15 @@ import { getDashboardRouteForRole, type UserRole } from "@/lib/auth";
 import { ROUTES } from "@/lib/routes";
 
 interface RoleGuardProps {
-  allowedRole: UserRole;
+  allowedRole: UserRole | UserRole[];
   children: ReactNode;
 }
 
 export default function RoleGuard({ allowedRole, children }: RoleGuardProps) {
   const router = useRouter();
   const { user, isAuthenticated, isLoading } = useAuth();
+  const allowedRoles = Array.isArray(allowedRole) ? allowedRole : [allowedRole];
+  const isAllowed = Boolean(user && allowedRoles.includes(user.role));
 
   useEffect(() => {
     if (isLoading) return;
@@ -21,12 +23,12 @@ export default function RoleGuard({ allowedRole, children }: RoleGuardProps) {
       router.replace(ROUTES.LOGIN);
       return;
     }
-    if (user.role !== allowedRole) {
+    if (!allowedRoles.includes(user.role)) {
       router.replace(getDashboardRouteForRole(user.role));
     }
-  }, [isLoading, isAuthenticated, user, allowedRole, router]);
+  }, [isLoading, isAuthenticated, user, allowedRoles, router]);
 
-  if (isLoading || !isAuthenticated || !user || user.role !== allowedRole) {
+  if (isLoading || !isAuthenticated || !user || !isAllowed) {
     return (
       <div
         role="status"
