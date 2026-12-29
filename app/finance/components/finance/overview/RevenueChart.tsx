@@ -95,13 +95,13 @@ export default function RevenueChart({ data }: RevenueChartProps) {
                 >
                   <stop
                     offset="0%"
-                    stopColor="#187F72"
+                    stopColor="#163149"
                     stopOpacity={0.22}
                   />
 
                   <stop
                     offset="100%"
-                    stopColor="#187F72"
+                    stopColor="#163149"
                     stopOpacity={0.01}
                   />
                 </linearGradient>
@@ -147,7 +147,7 @@ export default function RevenueChart({ data }: RevenueChartProps) {
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue"
-                stroke="#187F72"
+                stroke="#163149"
                 strokeWidth={3}
                 fill="url(#financeRevenueGradient)"
                 fillOpacity={1}
@@ -159,7 +159,7 @@ export default function RevenueChart({ data }: RevenueChartProps) {
                 }}
                 dot={{
                   r: 3,
-                  fill: "#187F72",
+                  fill: "#163149",
                   stroke: "#FFFFFF",
                   strokeWidth: 1,
                 }}

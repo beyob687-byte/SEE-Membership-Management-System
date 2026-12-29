@@ -30,8 +30,8 @@ const RESULT_BADGE_STYLES: Record<
 > = {
   valid: {
     label: "Valid & Active",
-    containerClass: "border-[#007a6e]/30 bg-[#f0f8f7]",
-    badgeClass: "bg-[#007a6e] text-white",
+    containerClass: "border-[#163149]/30 bg-[#edf1f2]",
+    badgeClass: "bg-[#163149] text-white",
     dotClass: "bg-white",
   },
   expired: {
@@ -131,14 +131,14 @@ export default function VerifyCard() {
     <div
       className={`bg-white rounded-2xl p-6 sm:p-7 transition-all duration-200 ease-out border ${
         isInputFocused
-          ? "border-[#007a6e]/50 shadow-[0_18px_44px_-12px_rgba(0,122,110,0.2)] ring-1 ring-[#007a6e]/20"
+          ? "border-[#163149]/50 shadow-[0_18px_44px_-12px_rgba(22, 49, 73,0.2)] ring-1 ring-[#163149]/20"
           : "border-slate-200/80 shadow-[0_14px_40px_-12px_rgba(15,35,56,0.12)]"
       }`}
     >
       {/* Card Header */}
       <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
         <div className="flex items-center space-x-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#007a6e]/10 flex items-center justify-center text-[#007a6e]">
+          <div className="w-9 h-9 rounded-xl bg-[#163149]/10 flex items-center justify-center text-[#163149]">
             <svg
               className="w-5 h-5"
               fill="none"
@@ -161,7 +161,7 @@ export default function VerifyCard() {
             <p className="text-xs text-slate-500">Official Authenticity Check</p>
           </div>
         </div>
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#007a6e]/10 text-[#007a6e]">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#163149]/10 text-[#163149]">
           Official SEE
         </span>
       </div>
@@ -199,7 +199,7 @@ export default function VerifyCard() {
               className={`block w-full rounded-xl py-3.5 pl-4 pr-24 text-sm sm:text-base text-slate-900 placeholder-slate-400 border transition-all duration-150 ease-out focus:outline-none ${
                 validationError
                   ? "border-red-400 ring-2 ring-red-200"
-                  : "border-slate-300 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/20"
+                  : "border-slate-300 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/20"
               }`}
             />
 
@@ -210,7 +210,7 @@ export default function VerifyCard() {
                 onClick={handleCameraScan}
                 title="Scan QR with camera"
                 aria-label="Scan QR code using camera"
-                className="p-2 text-slate-500 hover:text-[#007a6e] hover:bg-slate-100 rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] cursor-pointer"
+                className="p-2 text-slate-500 hover:text-[#163149] hover:bg-slate-100 rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] cursor-pointer"
               >
                 <svg
                   className="w-5 h-5"
@@ -238,7 +238,7 @@ export default function VerifyCard() {
                 onClick={() => fileInputRef.current?.click()}
                 title="Upload QR image file"
                 aria-label="Upload an image of the QR code"
-                className="p-2 text-slate-500 hover:text-[#007a6e] hover:bg-slate-100 rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] cursor-pointer"
+                className="p-2 text-slate-500 hover:text-[#163149] hover:bg-slate-100 rounded-lg transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] cursor-pointer"
               >
                 <svg
                   className="w-5 h-5"

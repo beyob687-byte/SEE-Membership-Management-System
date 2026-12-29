@@ -35,7 +35,7 @@ export default function RoleGuard({ allowedRole, children }: RoleGuardProps) {
         aria-label="Verifying access"
         className="min-h-[60vh] flex items-center justify-center p-8"
       >
-        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-[#007a6e]/20 border-t-[#007a6e]" />
+        <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-[#163149]/20 border-t-[#163149]" />
       </div>
     );
   }

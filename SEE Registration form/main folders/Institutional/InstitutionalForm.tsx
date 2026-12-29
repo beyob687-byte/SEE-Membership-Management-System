@@ -343,7 +343,7 @@ export default function InstitutionalForm({
               return (
                 <label
                   key={opt}
-                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 hover:border-[#007a6e]/30 cursor-pointer text-xs sm:text-sm font-medium"
+                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#163149]/5 hover:border-[#163149]/30 cursor-pointer text-xs sm:text-sm font-medium"
                 >
                   <input
                     type="checkbox"
@@ -370,7 +370,7 @@ export default function InstitutionalForm({
               return (
                 <label
                   key={prog}
-                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 hover:border-[#007a6e]/30 cursor-pointer text-xs sm:text-sm font-medium"
+                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#163149]/5 hover:border-[#163149]/30 cursor-pointer text-xs sm:text-sm font-medium"
                 >
                   <input
                     type="checkbox"

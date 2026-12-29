@@ -89,7 +89,7 @@ export default function EventsGrid({
         aria-live="polite"
         className="rounded-2xl border border-gray-200 bg-gray-50/50 p-12 text-center max-w-xl mx-auto my-8"
       >
-        <div className="w-12 h-12 rounded-full bg-[#007a6e]/10 text-[#007a6e] flex items-center justify-center mx-auto mb-4">
+        <div className="w-12 h-12 rounded-full bg-[#163149]/10 text-[#163149] flex items-center justify-center mx-auto mb-4">
           <svg
             className="w-6 h-6"
             fill="none"

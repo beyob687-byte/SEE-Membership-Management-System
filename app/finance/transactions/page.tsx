@@ -233,7 +233,7 @@ export default function FinanceTransactionsPage() {
           style={{
             borderColor: "#a7f3d0",
             background: "#ecfdf5",
-            color: "#065f46",
+            color: "#163149",
             padding: "12px 16px",
             fontSize: 13.5,
             fontWeight: 500,

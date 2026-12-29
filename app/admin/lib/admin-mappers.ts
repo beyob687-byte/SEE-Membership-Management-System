@@ -103,7 +103,7 @@ export interface AdminNotificationItem {
   badgeText: string;
 }
 
-const CATEGORY_COLORS = ["#065f46", "#059669", "#0d9488", "#d97706", "#64748b"];
+const CATEGORY_COLORS = ["#163149", "#bb853d", "#293c48", "#4a6b82", "#99a1af"];
 
 export function parseDetailsObject(
   details: Record<string, unknown> | string | null | undefined

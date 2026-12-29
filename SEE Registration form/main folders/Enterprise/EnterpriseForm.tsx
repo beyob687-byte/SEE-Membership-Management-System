@@ -333,7 +333,7 @@ export default function EnterpriseForm({
         <div className="see-form-field--full">
           <label
             htmlFor="profitReinvestment"
-            className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-gray-50/50 hover:bg-[#007a6e]/5 hover:border-[#007a6e]/40 transition-colors cursor-pointer"
+            className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-gray-50/50 hover:bg-[#163149]/5 hover:border-[#163149]/40 transition-colors cursor-pointer"
           >
             <input
               id="profitReinvestment"
@@ -378,7 +378,7 @@ export default function EnterpriseForm({
               <label
                 key={char.id}
                 htmlFor={`char-${char.id}`}
-                className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white hover:bg-[#007a6e]/5 hover:border-[#007a6e]/40 transition-colors cursor-pointer"
+                className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white hover:bg-[#163149]/5 hover:border-[#163149]/40 transition-colors cursor-pointer"
               >
                 <input
                   id={`char-${char.id}`}

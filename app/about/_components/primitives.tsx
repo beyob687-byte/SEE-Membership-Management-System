@@ -47,8 +47,8 @@ interface EyebrowProps {
 
 export function Eyebrow({ children, icon }: EyebrowProps) {
   return (
-    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#007a6e]">
-      {icon ?? <span aria-hidden className="h-px w-8 bg-[#007a6e]" />}
+    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#163149]">
+      {icon ?? <span aria-hidden className="h-px w-8 bg-[#163149]" />}
       {children}
     </p>
   );

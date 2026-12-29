@@ -92,12 +92,12 @@ function PaymentCallbackContent() {
   const certNumber = getCertificateNumber(issuedCert);
 
   return (
-    <main className="min-h-[75vh] bg-[radial-gradient(ellipse_75%_55%_at_80%_0%,rgba(0,122,110,0.08),transparent_70%),#f8fafc] flex items-center justify-center px-4 py-14">
+    <main className="min-h-[75vh] bg-[radial-gradient(ellipse_75%_55%_at_80%_0%,rgba(22, 49, 73,0.08),transparent_70%),#f8fafc] flex items-center justify-center px-4 py-14">
       <div className="w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white p-8 sm:p-10 shadow-sm">
         {/* Verifying State */}
         {(authLoading || status === "verifying") && (
           <div className="text-center space-y-4" role="status">
-            <div className="mx-auto w-14 h-14 rounded-2xl bg-[#f0f8f7] text-[#007a6e] flex items-center justify-center">
+            <div className="mx-auto w-14 h-14 rounded-2xl bg-[#edf1f2] text-[#163149] flex items-center justify-center">
               <Loader2 className="w-7 h-7 animate-spin" />
             </div>
             <h1 className="text-xl font-extrabold text-slate-900">
@@ -118,12 +118,12 @@ function PaymentCallbackContent() {
         {/* Success State */}
         {!authLoading && status === "success" && (
           <div className="text-center space-y-5">
-            <div className="mx-auto w-16 h-16 rounded-2xl bg-[#f0f8f7] border border-[#007a6e]/20 text-[#007a6e] flex items-center justify-center">
+            <div className="mx-auto w-16 h-16 rounded-2xl bg-[#edf1f2] border border-[#163149]/20 text-[#163149] flex items-center justify-center">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f0f8f7] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#007a6e]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#edf1f2] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#163149]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Payment Confirmed
               </span>
@@ -140,10 +140,10 @@ function PaymentCallbackContent() {
               {certNumber && (
                 <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">
                   <span className="text-slate-500 flex items-center gap-1.5">
-                    <Award className="w-4 h-4 text-[#007a6e]" />
+                    <Award className="w-4 h-4 text-[#163149]" />
                     Certificate Number
                   </span>
-                  <strong className="font-mono text-sm text-[#007a6e] tabular-nums">
+                  <strong className="font-mono text-sm text-[#163149] tabular-nums">
                     {certNumber}
                   </strong>
                 </div>
@@ -299,7 +299,7 @@ export default function PaymentCallbackPage() {
       fallback={
         <main className="min-h-[75vh] bg-slate-50 flex items-center justify-center px-4 py-14">
           <div className="w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white p-10 text-center space-y-3 shadow-sm">
-            <Loader2 className="w-7 h-7 animate-spin text-[#007a6e] mx-auto" />
+            <Loader2 className="w-7 h-7 animate-spin text-[#163149] mx-auto" />
             <p className="text-sm font-semibold text-slate-700">
               Loading payment callback...
             </p>

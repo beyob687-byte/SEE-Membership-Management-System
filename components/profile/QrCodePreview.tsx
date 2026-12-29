@@ -130,7 +130,7 @@ export default function QrCodePreview({
                     (r < 7 && c >= 14) ||
                     (r >= 14 && c < 7)
                       ? "#16324f"
-                      : "#007a6e"
+                      : "#163149"
                   }
                 />
               ) : null

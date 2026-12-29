@@ -14,12 +14,12 @@ export function FinalCta() {
   return (
     <Section
       bordered={false}
-      className="bg-gradient-to-b from-[#007a6e] via-[#006359] to-[#16324f] text-white"
+      className="bg-gradient-to-b from-[#163149] via-[#102538] to-[#16324f] text-white"
     >
       <CtaBackground />
 
       <Container size="narrow" className="flex flex-col items-center py-16 text-center sm:py-20 lg:py-24">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#e6f3f1] backdrop-blur">
+        <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#f6eddd] backdrop-blur">
           <Sparkles className="h-3.5 w-3.5" />
           GET STARTED
         </p>
@@ -38,7 +38,7 @@ export function FinalCta() {
             className={`group inline-flex items-center justify-between gap-3 rounded-full bg-white py-2.5 pl-7 pr-2.5 text-base font-bold text-[#16324f] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-12px_rgba(0,0,0,0.5)] sm:justify-center ${focusRingOnDark}`}
           >
             Register Now
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#007a6e] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#163149] text-white transition-transform duration-200 group-hover:translate-x-0.5">
               <ArrowRight className="h-4 w-4" />
             </span>
           </Link>

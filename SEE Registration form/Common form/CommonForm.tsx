@@ -147,7 +147,7 @@ export default function CommonForm({
             <label
               key={reason}
               htmlFor={`reason-${index}`}
-              className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-[#007a6e]/5 hover:border-[#007a6e]/30 cursor-pointer text-sm"
+              className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-[#163149]/5 hover:border-[#163149]/30 cursor-pointer text-sm"
             >
               <input
                 id={`reason-${index}`}

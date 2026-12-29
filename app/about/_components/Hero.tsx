@@ -6,17 +6,17 @@ import { cardMotion, dotPattern, focusRing, riseDelay } from './styles';
 
 export function Hero() {
   return (
-    <Section className="bg-gradient-to-br from-[#f0f8f7] via-white to-white">
+    <Section className="bg-gradient-to-br from-[#edf1f2] via-white to-white">
       <HeroBackground />
 
       <Container className="grid grid-cols-1 items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
         <div className="space-y-5 sm:space-y-6 lg:col-span-7">
           <div
-            className={`${styles.rise} inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#007a6e] shadow-sm backdrop-blur`}
+            className={`${styles.rise} inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#163149] shadow-sm backdrop-blur`}
           >
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#72c8bd] opacity-60 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#007a6e]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#163149]" />
             </span>
             About Social Enterprise Ethiopia
           </div>
@@ -43,14 +43,14 @@ export function Hero() {
           >
             <Link
               href="/register"
-              className={`group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#007a6e] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#007a6e]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#006359] hover:shadow-xl hover:shadow-[#007a6e]/30 sm:w-auto ${focusRing}`}
+              className={`group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#163149] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#163149]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#102538] hover:shadow-xl hover:shadow-[#163149]/30 sm:w-auto ${focusRing}`}
             >
               Join SEE
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/contact"
-              className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3 text-sm font-semibold text-[#16324f] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#007a6e]/40 hover:bg-slate-50 sm:w-auto ${focusRing}`}
+              className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3 text-sm font-semibold text-[#16324f] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#163149]/40 hover:bg-slate-50 sm:w-auto ${focusRing}`}
             >
               Talk to Us
             </Link>
@@ -76,7 +76,7 @@ function HeroBackground() {
       <div
         className="absolute inset-0"
         style={dotPattern({
-          color: 'rgba(0,122,110,0.12)',
+          color: 'rgba(22, 49, 73,0.12)',
           mask: 'radial-gradient(ellipse at 20% 10%, black, transparent 65%)',
         })}
       />
@@ -90,7 +90,7 @@ function ImpactCard() {
       {/* layered cards behind, for depth */}
       <div
         aria-hidden
-        className="absolute inset-0 translate-x-3 translate-y-4 rotate-3 rounded-3xl bg-[#007a6e]/10"
+        className="absolute inset-0 translate-x-3 translate-y-4 rotate-3 rounded-3xl bg-[#163149]/10"
       />
       <div
         aria-hidden
@@ -105,15 +105,15 @@ function ImpactCard() {
           className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#72c8bd]/10"
         />
         <div className="relative mb-5 flex items-center justify-between">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007a6e] to-[#006359] text-white shadow-md shadow-[#007a6e]/30">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#163149] to-[#102538] text-white shadow-md shadow-[#163149]/30">
             <Building2 className="h-6 w-6" />
           </div>
-          <span className="rounded-full border border-[#007a6e]/15 bg-[#f0f8f7] px-3 py-1 text-xs font-bold text-[#007a6e]">
+          <span className="rounded-full border border-[#163149]/15 bg-[#edf1f2] px-3 py-1 text-xs font-bold text-[#163149]">
             4 Categories
           </span>
         </div>
         <p className="relative text-2xl font-extrabold leading-tight text-[#16324f]">
-          We Impact. <span className="text-[#007a6e]">We Profit.</span>
+          We Impact. <span className="text-[#163149]">We Profit.</span>
         </p>
         <p className="relative mt-2 text-sm leading-relaxed text-slate-500">
           Sustainable business models solving local needs across Ethiopia.

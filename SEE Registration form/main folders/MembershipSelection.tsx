@@ -128,10 +128,10 @@ export default function MembershipSelection() {
                 onClick={() =>
                   setSelectedCategory(isSelected ? null : category.id)
                 }
-                className={`group flex min-h-[13rem] w-full flex-col items-start rounded-2xl border p-6 text-left shadow-xs transition-all duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
+                className={`group flex min-h-[13rem] w-full flex-col items-start rounded-2xl border p-6 text-left shadow-xs transition-all duration-200 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 ${
                   isSelected
-                    ? "border-[#007a6e] bg-[#f0f8f7] ring-1 ring-[#007a6e] shadow-sm"
-                    : "border-gray-200/80 bg-white hover:border-[#007a6e]/40 hover:-translate-y-1 hover:shadow-md"
+                    ? "border-[#163149] bg-[#edf1f2] ring-1 ring-[#163149] shadow-sm"
+                    : "border-gray-200/80 bg-white hover:border-[#163149]/40 hover:-translate-y-1 hover:shadow-md"
                 }`}
               >
                 {/* Title & expand indicator */}
@@ -139,8 +139,8 @@ export default function MembershipSelection() {
                   <h3
                     className={`text-lg font-bold leading-snug transition-colors ${
                       isSelected
-                        ? "text-[#007a6e]"
-                        : "text-black group-hover:text-[#007a6e]"
+                        ? "text-[#163149]"
+                        : "text-black group-hover:text-[#163149]"
                     }`}
                   >
                     {category.title}
@@ -149,8 +149,8 @@ export default function MembershipSelection() {
                     aria-hidden="true"
                     className={`mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-base font-bold transition-all duration-200 ${
                       isSelected
-                        ? "bg-[#007a6e] text-white rotate-45"
-                        : "bg-gray-100 text-gray-500 group-hover:bg-[#007a6e]/10 group-hover:text-[#007a6e]"
+                        ? "bg-[#163149] text-white rotate-45"
+                        : "bg-gray-100 text-gray-500 group-hover:bg-[#163149]/10 group-hover:text-[#163149]"
                     }`}
                   >
                     +
@@ -166,7 +166,7 @@ export default function MembershipSelection() {
                 <span
                   className={`mt-auto pt-6 text-xs font-semibold uppercase tracking-wider transition-colors ${
                     isSelected
-                      ? "text-[#007a6e]"
+                      ? "text-[#163149]"
                       : "text-gray-400 group-hover:text-gray-600"
                   }`}
                 >
@@ -183,11 +183,11 @@ export default function MembershipSelection() {
             ref={panelRef}
             id="membership-subcategory-panel"
             aria-labelledby="membership-subcategory-heading"
-            className="mt-8 rounded-2xl border border-[#007a6e]/20 bg-[#f0f8f7]/30 p-6 sm:p-8 shadow-sm animate-event-fade-up"
+            className="mt-8 rounded-2xl border border-[#163149]/20 bg-[#edf1f2]/30 p-6 sm:p-8 shadow-sm animate-event-fade-up"
           >
             <div className="mb-6 flex flex-col gap-2 border-b border-gray-200/70 pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#007a6e]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#163149]">
                   Available Membership Types
                 </span>
                 <h3
@@ -217,7 +217,7 @@ export default function MembershipSelection() {
                 return (
                   <article
                     key={subcategory.id}
-                    className="flex h-full flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:border-[#007a6e]/40 hover:-translate-y-0.5 hover:shadow-md"
+                    className="flex h-full flex-col rounded-xl border border-gray-200/80 bg-white p-6 shadow-xs transition-all duration-200 hover:border-[#163149]/40 hover:-translate-y-0.5 hover:shadow-md"
                   >
                     <h4 className="text-base sm:text-lg font-bold text-black leading-snug">
                       {displayTitle}
@@ -226,12 +226,12 @@ export default function MembershipSelection() {
                       {subcategory.description}
                     </p>
 
-                    {/* Fee in a light #007a6e tinted box */}
-                    <div className="mt-5 rounded-lg px-3.5 py-2.5 text-sm font-semibold bg-[#007a6e]/10 text-[#007a6e]">
+                    {/* Fee in a light #163149 tinted box */}
+                    <div className="mt-5 rounded-lg px-3.5 py-2.5 text-sm font-semibold bg-[#163149]/10 text-[#163149]">
                       {displayFee}
                     </div>
 
-                    {/* Filled #007a6e "Register" button */}
+                    {/* Filled #163149 "Register" button */}
                     <button
                       type="button"
                       disabled={isInactive}

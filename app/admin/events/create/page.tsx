@@ -93,7 +93,7 @@ export default function CreateEventPage() {
             borderBottom: "1px solid #e2e8f0",
           }}
         >
-          <CalendarPlus size={20} color="#065f46" />
+          <CalendarPlus size={20} color="#163149" />
           <strong style={{ fontSize: 16 }}>Event Details</strong>
         </div>
 

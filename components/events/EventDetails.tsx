@@ -173,7 +173,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
       <div className="mb-8">
         <Link
           href="/events"
-          className="group inline-flex items-center text-sm font-semibold text-gray-600 hover:text-[#007a6e] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-md px-1 py-0.5"
+          className="group inline-flex items-center text-sm font-semibold text-gray-600 hover:text-[#163149] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-md px-1 py-0.5"
         >
           <svg
             className="w-4 h-4 mr-2 transition-transform duration-200 ease-out group-hover:-translate-x-1"
@@ -207,7 +207,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-gray-50 to-gray-100">
-              <div className="w-16 h-16 rounded-2xl bg-[#007a6e]/10 text-[#007a6e] flex items-center justify-center font-bold text-xl mb-3 shadow-xs">
+              <div className="w-16 h-16 rounded-2xl bg-[#163149]/10 text-[#163149] flex items-center justify-center font-bold text-xl mb-3 shadow-xs">
                 {getEventInitials(event.event_name)}
               </div>
               <span className="text-sm font-medium text-gray-500">
@@ -223,7 +223,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
         >
           <div className="flex flex-wrap items-center gap-3 mb-4">
             {organizationName && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#007a6e]/10 text-[#007a6e]">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#163149]/10 text-[#163149]">
                 {organizationName}
               </span>
             )}

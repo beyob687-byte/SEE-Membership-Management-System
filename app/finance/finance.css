@@ -4,15 +4,15 @@ body:has(.finance-shell) > footer {
 }
 
 .finance-shell {
-  --finance-bg: #F5F8F6;
-  --finance-sidebar: #FFFFFF;
-  --finance-card: #FFFFFF;
-  --finance-border: #E1E8E4;
-  --finance-green: #187F72;
-  --finance-green-hover: #12695F;
-  --finance-green-light: #E8F4EF;
-  --finance-text: #222B26;
-  --finance-muted: #66736B;
+  --finance-bg: #f7f8f6;
+  --finance-sidebar: #ffffff;
+  --finance-card: #ffffff;
+  --finance-border: #e3e8e9;
+  --finance-green: #163149;
+  --finance-green-hover: #102538;
+  --finance-green-light: #edf1f2;
+  --finance-text: #293c48;
+  --finance-muted: #5a6b75;
 
   display: flex;
   width: 100%;
@@ -630,7 +630,7 @@ body:has(.finance-shell) > footer {
 .finance-filter-input:focus,
 .finance-filter-select:focus {
   border-color: var(--finance-green);
-  box-shadow: 0 0 0 3px rgba(24, 127, 114, 0.12);
+  box-shadow: 0 0 0 3px rgba(22, 49, 73, 0.12);
 }
 
 .finance-date-filters {

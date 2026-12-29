@@ -190,7 +190,7 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
                               type="button"
                               disabled={payingId !== null}
                               onClick={() => void handlePayWithChapa(payment.id)}
-                              className="inline-flex items-center rounded-lg bg-[#007a6e] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#00665c] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                              className="inline-flex items-center rounded-lg bg-[#163149] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[#00665c] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                             >
                               {payingId === payment.id
                                 ? "Redirecting..."
@@ -230,7 +230,7 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
                     </div>
                     <div className="font-semibold text-slate-900">
                       {tierName} ·{" "}
-                      <span className="tabular-nums text-[#007a6e]">
+                      <span className="tabular-nums text-[#163149]">
                         {formatEtb(payment.amount, payment.currency || "ETB")}
                       </span>
                     </div>
@@ -247,7 +247,7 @@ export default function ProfilePaymentsTab({ data }: ProfilePaymentsTabProps) {
                           type="button"
                           disabled={payingId !== null}
                           onClick={() => void handlePayWithChapa(payment.id)}
-                          className="w-full rounded-lg bg-[#007a6e] px-3 py-2 text-xs font-semibold text-white hover:bg-[#00665c] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                          className="w-full rounded-lg bg-[#163149] px-3 py-2 text-xs font-semibold text-white hover:bg-[#00665c] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                         >
                           {payingId === payment.id
                             ? "Redirecting to Chapa..."

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <main className="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_85%_10%,rgba(0,122,110,0.09),transparent_68%),#f8fafc] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <main className="relative isolate flex min-h-[75vh] items-center overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_85%_10%,rgba(22, 49, 73,0.09),transparent_68%),#f8fafc] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full border border-[#16324f]/[0.06] sm:h-96 sm:w-96"
@@ -100,7 +100,7 @@ export default function RegisterPage() {
             <div className="mb-7 lg:hidden">
               <Link
                 href={ROUTES.HOME}
-                className="inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2"
                 aria-label="Social Enterprise Ethiopia home"
               >
                 <Image
@@ -114,7 +114,7 @@ export default function RegisterPage() {
                   <span className="text-sm font-extrabold text-[#16324f]">
                     Social Enterprise
                   </span>
-                  <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.22em] text-[#007a6e]">
+                  <span className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.22em] text-[#163149]">
                     Ethiopia
                   </span>
                 </span>

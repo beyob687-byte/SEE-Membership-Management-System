@@ -35,8 +35,8 @@
 }
 
 .see-admin-root .filter-tab-btn.active {
-  background-color: var(--primary, #065f46);
-  border-color: var(--primary, #065f46);
+  background-color: var(--primary, #163149);
+  border-color: var(--primary, #163149);
   color: #ffffff;
   font-weight: 600;
 }
@@ -91,7 +91,7 @@
   padding: 10px 14px;
   border-radius: 8px;
   border: none;
-  background-color: var(--primary, #065f46);
+  background-color: var(--primary, #163149);
   color: #ffffff;
   font-size: 13.5px;
   font-weight: 600;
@@ -102,7 +102,7 @@
 }
 
 .see-admin-root .approve-action-btn:hover {
-  background-color: var(--primary-hover, #047857);
+  background-color: var(--primary-hover, #102538);
 }
 
 .see-admin-root .return-action-btn {

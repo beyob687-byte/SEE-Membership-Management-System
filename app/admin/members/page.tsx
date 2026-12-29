@@ -350,7 +350,7 @@ export default function MembersDirectoryPage() {
             <span className="member-mini-label">Active Memberships</span>
             <span
               className="member-mini-val tabular-nums"
-              style={{ color: "#065f46" }}
+              style={{ color: "#163149" }}
             >
               {loading ? "—" : activeCount}
             </span>
@@ -549,7 +549,7 @@ export default function MembersDirectoryPage() {
           <div className="review-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="drawer-top-bar no-print">
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <Building2 size={18} color="#065f46" />
+                <Building2 size={18} color="#163149" />
                 <strong style={{ fontSize: 15 }}>Member Registry Profile</strong>
               </div>
 
@@ -688,11 +688,11 @@ export default function MembersDirectoryPage() {
                     style={{ textDecoration: "none", color: "inherit" }}
                   >
                     <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <Paperclip size={14} color="#065f46" />
+                      <Paperclip size={14} color="#163149" />
                       {doc.label}: {doc.fileName}
                     </span>
                     <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <ExternalLink size={14} color="#065f46" />
+                      <ExternalLink size={14} color="#163149" />
                       <CheckCircle2 size={15} color="#059669" />
                     </span>
                   </a>
@@ -707,7 +707,7 @@ export default function MembersDirectoryPage() {
                   style={{
                     marginBottom: 10,
                     fontSize: 13,
-                    color: "#065f46",
+                    color: "#163149",
                     fontWeight: 500,
                   }}
                 >

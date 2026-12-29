@@ -53,10 +53,10 @@ interface FinancialReportsProps {
 }
 
 const paymentMethodColors: Record<string, string> = {
-  "Bank Transfer": "#187F72",
-  Cash: "#70A394",
-  "Mobile Money": "#3E8F80",
-  Other: "#A8BCB5",
+  "Bank Transfer": "#163149",
+  Cash: "#293c48",
+  "Mobile Money": "#bb853d",
+  Other: "#99a1af",
 };
 
 export default function FinancialReports({
@@ -349,7 +349,7 @@ export default function FinancialReports({
                   <Bar
                     dataKey="revenue"
                     name="Collected"
-                    fill="#187F72"
+                    fill="#163149"
                     radius={[5, 5, 0, 0]}
                   />
                 </BarChart>
@@ -399,9 +399,9 @@ export default function FinancialReports({
                     type="monotone"
                     dataKey="monthlyCollected"
                     name="Monthly Collected"
-                    stroke="#187F72"
+                    stroke="#163149"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "#187F72" }}
+                    dot={{ r: 3, fill: "#163149" }}
                     activeDot={{ r: 5, fill: "#12695F" }}
                   />
                   <Line
@@ -458,7 +458,7 @@ export default function FinancialReports({
                   <Bar
                     dataKey="totalCollected"
                     name="Collected"
-                    fill="#187F72"
+                    fill="#163149"
                     radius={[0, 5, 5, 0]}
                   />
                 </BarChart>

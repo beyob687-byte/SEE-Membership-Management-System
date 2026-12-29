@@ -29,7 +29,7 @@ export default function ProfileNotificationsTab({
           <button
             type="button"
             onClick={onMarkAllRead}
-            className="text-xs font-semibold text-[#007a6e] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#163149] hover:underline cursor-pointer"
           >
             Mark all as read ({unreadCount})
           </button>
@@ -47,7 +47,7 @@ export default function ProfileNotificationsTab({
               key={notif.id}
               className={`py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 transition-colors ${
                 notif.unread
-                  ? "bg-[#f0f8f7]/50 -mx-3 px-3 rounded-xl"
+                  ? "bg-[#edf1f2]/50 -mx-3 px-3 rounded-xl"
                   : ""
               }`}
             >
@@ -55,12 +55,12 @@ export default function ProfileNotificationsTab({
                 <span
                   aria-hidden="true"
                   className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
-                    notif.unread ? "bg-[#007a6e]" : "bg-slate-200"
+                    notif.unread ? "bg-[#163149]" : "bg-slate-200"
                   }`}
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#007a6e]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#163149]">
                       {notif.category}
                     </span>
                     <span className="text-[11px] text-slate-400">
@@ -80,7 +80,7 @@ export default function ProfileNotificationsTab({
                 <button
                   type="button"
                   onClick={() => onMarkOneRead(notif.id)}
-                  className="text-xs font-semibold text-[#007a6e] hover:underline shrink-0 self-start cursor-pointer"
+                  className="text-xs font-semibold text-[#163149] hover:underline shrink-0 self-start cursor-pointer"
                 >
                   Mark read
                 </button>

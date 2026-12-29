@@ -11,7 +11,7 @@ const membershipCategories = [
       "For social enterprises at different stages of growth, from early-stage ventures to established businesses.",
     href: "/about#enterprise-members",
     icon: "enterprise",
-    accent: "bg-[#f0f8f7] text-[#007a6e]",
+    accent: "bg-[#edf1f2] text-[#163149]",
   },
   {
     number: "02",
@@ -29,7 +29,7 @@ const membershipCategories = [
       "For institutions and ecosystem organizations working to support social enterprises in Ethiopia.",
     href: "/about#institutional-members",
     icon: "institutional",
-    accent: "bg-[#f0f8f7] text-[#007a6e]",
+    accent: "bg-[#edf1f2] text-[#163149]",
   },
   {
     number: "04",
@@ -100,7 +100,7 @@ export default function MembershipCategories() {
             isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
         >
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#007a6e]">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#163149]">
             Membership pathways
           </span>
           <h2
@@ -120,12 +120,12 @@ export default function MembershipCategories() {
               key={category.href}
               href={category.href}
               aria-label={`Learn about ${category.title}`}
-              className={`group relative flex min-h-[17rem] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#007a6e]/40 hover:shadow-xl hover:shadow-[#16324f]/10 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 sm:p-6 ${
+              className={`group relative flex min-h-[17rem] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#163149]/40 hover:shadow-xl hover:shadow-[#16324f]/10 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 sm:p-6 ${
                 isVisible ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
               }`}
               style={{ transitionDelay: isVisible ? `${index * 90}ms` : "0ms" }}
             >
-              <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#007a6e] to-[#72c8bd] transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+              <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-[#163149] to-[#72c8bd] transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100" />
 
               <div className="flex items-start justify-between gap-3">
                 <span className={`inline-flex h-12 w-12 items-center justify-center rounded-xl ${category.accent}`}>
@@ -133,20 +133,20 @@ export default function MembershipCategories() {
                 </span>
                 <span className="flex items-center gap-2 pt-1 text-[11px] font-bold tracking-[0.12em] text-slate-400">
                   {category.number}
-                  <span className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-base text-[#007a6e] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#007a6e] group-hover:bg-[#007a6e] group-hover:text-white group-focus-visible:rotate-45">
+                  <span className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-base text-[#163149] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#163149] group-hover:bg-[#163149] group-hover:text-white group-focus-visible:rotate-45">
                     ↗
                   </span>
                 </span>
               </div>
 
-              <h3 className="mt-6 text-lg font-bold leading-snug tracking-tight text-[#16324f] transition-colors group-hover:text-[#007a6e] sm:text-xl">
+              <h3 className="mt-6 text-lg font-bold leading-snug tracking-tight text-[#16324f] transition-colors group-hover:text-[#163149] sm:text-xl">
                 {category.title}
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
                 {category.description}
               </p>
 
-              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[#007a6e]">
+              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[#163149]">
                 Explore this membership
                 <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                   →

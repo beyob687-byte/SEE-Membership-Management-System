@@ -122,7 +122,7 @@ export default function ProfileSettingsTab({
             <div
               role="status"
               aria-live="polite"
-              className="rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] px-4 py-3 text-xs font-semibold text-[#007a6e]"
+              className="rounded-xl border border-[#163149]/25 bg-[#edf1f2] px-4 py-3 text-xs font-semibold text-[#163149]"
             >
               {nameFeedback}
             </div>
@@ -155,7 +155,7 @@ export default function ProfileSettingsTab({
                   if (nameError) setNameError(null);
                   if (nameFeedback) setNameFeedback(null);
                 }}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15 focus:outline-none"
               />
             </div>
 
@@ -220,7 +220,7 @@ export default function ProfileSettingsTab({
             <div
               role="status"
               aria-live="polite"
-              className="rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] px-4 py-3 text-xs font-semibold text-[#007a6e]"
+              className="rounded-xl border border-[#163149]/25 bg-[#edf1f2] px-4 py-3 text-xs font-semibold text-[#163149]"
             >
               {passwordFeedback}
             </div>
@@ -250,7 +250,7 @@ export default function ProfileSettingsTab({
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15 focus:outline-none"
               />
             </div>
 
@@ -268,7 +268,7 @@ export default function ProfileSettingsTab({
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15 focus:outline-none"
               />
             </div>
 
@@ -286,7 +286,7 @@ export default function ProfileSettingsTab({
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15 focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15 focus:outline-none"
               />
             </div>
           </div>

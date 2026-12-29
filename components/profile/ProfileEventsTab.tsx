@@ -40,7 +40,7 @@ export default function ProfileEventsTab() {
           </div>
           <Link
             href={ROUTES.EVENTS}
-            className="text-xs font-semibold text-[#007a6e] hover:underline"
+            className="text-xs font-semibold text-[#163149] hover:underline"
           >
             View all events →
           </Link>
@@ -91,11 +91,11 @@ export default function ProfileEventsTab() {
               return (
                 <article
                   key={event.id}
-                  className="rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between hover:border-[#007a6e]/35 transition-colors"
+                  className="rounded-xl border border-slate-200/80 p-4 flex flex-col justify-between hover:border-[#163149]/35 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-semibold text-[#007a6e]">
+                      <span className="font-semibold text-[#163149]">
                         {dateLabel || "Date TBA"}
                       </span>
                       {orgName && (
@@ -117,7 +117,7 @@ export default function ProfileEventsTab() {
                   <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                     <Link
                       href={`/events/${event.id}`}
-                      className="font-semibold text-[#007a6e] hover:underline"
+                      className="font-semibold text-[#163149] hover:underline"
                     >
                       View Details →
                     </Link>
@@ -126,7 +126,7 @@ export default function ProfileEventsTab() {
                         href={event.registration_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-slate-700 hover:text-[#007a6e]"
+                        className="font-semibold text-slate-700 hover:text-[#163149]"
                       >
                         Register ↗
                       </a>

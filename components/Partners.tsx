@@ -37,7 +37,7 @@ export default function Partners() {
             {PARTNERS.map((partner) => (
               <div
                 key={`partner-orig-${partner.id}`}
-                className="flex-shrink-0 flex items-center justify-center px-5 py-3 rounded-xl bg-white border border-slate-200/80 shadow-xs grayscale opacity-85 hover:grayscale-0 hover:opacity-100 hover:border-[#007a6e]/30 transition-all duration-200"
+                className="flex-shrink-0 flex items-center justify-center px-5 py-3 rounded-xl bg-white border border-slate-200/80 shadow-xs grayscale opacity-85 hover:grayscale-0 hover:opacity-100 hover:border-[#163149]/30 transition-all duration-200"
               >
                 <Image
                   src={partner.logoUrl}
@@ -54,7 +54,7 @@ export default function Partners() {
               <div
                 key={`partner-dup-${partner.id}`}
                 aria-hidden="true"
-                className="marquee-duplicate flex-shrink-0 flex items-center justify-center px-5 py-3 rounded-xl bg-white border border-slate-200/80 shadow-xs grayscale opacity-85 hover:grayscale-0 hover:opacity-100 hover:border-[#007a6e]/30 transition-all duration-200"
+                className="marquee-duplicate flex-shrink-0 flex items-center justify-center px-5 py-3 rounded-xl bg-white border border-slate-200/80 shadow-xs grayscale opacity-85 hover:grayscale-0 hover:opacity-100 hover:border-[#163149]/30 transition-all duration-200"
               >
                 <Image
                   src={partner.logoUrl}

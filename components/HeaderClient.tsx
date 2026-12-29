@@ -29,17 +29,17 @@ function DesktopNavLinks({ pathname }: { pathname: string | null }) {
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className={`relative py-1.5 text-[15px] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 rounded-md px-1 ${
+            className={`relative py-1.5 text-[15px] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 rounded-md px-1 ${
               active
-                ? "text-[#007a6e] font-semibold"
-                : "text-slate-700 hover:text-[#007a6e] font-medium"
+                ? "text-[#163149] font-semibold"
+                : "text-slate-700 hover:text-[#163149] font-medium"
             }`}
           >
             {link.label}
             {active && (
               <span
                 aria-hidden="true"
-                className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#007a6e]"
+                className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#163149]"
               />
             )}
           </Link>
@@ -75,10 +75,10 @@ function DashboardIconButton({
       aria-label={label}
       title={titleText}
       aria-current={active ? "page" : undefined}
-      className={`hidden md:inline-flex items-center gap-2 h-10 px-3 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 ${
+      className={`hidden md:inline-flex items-center gap-2 h-10 px-3 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 ${
         active
-          ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
-          : "border-slate-200 bg-white text-slate-700 hover:text-[#007a6e] hover:border-[#007a6e]/35 hover:bg-[#f0f8f7]/70"
+          ? "border-[#163149]/40 bg-[#edf1f2] text-[#163149]"
+          : "border-slate-200 bg-white text-slate-700 hover:text-[#163149] hover:border-[#163149]/35 hover:bg-[#edf1f2]/70"
       }`}
     >
       <svg
@@ -136,10 +136,10 @@ function MobileNavLinks({
             href={link.href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={`block px-3.5 py-2.5 rounded-xl text-base transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
+            className={`block px-3.5 py-2.5 rounded-xl text-base transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
               active
-                ? "bg-[#f0f8f7] text-[#007a6e] font-semibold"
-                : "text-slate-800 font-medium hover:text-[#007a6e] hover:bg-[#007a6e]/5"
+                ? "bg-[#edf1f2] text-[#163149] font-semibold"
+                : "text-slate-800 font-medium hover:text-[#163149] hover:bg-[#163149]/5"
             }`}
           >
             {link.label}
@@ -155,8 +155,8 @@ function MobileNavLinks({
             aria-current={dashboardActive ? "page" : undefined}
             className={`flex w-full items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
               dashboardActive
-                ? "border-[#007a6e]/40 bg-[#f0f8f7] text-[#007a6e]"
-                : "border-slate-200 text-slate-700 hover:text-[#007a6e]"
+                ? "border-[#163149]/40 bg-[#edf1f2] text-[#163149]"
+                : "border-slate-200 text-slate-700 hover:text-[#163149]"
             }`}
           >
             <svg
@@ -257,7 +257,7 @@ export default function HeaderClient() {
           <div className="flex-shrink-0 flex items-center">
             <Link
               href="/"
-              className="group inline-flex items-center gap-1.5 sm:gap-2.5 rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
+              className="group inline-flex items-center gap-1.5 sm:gap-2.5 rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
               aria-label="Social Enterprise Ethiopia home"
             >
               <Image
@@ -272,7 +272,7 @@ export default function HeaderClient() {
                 <span className="text-[13px] sm:text-[17px] font-extrabold tracking-[0.005em] text-[#16324f] whitespace-nowrap">
                   Social Enterprise
                 </span>
-                <span className="text-[10px] sm:text-[11.5px] font-bold tracking-[0.22em] text-[#007a6e] uppercase mt-0.5 whitespace-nowrap">
+                <span className="text-[10px] sm:text-[11.5px] font-bold tracking-[0.22em] text-[#163149] uppercase mt-0.5 whitespace-nowrap">
                   Ethiopia
                 </span>
               </div>
@@ -323,7 +323,7 @@ export default function HeaderClient() {
                 <Link
                   href={getDashboardRouteForRole(role)}
                   aria-label={getDashboardLabel(role)}
-                  className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#007a6e] hover:border-[#007a6e]/35"
+                  className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#163149] hover:border-[#163149]/35"
                 >
                   <svg
                     className="w-5 h-5"
@@ -359,7 +359,7 @@ export default function HeaderClient() {
                     ? "Close navigation menu"
                     : "Open navigation menu"
                 }
-                className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2"
+                className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2"
               >
                 <span className="sr-only">Toggle navigation menu</span>
                 <svg

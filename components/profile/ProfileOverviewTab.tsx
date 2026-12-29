@@ -66,7 +66,7 @@ export default function ProfileOverviewTab({
             <h2 className="mt-2 text-base font-extrabold text-slate-900">
               {tier?.title || "Not Applied Yet"}
             </h2>
-            <p className="text-xs font-semibold text-[#007a6e] mt-1">
+            <p className="text-xs font-semibold text-[#163149] mt-1">
               {tier
                 ? `${formatEtb(tier.annual_fee, tier.currency || "ETB")}/yr`
                 : "Select a tier to get started"}
@@ -81,14 +81,14 @@ export default function ProfileOverviewTab({
             <button
               type="button"
               onClick={() => onNavigateTab("membership")}
-              className="mt-4 text-left text-xs font-semibold text-slate-600 hover:text-[#007a6e] cursor-pointer"
+              className="mt-4 text-left text-xs font-semibold text-slate-600 hover:text-[#163149] cursor-pointer"
             >
               View application details →
             </button>
           ) : (
             <Link
               href={ROUTES.MEMBERSHIP}
-              className="mt-4 inline-block text-xs font-semibold text-[#007a6e] hover:underline"
+              className="mt-4 inline-block text-xs font-semibold text-[#163149] hover:underline"
             >
               Explore membership tiers →
             </Link>
@@ -120,7 +120,7 @@ export default function ProfileOverviewTab({
           <button
             type="button"
             onClick={() => onNavigateTab("membership")}
-            className="mt-4 text-left text-xs font-semibold text-[#007a6e] hover:underline cursor-pointer"
+            className="mt-4 text-left text-xs font-semibold text-[#163149] hover:underline cursor-pointer"
           >
             {activeCert ? "View QR certificate →" : "Track status →"}
           </button>
@@ -156,7 +156,7 @@ export default function ProfileOverviewTab({
           <button
             type="button"
             onClick={() => onNavigateTab("payments")}
-            className="mt-4 text-left text-xs font-semibold text-[#007a6e] hover:underline cursor-pointer"
+            className="mt-4 text-left text-xs font-semibold text-[#163149] hover:underline cursor-pointer"
           >
             View payment history →
           </button>
@@ -165,11 +165,11 @@ export default function ProfileOverviewTab({
 
       {/* Two-Column Focus: Digital Credential + Recent Updates */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-[#007a6e] p-6 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-[#163149] p-6 shadow-xs flex flex-col justify-between">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f0f8f7] text-[#007a6e]">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#edf1f2] text-[#163149]">
                   Official SEE Credential
                 </span>
                 <StatusBadge
@@ -244,7 +244,7 @@ export default function ProfileOverviewTab({
               <button
                 type="button"
                 onClick={() => onNavigateTab("notifications")}
-                className="text-xs font-semibold text-[#007a6e] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#163149] hover:underline cursor-pointer"
               >
                 View all
               </button>
@@ -263,7 +263,7 @@ export default function ProfileOverviewTab({
                     className="p-3 rounded-xl border border-slate-100 bg-slate-50/70"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold text-[#007a6e]">
+                      <span className="text-[11px] font-bold text-[#163149]">
                         {notif.category}
                       </span>
                       <span className="text-[11px] text-slate-400">

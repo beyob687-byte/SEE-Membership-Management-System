@@ -286,7 +286,7 @@ export default function EventsManagementPage() {
             <span className="member-mini-label">Upcoming Events</span>
             <span
               className="member-mini-val tabular-nums"
-              style={{ color: "#065f46" }}
+              style={{ color: "#163149" }}
             >
               {loading ? "—" : upcomingCount}
             </span>
@@ -446,7 +446,7 @@ export default function EventsManagementPage() {
           <div className="review-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="drawer-top-bar no-print">
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <Calendar size={18} color="#065f46" />
+                <Calendar size={18} color="#163149" />
                 <strong style={{ fontSize: 15 }}>Edit / Manage Event</strong>
               </div>
               <button
@@ -467,7 +467,7 @@ export default function EventsManagementPage() {
                     padding: 10,
                     borderRadius: 8,
                     background: "#f0fdf4",
-                    color: "#065f46",
+                    color: "#163149",
                     fontSize: 13,
                     fontWeight: 500,
                   }}

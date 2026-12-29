@@ -87,7 +87,7 @@ export default function ContactForm() {
             onChange={() => clearFieldError("fullName")}
             aria-invalid={Boolean(errorFor("fullName"))}
             aria-describedby={errorFor("fullName") ? "contact-fullName-error" : undefined}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="Your full name"
           />
           {errorFor("fullName") && <p id="contact-fullName-error" className="mt-1.5 text-xs font-medium text-rose-700">{errorFor("fullName")}</p>}
@@ -107,7 +107,7 @@ export default function ContactForm() {
             onChange={() => clearFieldError("email")}
             aria-invalid={Boolean(errorFor("email"))}
             aria-describedby={errorFor("email") ? "contact-email-error" : undefined}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="you@example.com"
           />
           {errorFor("email") && <p id="contact-email-error" className="mt-1.5 text-xs font-medium text-rose-700">{errorFor("email")}</p>}
@@ -124,7 +124,7 @@ export default function ContactForm() {
             onChange={() => clearFieldError("phone")}
             aria-invalid={Boolean(errorFor("phone"))}
             aria-describedby={errorFor("phone") ? "contact-phone-error" : undefined}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="+251 …"
           />
           {errorFor("phone") && <p id="contact-phone-error" className="mt-1.5 text-xs font-medium text-rose-700">{errorFor("phone")}</p>}
@@ -142,7 +142,7 @@ export default function ContactForm() {
             onChange={() => clearFieldError("category")}
             aria-invalid={Boolean(errorFor("category"))}
             aria-describedby={errorFor("category") ? "contact-category-error" : undefined}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
           >
             <option value="" disabled>Select a topic</option>
             {CONTACT_CATEGORIES.map((category) => <option key={category}>{category}</option>)}
@@ -160,7 +160,7 @@ export default function ContactForm() {
             onChange={() => clearFieldError("applicationId")}
             aria-invalid={Boolean(errorFor("applicationId"))}
             aria-describedby={errorFor("applicationId") ? "contact-applicationId-error" : undefined}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="Include this if your message is about an existing application"
           />
           {errorFor("applicationId") && <p id="contact-applicationId-error" className="mt-1.5 text-xs font-medium text-rose-700">{errorFor("applicationId")}</p>}
@@ -180,7 +180,7 @@ export default function ContactForm() {
             onChange={() => clearFieldError("message")}
             aria-invalid={Boolean(errorFor("message"))}
             aria-describedby={errorFor("message") ? "contact-message-error" : undefined}
-            className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none transition focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none transition focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="Tell us how we can help. Please avoid sending passwords or full payment card details."
           />
           {errorFor("message") && <p id="contact-message-error" className="mt-1.5 text-xs font-medium text-rose-700">{errorFor("message")}</p>}
@@ -205,7 +205,7 @@ export default function ContactForm() {
                 setFieldErrors((current) => ({ ...current, attachment: "Choose a PDF, JPG, PNG, or WebP file." }));
               }
             }}
-            className="block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-[#f0f8f7] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#007a6e] hover:border-[#007a6e]/50"
+            className="block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-700 file:mr-4 file:rounded-lg file:border-0 file:bg-[#edf1f2] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#163149] hover:border-[#163149]/50"
           />
           <p id="contact-attachment-help" className="mt-1.5 text-xs leading-relaxed text-slate-500">
             PDF, JPG, PNG, or WebP, up to 5 MB. For receipts, hide full card or bank details before attaching.
@@ -224,7 +224,7 @@ export default function ContactForm() {
           aria-invalid={Boolean(errorFor("consent"))}
           aria-describedby={errorFor("consent") ? "contact-consent-error" : "contact-privacy-note"}
           onChange={() => clearFieldError("consent")}
-          className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#007a6e] focus:ring-[#007a6e]"
+          className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#163149] focus:ring-[#163149]"
         />
         <div>
           <label htmlFor="contact-consent" className="text-sm leading-relaxed text-slate-700">
@@ -256,7 +256,7 @@ export default function ContactForm() {
         <p className="text-xs text-slate-500"><span className="text-rose-600">*</span> Required fields</p>
         <button
           type="submit"
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#007a6e] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#006359] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#163149] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#102538] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 sm:w-auto"
         >
           Send Message
         </button>

@@ -6,7 +6,7 @@ import { MissionVision } from './_components/MissionVision';
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-[#16324f] selection:bg-[#007a6e]/15 selection:text-[#007a6e]">
+    <div className="min-h-screen bg-white font-sans text-[#16324f] selection:bg-[#163149]/15 selection:text-[#163149]">
       <Hero />
       <MissionVision />
       <CategoryList />

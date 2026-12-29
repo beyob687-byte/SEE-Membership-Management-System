@@ -22,7 +22,7 @@ export default function HowItWorks() {
           }`}
         >
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#007a6e]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#163149]">
               Onboarding Journey
             </span>
             <h2
@@ -35,7 +35,7 @@ export default function HowItWorks() {
 
           <Link
             href={ROUTES.MEMBERSHIP}
-            className="text-sm font-semibold text-[#007a6e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+            className="text-sm font-semibold text-[#163149] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-sm"
           >
             Start Step 1 now →
           </Link>
@@ -46,7 +46,7 @@ export default function HowItWorks() {
           {/* Desktop connecting line */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-11 left-12 right-12 h-0.5 bg-gradient-to-r from-[#007a6e]/30 via-[#007a6e]/20 to-[#007a6e]/40"
+            className="hidden lg:block absolute top-11 left-12 right-12 h-0.5 bg-gradient-to-r from-[#163149]/30 via-[#163149]/20 to-[#163149]/40"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
@@ -56,7 +56,7 @@ export default function HowItWorks() {
                 style={{
                   transitionDelay: isVisible ? `${idx * 120}ms` : "0ms",
                 }}
-                className={`relative flex flex-col p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-500 ease-out hover:border-[#007a6e]/40 hover:-translate-y-1 hover:shadow-md ${
+                className={`relative flex flex-col p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-500 ease-out hover:border-[#163149]/40 hover:-translate-y-1 hover:shadow-md ${
                   isVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-8"
@@ -64,7 +64,7 @@ export default function HowItWorks() {
               >
                 {/* Step Number Badge & Label */}
                 <div className="flex items-center justify-between mb-5">
-                  <span className="w-11 h-11 rounded-xl bg-[#f0f8f7] border border-[#007a6e]/20 text-lg font-extrabold text-[#007a6e] flex items-center justify-center tabular-nums">
+                  <span className="w-11 h-11 rounded-xl bg-[#edf1f2] border border-[#163149]/20 text-lg font-extrabold text-[#163149] flex items-center justify-center tabular-nums">
                     0{step.number}
                   </span>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">

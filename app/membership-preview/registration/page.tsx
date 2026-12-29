@@ -519,7 +519,7 @@ function RegistrationContent() {
           aria-live="polite"
           className="rounded-2xl border border-gray-200/80 bg-white p-8 sm:p-12 text-center shadow-sm animate-event-fade-up"
         >
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#007a6e]/10 text-[#007a6e] mb-6">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#163149]/10 text-[#163149] mb-6">
             <svg
               className="h-8 w-8"
               fill="none"
@@ -536,7 +536,7 @@ function RegistrationContent() {
             </svg>
           </div>
 
-          <span className="text-xs font-bold uppercase tracking-widest text-[#007a6e]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#163149]">
             Registration Received
           </span>
 
@@ -583,7 +583,7 @@ function RegistrationContent() {
     return (
       <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
         <div className="rounded-2xl border border-gray-200/80 bg-white p-8 sm:p-12 shadow-sm">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#007a6e]/10 text-[#007a6e] mb-5">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#163149]/10 text-[#163149] mb-5">
             <svg
               className="h-7 w-7"
               fill="none"
@@ -653,7 +653,7 @@ function RegistrationContent() {
           {!authLoading && !isAuthenticated && (
             <div
               role="status"
-              className="rounded-2xl border border-[#007a6e]/20 bg-[#f0f8f7]/60 p-4 sm:p-5 text-sm text-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs"
+              className="rounded-2xl border border-[#163149]/20 bg-[#edf1f2]/60 p-4 sm:p-5 text-sm text-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-xs"
             >
               <div className="space-y-0.5">
                 <p className="font-semibold text-slate-900">
@@ -725,14 +725,14 @@ function RegistrationContent() {
                 {membershipTitle}
               </h2>
               {displayFee && (
-                <p className="mt-1.5 inline-flex items-center rounded-lg bg-[#007a6e]/10 px-2.5 py-1 text-xs font-semibold text-[#007a6e]">
+                <p className="mt-1.5 inline-flex items-center rounded-lg bg-[#163149]/10 px-2.5 py-1 text-xs font-semibold text-[#163149]">
                   {loadingMemberships ? "Loading live fee..." : displayFee}
                 </p>
               )}
             </div>
             <Link
               href={ROUTES.MEMBERSHIP}
-              className="text-xs sm:text-sm font-semibold text-[#007a6e] hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm py-1 px-1.5"
+              className="text-xs sm:text-sm font-semibold text-[#163149] hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-sm py-1 px-1.5"
             >
               Change membership type →
             </Link>
@@ -770,9 +770,9 @@ function RegistrationContent() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] p-4 space-y-2"
+                className="mt-6 rounded-xl border border-[#163149]/25 bg-[#edf1f2] p-4 space-y-2"
               >
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#007a6e]">
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-[#163149]">
                   <svg
                     className="animate-spin h-4 w-4 shrink-0"
                     fill="none"
@@ -794,8 +794,8 @@ function RegistrationContent() {
                   </svg>
                   <span>{submitStage || "Submitting application..."}</span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#007a6e]/15">
-                  <div className="h-full w-2/3 animate-pulse rounded-full bg-[#007a6e]" />
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#163149]/15">
+                  <div className="h-full w-2/3 animate-pulse rounded-full bg-[#163149]" />
                 </div>
               </div>
             )}
@@ -832,7 +832,7 @@ function RegistrationContent() {
                       placeholder="At least 6 characters"
                       minLength={6}
                       required={!isAuthenticated}
-                      className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#163149]"
                     />
                   </div>
                   <div>
@@ -851,7 +851,7 @@ function RegistrationContent() {
                       placeholder="Re-enter password"
                       minLength={6}
                       required={!isAuthenticated}
-                      className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#007a6e]"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#163149]"
                     />
                   </div>
                 </div>
@@ -916,7 +916,7 @@ export default function RegistrationPage() {
     <Suspense
       fallback={
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center text-gray-500">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-[#007a6e]/20 border-t-[#007a6e]" />
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-[#163149]/20 border-t-[#163149]" />
           <p className="mt-3 text-sm">Loading registration form...</p>
         </div>
       }

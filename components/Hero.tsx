@@ -14,8 +14,8 @@ export default function Hero() {
           {/* Left Column: text side */}
           <div className="lg:col-span-7 flex flex-col items-start">
             {/* Eyebrow status pill */}
-            <div className="hero-animate-1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-5 bg-[#f0f8f7] text-[#007a6e] border border-[#007a6e]/20">
-              <span className="w-2 h-2 rounded-full bg-[#007a6e] animate-pulse" aria-hidden="true" />
+            <div className="hero-animate-1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-5 bg-[#edf1f2] text-[#163149] border border-[#163149]/20">
+              <span className="w-2 h-2 rounded-full bg-[#163149] animate-pulse" aria-hidden="true" />
               Official SEE Digital Membership Platform
             </div>
 
@@ -69,7 +69,7 @@ export default function Hero() {
                 <div className="text-xs text-slate-500 mt-0.5">9 tailored tiers</div>
               </div>
               <div>
-                <div className="text-sm font-bold text-[#007a6e]">QR Verified</div>
+                <div className="text-sm font-bold text-[#163149]">QR Verified</div>
                 <div className="text-xs text-slate-500 mt-0.5">Unique member ID</div>
               </div>
               <div>

@@ -6,15 +6,15 @@ const VARIANTS = {
   mission: {
     card: 'bg-white border-slate-200/80',
     iconTile:
-      'bg-gradient-to-br from-[#007a6e] to-[#006359] text-white shadow-md shadow-[#007a6e]/25',
-    watermark: 'text-[#007a6e]/[0.06]',
-    underline: 'from-[#007a6e] to-[#72c8bd]',
+      'bg-gradient-to-br from-[#163149] to-[#102538] text-white shadow-md shadow-[#163149]/25',
+    watermark: 'text-[#163149]/[0.06]',
+    underline: 'from-[#163149] to-[#72c8bd]',
   },
   vision: {
-    card: 'bg-gradient-to-br from-[#f0f8f7] to-[#e6f3f1] border-[#007a6e]/20',
-    iconTile: 'bg-white text-[#007a6e] border border-[#007a6e]/20 shadow-sm',
-    watermark: 'text-[#007a6e]/[0.07]',
-    underline: 'from-[#16324f] to-[#007a6e]',
+    card: 'bg-gradient-to-br from-[#edf1f2] to-[#f6eddd] border-[#163149]/20',
+    iconTile: 'bg-white text-[#163149] border border-[#163149]/20 shadow-sm',
+    watermark: 'text-[#163149]/[0.07]',
+    underline: 'from-[#16324f] to-[#163149]',
   },
 } as const;
 

@@ -25,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={sansFont.className}>
-      <body className="min-h-screen flex flex-col bg-white text-black antialiased selection:bg-[#007a6e]/20 selection:text-[#007a6e]">
+      <body className="min-h-screen flex flex-col bg-white text-black antialiased selection:bg-[#163149]/20 selection:text-[#163149]">
         <AuthProvider>
           <Suspense fallback={<div className="h-16 sm:h-20" aria-hidden="true" />}>
             <Header />

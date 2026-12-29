@@ -49,7 +49,7 @@ export default function FinanceShell({ children }: { children: ReactNode }) {
             fontSize: 14,
           }}
         >
-          <Loader2 size={28} className="animate-spin" color="#187F72" />
+          <Loader2 size={28} className="animate-spin" color="#163149" />
           <span>Verifying finance access...</span>
         </div>
       </div>

@@ -83,7 +83,7 @@ export default function FileUploadField({
         aria-describedby={
           activeError ? `${id}-error` : helpText ? `${id}-help` : undefined
         }
-        className="block w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border file:border-[#007a6e]/20 file:text-xs file:font-semibold file:bg-white file:text-[#007a6e] hover:file:bg-[#007a6e]/5 cursor-pointer rounded-lg border border-gray-300 p-2 focus:outline-none focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/20"
+        className="block w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border file:border-[#163149]/20 file:text-xs file:font-semibold file:bg-white file:text-[#163149] hover:file:bg-[#163149]/5 cursor-pointer rounded-lg border border-gray-300 p-2 focus:outline-none focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/20"
       />
 
       {/* Chosen file preview and remove button */}
@@ -91,7 +91,7 @@ export default function FileUploadField({
         <div className="mt-1.5 flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs">
           <div className="flex items-center space-x-2 truncate">
             <svg
-              className="h-4 w-4 text-[#007a6e] flex-shrink-0"
+              className="h-4 w-4 text-[#163149] flex-shrink-0"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth="2"

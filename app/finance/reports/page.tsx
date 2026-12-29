@@ -186,7 +186,7 @@ export default function FinanceReportsPage() {
             className="finance-button"
             style={
               activeTab === "revenue"
-                ? { background: "#065f46", color: "#ffffff", borderColor: "#065f46" }
+                ? { background: "#163149", color: "#ffffff", borderColor: "#163149" }
                 : undefined
             }
             onClick={() => setActiveTab("revenue")}
@@ -198,7 +198,7 @@ export default function FinanceReportsPage() {
             className="finance-button"
             style={
               activeTab === "expenses"
-                ? { background: "#065f46", color: "#ffffff", borderColor: "#065f46" }
+                ? { background: "#163149", color: "#ffffff", borderColor: "#163149" }
                 : undefined
             }
             onClick={() => setActiveTab("expenses")}
@@ -251,7 +251,7 @@ export default function FinanceReportsPage() {
               <p
                 style={{
                   fontSize: 13,
-                  color: "#065f46",
+                  color: "#163149",
                   fontWeight: 500,
                   marginBottom: 10,
                 }}
@@ -329,9 +329,9 @@ export default function FinanceReportsPage() {
                 className="finance-button"
                 disabled={savingExpense}
                 style={{
-                  background: "#065f46",
+                  background: "#163149",
                   color: "#ffffff",
-                  borderColor: "#065f46",
+                  borderColor: "#163149",
                   justifyContent: "center",
                 }}
               >

@@ -59,7 +59,7 @@ export default function Benefits() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#007a6e]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#163149]">
             Why Join SEE
           </span>
           <h2
@@ -96,9 +96,9 @@ export default function Benefits() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => handleSelectBenefit(benefit.id)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
-                  className={`group text-left px-4 py-3.5 rounded-xl border-l-4 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] flex items-center justify-between gap-2 cursor-pointer ${
+                  className={`group text-left px-4 py-3.5 rounded-xl border-l-4 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] flex items-center justify-between gap-2 cursor-pointer ${
                     isActive
-                      ? "border-[#007a6e] bg-[#f0f8f7] text-[#007a6e] font-bold shadow-xs"
+                      ? "border-[#163149] bg-[#edf1f2] text-[#163149] font-bold shadow-xs"
                       : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
                   }`}
                 >
@@ -108,7 +108,7 @@ export default function Benefits() {
                   <svg
                     className={`w-4 h-4 flex-shrink-0 transition-all duration-200 ${
                       isActive
-                        ? "opacity-100 translate-x-0 text-[#007a6e]"
+                        ? "opacity-100 translate-x-0 text-[#163149]"
                         : "opacity-0 -translate-x-1 group-hover:opacity-60"
                     }`}
                     fill="none"
@@ -130,17 +130,17 @@ export default function Benefits() {
 
           {/* Right Column: Sticky Detail Panel */}
           <div className="md:col-span-7 md:sticky md:top-28">
-            <div className="bg-gradient-to-br from-white to-[#f0f8f7] border border-[#007a6e]/20 rounded-2xl p-8 lg:p-11 min-h-[380px] flex flex-col justify-between shadow-sm">
+            <div className="bg-gradient-to-br from-white to-[#edf1f2] border border-[#163149]/20 rounded-2xl p-8 lg:p-11 min-h-[380px] flex flex-col justify-between shadow-sm">
               <div
                 key={selectedBenefit.id}
                 role="tabpanel"
                 id={`benefit-panel-${selectedBenefit.id}`}
                 aria-labelledby={`benefit-tab-${selectedBenefit.id}`}
                 tabIndex={0}
-                className="benefit-panel-enter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-xl"
+                className="benefit-panel-enter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-xl"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-[#007a6e]/10 text-[#007a6e]">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-[#163149]/10 text-[#163149]">
                     Benefit #{selectedBenefit.id} of {BENEFITS.length}
                   </span>
 
@@ -151,8 +151,8 @@ export default function Benefits() {
                         key={b.id}
                         className={`h-1.5 rounded-full transition-all duration-200 ${
                           b.id === selectedBenefit.id
-                            ? "w-5 bg-[#007a6e]"
-                            : "w-1.5 bg-[#007a6e]/20"
+                            ? "w-5 bg-[#163149]"
+                            : "w-1.5 bg-[#163149]/20"
                         }`}
                       />
                     ))}
@@ -168,13 +168,13 @@ export default function Benefits() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-[#007a6e]/15 flex items-center justify-between gap-4">
+              <div className="mt-8 pt-5 border-t border-[#163149]/15 flex items-center justify-between gap-4">
                 <span className="text-xs text-slate-500">
                   Included across SEE membership pathways
                 </span>
                 <Link
                   href={ROUTES.MEMBERSHIP}
-                  className="text-xs font-bold text-[#007a6e] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                  className="text-xs font-bold text-[#163149] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-sm"
                 >
                   Apply for Membership →
                 </Link>
@@ -199,8 +199,8 @@ export default function Benefits() {
                   onClick={() => handleMobileToggle(benefit.id)}
                   aria-expanded={isOpen}
                   aria-controls={`mobile-panel-${benefit.id}`}
-                  className={`w-full flex items-center justify-between text-left px-5 py-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
-                    isOpen ? "bg-[#f0f8f7] text-[#007a6e]" : "text-slate-900"
+                  className={`w-full flex items-center justify-between text-left px-5 py-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
+                    isOpen ? "bg-[#edf1f2] text-[#163149]" : "text-slate-900"
                   }`}
                 >
                   <span
@@ -213,7 +213,7 @@ export default function Benefits() {
                   {/* Rotating chevron */}
                   <svg
                     className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ease-out ${
-                      isOpen ? "rotate-180 text-[#007a6e]" : "text-slate-400"
+                      isOpen ? "rotate-180 text-[#163149]" : "text-slate-400"
                     }`}
                     fill="none"
                     viewBox="0 0 24 24"

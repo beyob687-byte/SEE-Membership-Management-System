@@ -166,7 +166,7 @@ export default function StudentForm({ value, onChange }: StudentFormProps) {
         <div className="see-form-field--full">
           <label
             htmlFor="student-volunteerTrack"
-            className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white hover:bg-[#007a6e]/5 hover:border-[#007a6e]/40 cursor-pointer"
+            className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white hover:bg-[#163149]/5 hover:border-[#163149]/40 cursor-pointer"
           >
             <input
               id="student-volunteerTrack"
@@ -195,7 +195,7 @@ export default function StudentForm({ value, onChange }: StudentFormProps) {
             {volunteerServices.map((svc) => (
               <label
                 key={svc}
-                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 cursor-pointer text-xs sm:text-sm font-medium"
+                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#163149]/5 cursor-pointer text-xs sm:text-sm font-medium"
               >
                 <input
                   type="checkbox"

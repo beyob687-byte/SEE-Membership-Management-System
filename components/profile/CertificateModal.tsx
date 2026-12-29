@@ -40,25 +40,25 @@ export function OfficialSeeCertificate({
   const verifyUrl = getCertificateVerifyUrl(certificate);
 
   return (
-    <div className="see-certificate-sheet relative w-full max-w-[980px] mx-auto bg-white text-[#16324f] shadow-xl rounded-xl overflow-hidden border-[10px] border-[#007a6e]">
+    <div className="see-certificate-sheet relative w-full max-w-[980px] mx-auto bg-white text-[#16324f] shadow-xl rounded-xl overflow-hidden border-[10px] border-[#163149]">
       {/* Inner Ornamental Double Frame */}
-      <div className="m-2.5 sm:m-3.5 border-2 border-[#c8a24b] rounded-md p-6 sm:p-10 relative bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(0,122,110,0.06),transparent_65%),#ffffff]">
+      <div className="m-2.5 sm:m-3.5 border-2 border-[#c8a24b] rounded-md p-6 sm:p-10 relative bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(22, 49, 73,0.06),transparent_65%),#ffffff]">
         {/* Corner Accent Marks */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-2 left-2 w-8 h-8 border-t-[3px] border-l-[3px] border-[#007a6e]"
+          className="pointer-events-none absolute top-2 left-2 w-8 h-8 border-t-[3px] border-l-[3px] border-[#163149]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-2 right-2 w-8 h-8 border-t-[3px] border-r-[3px] border-[#007a6e]"
+          className="pointer-events-none absolute top-2 right-2 w-8 h-8 border-t-[3px] border-r-[3px] border-[#163149]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 left-2 w-8 h-8 border-b-[3px] border-l-[3px] border-[#007a6e]"
+          className="pointer-events-none absolute bottom-2 left-2 w-8 h-8 border-b-[3px] border-l-[3px] border-[#163149]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 right-2 w-8 h-8 border-b-[3px] border-r-[3px] border-[#007a6e]"
+          className="pointer-events-none absolute bottom-2 right-2 w-8 h-8 border-b-[3px] border-r-[3px] border-[#163149]"
         />
 
         {/* Revoked / Expired Watermark if applicable */}
@@ -84,7 +84,7 @@ export function OfficialSeeCertificate({
             />
           </div>
 
-          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#007a6e]">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#163149]">
             Social Enterprise Ethiopia
           </p>
 
@@ -109,13 +109,13 @@ export function OfficialSeeCertificate({
             </p>
           </div>
 
-          <p className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#007a6e]">
+          <p className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-[#163149]">
             AS
           </p>
 
           {/* Membership Category / Designation */}
-          <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#f0f8f7] border border-[#007a6e]/30 px-5 py-1.5">
-            <span className="text-sm sm:text-lg font-extrabold text-[#007a6e] tracking-wide uppercase">
+          <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#edf1f2] border border-[#163149]/30 px-5 py-1.5">
+            <span className="text-sm sm:text-lg font-extrabold text-[#163149] tracking-wide uppercase">
               {membershipTitle}
             </span>
           </div>
@@ -153,8 +153,8 @@ export function OfficialSeeCertificate({
               </strong>
             </div>
 
-            <div className="rounded-lg bg-[#f0f8f7] border border-[#007a6e]/25 px-3.5 py-2.5">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#007a6e]">
+            <div className="rounded-lg bg-[#edf1f2] border border-[#163149]/25 px-3.5 py-2.5">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#163149]">
                 Certificate No
               </span>
               <strong className="mt-0.5 block text-xs sm:text-sm font-mono font-extrabold text-[#16324f] tabular-nums">
@@ -289,7 +289,7 @@ export default function CertificateModal({
         {/* Modal Toolbar (hidden when printing) */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur rounded-2xl px-5 py-3 shadow-md border border-slate-200">
           <div className="flex items-center gap-2 text-sm font-bold text-[#16324f]">
-            <ShieldCheck className="w-5 h-5 text-[#007a6e]" />
+            <ShieldCheck className="w-5 h-5 text-[#163149]" />
             <span>Official SEE Membership Certificate</span>
           </div>
 

@@ -32,7 +32,7 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
       className="animate-event-fade-up opacity-0 group bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 ease-out flex flex-col h-full overflow-hidden"
     >
       {/* 1. Event Image on top with fixed 16/9 aspect ratio */}
-      <div className="relative aspect-[16/9] w-full bg-gradient-to-br from-[#16324f] via-[#0f3f4c] to-[#007a6e] overflow-hidden">
+      <div className="relative aspect-[16/9] w-full bg-gradient-to-br from-[#16324f] via-[#0f3f4c] to-[#163149] overflow-hidden">
         {hasValidImage ? (
           <Image
             src={event.image_url!}
@@ -44,7 +44,7 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
           />
         ) : (
           /* Clean fallback placeholder */
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#16324f] via-[#0f3f4c] to-[#007a6e] p-4 text-center">
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#16324f] via-[#0f3f4c] to-[#163149] p-4 text-center">
             <div className="w-12 h-12 rounded-xl bg-white/15 text-white flex items-center justify-center font-bold text-base mb-1.5 shadow-xs ring-1 ring-white/20">
               {getEventInitials(event.event_name)}
             </div>
@@ -84,7 +84,7 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
 
         {/* 3. Two buttons at the bottom */}
         <div className="pt-5 mt-auto flex items-center gap-3">
-          {/* Register button (filled #007a6e) */}
+          {/* Register button (filled #163149) */}
           {hasRegistrationUrl ? (
             <a
               href={event.registration_url!}
@@ -105,7 +105,7 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
             </button>
           )}
 
-          {/* Details button (outlined #007a6e border and text) */}
+          {/* Details button (outlined #163149 border and text) */}
           <Link
             href={`/events/${event.id}`}
             className="btn-outline flex-1 text-sm py-2.5 px-3 rounded-lg text-center"

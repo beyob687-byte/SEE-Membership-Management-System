@@ -1,30 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #007a6e;
-  --color-primary-hover: #006359;
-  --color-primary-active: #004d45;
-  --color-primary-tint: #f0f8f7;
-  --color-primary-light: #e6f3f1;
-  --color-navy: #16324f;
-  --color-navy-dark: #0f2338;
-  --color-navy-light: #1e3f63;
+  --color-primary: #163149;
+  --color-primary-hover: #102538;
+  --color-primary-active: #0c1c2b;
+  --color-primary-tint: #edf1f2;
+  --color-primary-light: #f6eddd;
+  --color-accent: #bb853d;
+  --color-accent-light: #f6eddd;
+  --color-surface: #f7f8f6;
+  --color-muted: #edf1f2;
+  --color-line: #e3e8e9;
+  --color-foreground: #293c48;
+  --color-navy: #163149;
+  --color-navy-dark: #102538;
+  --color-navy-light: #1e4263;
 }
 
 :root {
-  --primary: #007a6e;
-  --primary-hover: #006359;
-  --primary-active: #004d45;
-  --primary-tint: #f0f8f7;
-  --primary-light: #e6f3f1;
-  --navy: #16324f;
-  --navy-dark: #0f2338;
+  --primary: #163149;
+  --primary-hover: #102538;
+  --primary-active: #0c1c2b;
+  --primary-tint: #edf1f2;
+  --primary-light: #f6eddd;
+  --accent: #bb853d;
+  --accent-light: #f6eddd;
+  --surface: #f7f8f6;
+  --muted: #edf1f2;
+  --line: #e3e8e9;
+  --foreground: #293c48;
+  --navy: #163149;
+  --navy-dark: #102538;
 }
 
 /* Base resets & typography */
 html {
   scroll-behavior: smooth;
-  color: #111827;
+  color: #293c48;
   background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -34,7 +46,7 @@ body {
   margin: 0;
   padding: 0;
   background-color: #ffffff;
-  color: #111827;
+  color: #293c48;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -43,15 +55,15 @@ body {
 /* Hero Ambient Backdrop & Subtle Grid */
 .hero-ambient {
   background:
-    radial-gradient(ellipse 80% 60% at 75% 15%, rgba(0, 122, 110, 0.08), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 15% 85%, rgba(22, 50, 79, 0.045), transparent 65%),
+    radial-gradient(ellipse 80% 60% at 75% 15%, rgba(22, 49, 73, 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 15% 85%, rgba(187, 133, 61, 0.08), transparent 65%),
     #ffffff;
 }
 
 .hero-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(15, 35, 56, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 35, 56, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(22, 49, 73, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 49, 73, 0.03) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
@@ -71,7 +83,7 @@ body {
 .btn-primary:hover:not(:disabled) {
   background-color: var(--primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 122, 110, 0.25);
+  box-shadow: 0 6px 16px rgba(22, 49, 73, 0.25);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -82,7 +94,7 @@ body {
 .btn-primary:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
 }
 
 .btn-primary:disabled {
@@ -107,11 +119,11 @@ body {
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: rgba(0, 122, 110, 0.06);
+  background-color: rgba(22, 49, 73, 0.05);
   color: var(--primary-hover);
   border-color: var(--primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0, 122, 110, 0.12);
+  box-shadow: 0 2px 8px rgba(22, 49, 73, 0.12);
 }
 
 .btn-outline:active:not(:disabled) {

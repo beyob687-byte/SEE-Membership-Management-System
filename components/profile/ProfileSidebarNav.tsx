@@ -73,9 +73,9 @@ export default function ProfileSidebarNav({
               type="button"
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
+              className={`whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
                 isActive
-                  ? "bg-[#f0f8f7] border-[#007a6e] text-[#007a6e]"
+                  ? "bg-[#edf1f2] border-[#163149] text-[#163149]"
                   : "bg-white border-slate-200 text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -91,7 +91,7 @@ export default function ProfileSidebarNav({
               </svg>
               <span>{item.label}</span>
               {item.id === "notifications" && unreadCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#007a6e] text-white tabular-nums">
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#163149] text-white tabular-nums">
                   {unreadCount}
                 </span>
               )}
@@ -113,9 +113,9 @@ export default function ProfileSidebarNav({
               type="button"
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border-l-4 text-left text-sm transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] ${
+              className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border-l-4 text-left text-sm transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
                 isActive
-                  ? "border-[#007a6e] bg-[#f0f8f7] text-[#007a6e] font-bold"
+                  ? "border-[#163149] bg-[#edf1f2] text-[#163149] font-bold"
                   : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
               }`}
             >
@@ -131,7 +131,7 @@ export default function ProfileSidebarNav({
               </svg>
               <span className="truncate">{item.label}</span>
               {item.id === "notifications" && unreadCount > 0 && (
-                <span className="ml-auto px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#007a6e] text-white tabular-nums">
+                <span className="ml-auto px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#163149] text-white tabular-nums">
                   {unreadCount}
                 </span>
               )}

@@ -4,10 +4,10 @@ export const cardMotion =
   'transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-12px_rgba(22,50,79,0.1)]';
 
 export const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2';
 
 export const focusRingOnDark =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#006359]';
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#102538]';
 
 interface DotPatternOptions {
   color: string;

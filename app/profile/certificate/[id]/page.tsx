@@ -80,7 +80,7 @@ function CertificatePrintContent() {
     return (
       <main className="min-h-[70vh] flex items-center justify-center px-4 py-12">
         <div className="text-center space-y-3">
-          <Loader2 className="w-7 h-7 animate-spin text-[#007a6e] mx-auto" />
+          <Loader2 className="w-7 h-7 animate-spin text-[#163149] mx-auto" />
           <p className="text-sm font-medium text-slate-600">
             Loading official certificate...
           </p>
@@ -116,7 +116,7 @@ function CertificatePrintContent() {
         <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-xs">
           <Link
             href={ROUTES.PROFILE}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#007a6e]"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#163149]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Member Profile</span>
@@ -150,7 +150,7 @@ export default function CertificatePrintPage() {
       fallback={
         <main className="min-h-[70vh] flex items-center justify-center px-4 py-12">
           <div className="text-center space-y-3">
-            <Loader2 className="w-7 h-7 animate-spin text-[#007a6e] mx-auto" />
+            <Loader2 className="w-7 h-7 animate-spin text-[#163149] mx-auto" />
             <p className="text-sm font-medium text-slate-600">
               Loading official certificate...
             </p>

@@ -4,7 +4,7 @@ import { CONTACT_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIALS } from "@/data/content
 
 export default function Footer() {
   return (
-    <footer className="bg-[#16324f] text-white transition-colors duration-150">
+    <footer className="bg-[#163149] text-white transition-colors duration-150 border-t border-white/10">
       {/* Main Footer Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
@@ -12,7 +12,7 @@ export default function Footer() {
           <div className="flex flex-col">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-lg p-1 -m-1"
+              className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] rounded-lg p-1 -m-1"
               aria-label="Social Enterprise Ethiopia home"
             >
               <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
@@ -28,7 +28,7 @@ export default function Footer() {
                 <span className="text-[14px] sm:text-[16px] font-extrabold tracking-[0.005em] text-white group-hover:text-gray-100 transition-colors whitespace-nowrap">
                   Social Enterprise
                 </span>
-                <span className="mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#72c8bd] whitespace-nowrap">
+                <span className="mt-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#f6eddd] whitespace-nowrap">
                   Ethiopia
                 </span>
               </span>
@@ -46,7 +46,7 @@ export default function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.ariaLabel}
-                  className="w-9 h-9 rounded-md border border-white/20 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-[#007a6e] hover:border-[#007a6e] transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16324f]"
+                  className="w-9 h-9 rounded-md border border-white/10 bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/15 hover:border-white/20 transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#163149]"
                 >
                   {social.label === "Facebook" && (
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -88,7 +88,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-300 hover:text-white hover:underline transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                    className="text-sm text-gray-300 hover:text-white hover:underline transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] rounded-sm"
                   >
                     {link.label}
                   </Link>
@@ -107,10 +107,10 @@ export default function Footer() {
               <li>
                 <a
                   href={CONTACT_INFO.phoneHref}
-                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] rounded-sm"
                 >
                   <svg
-                    className="w-4 h-4 text-[#007a6e] group-hover:text-white transition-colors flex-shrink-0"
+                    className="w-4 h-4 text-[#f6eddd]/70 group-hover:text-white transition-colors flex-shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     strokeWidth="2"
@@ -131,10 +131,10 @@ export default function Footer() {
               <li>
                 <a
                   href={CONTACT_INFO.emailHref}
-                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] rounded-sm"
                 >
                   <svg
-                    className="w-4 h-4 text-[#007a6e] group-hover:text-white transition-colors flex-shrink-0"
+                    className="w-4 h-4 text-[#f6eddd]/70 group-hover:text-white transition-colors flex-shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     strokeWidth="2"
@@ -157,10 +157,10 @@ export default function Footer() {
                   href={CONTACT_INFO.telegramHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] rounded-sm"
                 >
                   <svg
-                    className="w-4 h-4 text-[#007a6e] group-hover:text-white transition-colors flex-shrink-0"
+                    className="w-4 h-4 text-[#f6eddd]/70 group-hover:text-white transition-colors flex-shrink-0"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -177,10 +177,10 @@ export default function Footer() {
                   href={CONTACT_INFO.linkedinHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a6e] rounded-sm"
+                  className="flex items-center space-x-3 text-gray-300 hover:text-white transition-colors duration-150 ease-out group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#bb853d] rounded-sm"
                 >
                   <svg
-                    className="w-4 h-4 text-[#007a6e] group-hover:text-white transition-colors flex-shrink-0"
+                    className="w-4 h-4 text-[#f6eddd]/70 group-hover:text-white transition-colors flex-shrink-0"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"

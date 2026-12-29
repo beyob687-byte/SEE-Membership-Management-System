@@ -127,7 +127,7 @@
         >
         <div style={{ fontWeight: 700, color: "#0f172a" }}>{item.region}</div>
         <div style={{ color: "#475569", marginTop: 3 }} className="tabular-nums">
-            <strong style={{ color: "#065f46" }}>{item.count}</strong> members (
+            <strong style={{ color: "#163149" }}>{item.count}</strong> members (
             {item.percentage}%)
         </div>
         </div>
@@ -179,7 +179,7 @@
             <div className="chart-legend-row">
             <div className="legend-items">
                 <span>
-                <i className="legend-dot" style={{ background: "#065f46" }} />
+                <i className="legend-dot" style={{ background: "#163149" }} />
                 New registrations
                 </span>
                 <span>
@@ -202,8 +202,8 @@
                 >
                 <defs>
                     <linearGradient id="newRegFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#065f46" stopOpacity={0.28} />
-                    <stop offset="100%" stopColor="#065f46" stopOpacity={0.01} />
+                    <stop offset="0%" stopColor="#163149" stopOpacity={0.28} />
+                    <stop offset="100%" stopColor="#163149" stopOpacity={0.01} />
                     </linearGradient>
                     <linearGradient id="renewalFill" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#34d399" stopOpacity={0.24} />
@@ -246,7 +246,7 @@
                     type="monotone"
                     dataKey="newReg"
                     name="New registrations"
-                    stroke="#065f46"
+                    stroke="#163149"
                     strokeWidth={2.75}
                     fill="url(#newRegFill)"
                     activeDot={{ r: 5.5, strokeWidth: 2, stroke: "#ffffff" }}
@@ -385,7 +385,7 @@
                 >
                     <defs>
                     <linearGradient id="regionBarGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#065f46" stopOpacity={0.95} />
+                        <stop offset="0%" stopColor="#163149" stopOpacity={0.95} />
                         <stop offset="100%" stopColor="#10b981" stopOpacity={0.75} />
                     </linearGradient>
                     </defs>

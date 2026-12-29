@@ -107,7 +107,7 @@ export default function RegisterForm() {
   return (
     <div className="w-full">
       <div className="mb-7">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#007a6e]">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#163149]">
           Create account
         </span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#16324f] sm:text-4xl">
@@ -139,7 +139,7 @@ export default function RegisterForm() {
             aria-describedby={
               errors.full_name ? "register-full_name-error" : undefined
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="e.g. Abebe Kebede"
           />
           {errors.full_name && (
@@ -171,7 +171,7 @@ export default function RegisterForm() {
             onChange={(event) => updateField("email", event.target.value)}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "register-email-error" : undefined}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="you@example.com"
           />
           {errors.email && (
@@ -203,7 +203,7 @@ export default function RegisterForm() {
             aria-describedby={
               errors.password ? "register-password-error" : undefined
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="At least 6 characters"
           />
           {errors.password && (
@@ -239,7 +239,7 @@ export default function RegisterForm() {
                 ? "register-confirmPassword-error"
                 : undefined
             }
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#007a6e] focus:ring-2 focus:ring-[#007a6e]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/15"
             placeholder="Re-enter your password"
           />
           {errors.confirmPassword && (
@@ -290,7 +290,7 @@ export default function RegisterForm() {
           Already have an account?{" "}
           <Link
             href={loginHref}
-            className="font-semibold text-[#007a6e] underline decoration-[#007a6e]/30 underline-offset-2 hover:decoration-[#007a6e]"
+            className="font-semibold text-[#163149] underline decoration-[#163149]/30 underline-offset-2 hover:decoration-[#163149]"
           >
             Sign in
           </Link>
@@ -299,7 +299,7 @@ export default function RegisterForm() {
           Want to explore tiers first?{" "}
           <Link
             href={ROUTES.MEMBERSHIP}
-            className="font-semibold text-[#007a6e] underline decoration-[#007a6e]/30 underline-offset-2 hover:decoration-[#007a6e]"
+            className="font-semibold text-[#163149] underline decoration-[#163149]/30 underline-offset-2 hover:decoration-[#163149]"
           >
             View membership categories
           </Link>

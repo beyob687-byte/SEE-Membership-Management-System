@@ -27,13 +27,13 @@ interface BadgeConfig {
 const BADGE_MAP: Record<BadgeVariant, BadgeConfig> = {
   active: {
     label: "Active Member · Verified",
-    classes: "bg-[#f0f8f7] text-[#007a6e] border-[#007a6e]/25",
-    dotClass: "bg-[#007a6e]",
+    classes: "bg-[#edf1f2] text-[#163149] border-[#163149]/25",
+    dotClass: "bg-[#163149]",
   },
   valid: {
     label: "Valid Certificate",
-    classes: "bg-[#f0f8f7] text-[#007a6e] border-[#007a6e]/25",
-    dotClass: "bg-[#007a6e]",
+    classes: "bg-[#edf1f2] text-[#163149] border-[#163149]/25",
+    dotClass: "bg-[#163149]",
   },
   expiring: {
     label: "Renewal Due Soon",
@@ -62,11 +62,11 @@ const BADGE_MAP: Record<BadgeVariant, BadgeConfig> = {
   },
   paid: {
     label: "Paid",
-    classes: "bg-[#f0f8f7] text-[#007a6e] border-[#007a6e]/20",
+    classes: "bg-[#edf1f2] text-[#163149] border-[#163149]/20",
   },
   completed: {
     label: "Paid",
-    classes: "bg-[#f0f8f7] text-[#007a6e] border-[#007a6e]/20",
+    classes: "bg-[#edf1f2] text-[#163149] border-[#163149]/20",
   },
   failed: {
     label: "Failed",
@@ -82,8 +82,8 @@ const BADGE_MAP: Record<BadgeVariant, BadgeConfig> = {
   },
   approved: {
     label: "Approved",
-    classes: "bg-[#f0f8f7] text-[#007a6e] border-[#007a6e]/25",
-    dotClass: "bg-[#007a6e]",
+    classes: "bg-[#edf1f2] text-[#163149] border-[#163149]/25",
+    dotClass: "bg-[#163149]",
   },
   changes_requested: {
     label: "Changes Requested",
@@ -99,8 +99,8 @@ const BADGE_MAP: Record<BadgeVariant, BadgeConfig> = {
   },
   verified: {
     label: "Verified",
-    classes: "bg-[#f0f8f7] text-[#007a6e] border-[#007a6e]/25",
-    dotClass: "bg-[#007a6e]",
+    classes: "bg-[#edf1f2] text-[#163149] border-[#163149]/25",
+    dotClass: "bg-[#163149]",
   },
   pending_review: {
     label: "Pending Review",

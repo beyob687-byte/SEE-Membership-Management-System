@@ -6,14 +6,16 @@
    ===================================================================== */
 
 .see-admin-root {
-  --primary: #065f46;
-  --primary-hover: #047857;
-  --primary-light: #ecfdf5;
-  --text-main: #0f172a;
+  --primary: #163149;
+  --primary-hover: #102538;
+  --primary-light: #edf1f2;
+  --accent: #bb853d;
+  --accent-light: #f6eddd;
+  --text-main: #293c48;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
-  --border-color: #e2e8f0;
-  --bg-subtle: #f1f5f9;
+  --border-color: #e3e8e9;
+  --bg-subtle: #edf1f2;
   --bg-surface: #ffffff;
   --danger: #dc2626;
   --danger-bg: #fef2f2;
@@ -23,8 +25,8 @@
   z-index: 9999;
   overflow: auto;
   overscroll-behavior: contain;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #f7f8f6;
+  color: #293c48;
   color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
 }

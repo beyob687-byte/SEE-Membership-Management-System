@@ -164,7 +164,7 @@ export default function IndividualMemberForm({
             {skillOptions.map((skill) => (
               <label
                 key={skill}
-                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 cursor-pointer text-xs sm:text-sm font-medium"
+                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#163149]/5 cursor-pointer text-xs sm:text-sm font-medium"
               >
                 <input
                   type="checkbox"
@@ -185,7 +185,7 @@ export default function IndividualMemberForm({
             {supportOptions.map((support) => (
               <label
                 key={support}
-                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 cursor-pointer text-xs sm:text-sm font-medium"
+                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#163149]/5 cursor-pointer text-xs sm:text-sm font-medium"
               >
                 <input
                   type="checkbox"

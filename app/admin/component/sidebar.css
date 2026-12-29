@@ -43,7 +43,7 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background-color: var(--primary, #065f46);
+  background-color: var(--primary, #163149);
   color: #ffffff;
   font-weight: 700;
   font-size: 13px;
@@ -149,7 +149,7 @@
 /* Active Route Styling (Matches Screenshot Left Green Bar + Soft Mint Tint) */
 .see-admin-root .nav-item.active {
   background-color: var(--primary-light, #ecfdf5);
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
   font-weight: 600;
 }
 
@@ -160,7 +160,7 @@
   top: 8px;
   bottom: 8px;
   width: 3.5px;
-  background-color: var(--primary, #065f46);
+  background-color: var(--primary, #163149);
   border-radius: 0 4px 4px 0;
 }
 
@@ -176,7 +176,7 @@
 
 .see-admin-root .nav-badge {
   background-color: #d1fae5;
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
   font-size: 12px;
   font-weight: 600;
   padding: 2px 8px;
@@ -206,7 +206,7 @@
   height: 32px;
   border-radius: 8px;
   background-color: var(--primary-light, #ecfdf5);
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -263,7 +263,7 @@
 }
 
 .see-admin-root .role-select:focus {
-  border-color: var(--primary, #065f46);
+  border-color: var(--primary, #163149);
 }
 
 .see-admin-root .role-helper-text {
@@ -295,7 +295,7 @@
   height: 34px;
   border-radius: 50%;
   background-color: #d1fae5;
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
   font-size: 12px;
   font-weight: 700;
   display: flex;

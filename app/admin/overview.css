@@ -59,20 +59,20 @@
 }
 
 .see-admin-root .admin-topbar-signout:hover {
-  border-color: var(--primary, #065f46);
+  border-color: var(--primary, #163149);
   background: var(--primary-light, #ecfdf5);
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
 }
 
 .see-admin-root .admin-topbar-signout:focus-visible {
-  outline: 2px solid var(--primary, #065f46);
+  outline: 2px solid var(--primary, #163149);
   outline-offset: 2px;
 }
 
 .see-admin-root .lang-toggle {
     font-size: 13px;
     font-weight: 600;
-    color: var(--primary, #065f46);
+    color: var(--primary, #163149);
     background: transparent;
     border: none;
     display: flex;
@@ -125,7 +125,7 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background-color: var(--primary, #065f46);
+  background-color: var(--primary, #163149);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -145,7 +145,7 @@
 }
 
 .see-admin-root .lang-option-btn.active {
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -182,14 +182,14 @@
   padding: 9px 16px;
   border-radius: 8px;
   border: none;
-  background-color: var(--primary, #065f46);
+  background-color: var(--primary, #163149);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
 }
 
 .see-admin-root .primary-print-btn:hover {
-  background-color: var(--primary-hover, #047857);
+  background-color: var(--primary-hover, #102538);
 }
 
 .see-admin-root .print-section-block {
@@ -227,7 +227,7 @@
     height: 34px;
     border-radius: 50%;
     background-color: #d1fae5;
-    color: var(--primary, #065f46);
+    color: var(--primary, #163149);
     font-size: 12px;
     font-weight: 700;
     display: flex;
@@ -337,7 +337,7 @@
 
 .see-admin-root .kpi-icon-box.users {
   background-color: #ecfdf5;
-  color: #065f46;
+  color: #163149;
 }
 .see-admin-root .kpi-icon-box.file {
   background-color: #fef3c7;
@@ -615,7 +615,7 @@
 
 .see-admin-root .region-bar-pill {
   width: 34px;
-  background: linear-gradient(180deg, #065f46 0%, #10b981 100%);
+  background: linear-gradient(180deg, #163149 0%, #10b981 100%);
   border-radius: 8px 8px 2px 2px;
   transition: height 0.3s ease, opacity 0.15s ease;
 }
@@ -642,7 +642,7 @@
 .see-admin-root .table-header-link {
   font-size: 13px;
   font-weight: 600;
-  color: var(--primary, #065f46);
+  color: var(--primary, #163149);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -688,7 +688,7 @@
   height: 36px;
   border-radius: 8px;
   background-color: #ecfdf5;
-  color: #065f46;
+  color: #163149;
   font-size: 12px;
   font-weight: 700;
   display: flex;
@@ -718,7 +718,7 @@
 
 .see-admin-root .status-pill.verified {
   background-color: #ecfdf5;
-  color: #065f46;
+  color: #163149;
 }
 
 .see-admin-root .status-pill.pending,
@@ -845,7 +845,7 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background-color: #065f46;
+  background-color: #163149;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -909,7 +909,7 @@
   border-radius: 10px;
   background-color: #ecfdf5;
   border: 1px solid #a7f3d0;
-  color: #065f46;
+  color: #163149;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;

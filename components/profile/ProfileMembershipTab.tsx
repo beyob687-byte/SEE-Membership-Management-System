@@ -108,17 +108,17 @@ export default function ProfileMembershipTab({
       {actionSuccess && (
         <div
           role="status"
-          className="rounded-xl border border-[#007a6e]/25 bg-[#f0f8f7] px-4 py-3 text-xs font-semibold text-[#007a6e]"
+          className="rounded-xl border border-[#163149]/25 bg-[#edf1f2] px-4 py-3 text-xs font-semibold text-[#163149]"
         >
           {actionSuccess}
         </div>
       )}
 
       {/* Digital Certificate Credential */}
-      <section className="bg-gradient-to-br from-white to-[#f0f8f7] rounded-2xl border border-[#007a6e]/25 p-6 sm:p-7 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#007a6e]/15">
+      <section className="bg-gradient-to-br from-white to-[#edf1f2] rounded-2xl border border-[#163149]/25 p-6 sm:p-7 shadow-sm">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#163149]/15">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#007a6e]">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#163149]">
               Digital Membership Certificate
             </span>
             <h2 className="text-xl font-extrabold text-slate-900 mt-1">
@@ -158,7 +158,7 @@ export default function ProfileMembershipTab({
               </div>
             </div>
 
-            <div className="mt-6 pt-5 border-t border-[#007a6e]/15 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-6 pt-5 border-t border-[#163149]/15 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <QrCodePreview
                   size="md"
@@ -171,7 +171,7 @@ export default function ProfileMembershipTab({
                 <div className="text-xs text-slate-600 space-y-1 max-w-xs">
                   <p className="font-semibold text-slate-800">
                     Verification Code:{" "}
-                    <span className="font-mono text-[#007a6e]">
+                    <span className="font-mono text-[#163149]">
                       {verificationCode}
                     </span>
                   </p>
@@ -286,7 +286,7 @@ export default function ProfileMembershipTab({
                       {app.membership_types && (
                         <>
                           {" · "}
-                          <span className="font-semibold text-[#007a6e]">
+                          <span className="font-semibold text-[#163149]">
                             {formatEtb(
                               app.membership_types.annual_fee,
                               app.membership_types.currency || "ETB"

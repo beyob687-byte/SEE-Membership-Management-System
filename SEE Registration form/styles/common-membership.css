@@ -1,6 +1,6 @@
 /* ==========================================================================
    Social Enterprise Ethiopia - Membership Form Shared Styles
-   Matches the site design system (#007a6e primary, clean modern spacing)
+   Matches the site design system (#163149 primary, clean modern spacing)
    ========================================================================== */
 
 .membership-registration {
@@ -20,7 +20,7 @@
 }
 
 .membership-registration__eyebrow {
-  color: var(--primary, #007a6e);
+  color: var(--primary, #163149);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -45,9 +45,9 @@
 
 /* Selected Membership Card */
 .membership-selected-card {
-  border: 1px solid rgba(0, 122, 110, 0.25);
+  border: 1px solid rgba(22, 49, 73, 0.25);
   border-radius: 1rem;
-  background: var(--primary-tint, #f0f8f7);
+  background: var(--primary-tint, #edf1f2);
   padding: 1.25rem 1.5rem;
   display: flex;
   align-items: center;
@@ -66,7 +66,7 @@
 
 .membership-selected-card__title {
   margin-top: 0.25rem;
-  color: var(--primary, #007a6e);
+  color: var(--primary, #163149);
   font-size: 1.25rem;
   font-weight: 800;
 }
@@ -145,9 +145,9 @@
 
 .see-membership-form .see-form-header,
 .see-membership-form .see-form-callout {
-  border: 1px solid rgba(0, 122, 110, 0.15);
+  border: 1px solid rgba(22, 49, 73, 0.15);
   border-radius: 0.875rem;
-  background: var(--primary-tint, #f0f8f7);
+  background: var(--primary-tint, #edf1f2);
   padding: 1.25rem;
   margin-bottom: 0.5rem;
 }
@@ -156,7 +156,7 @@
 .see-membership-form .see-form-header h3,
 .see-membership-form .see-form-callout h3,
 .see-membership-form .see-form-callout h4 {
-  color: var(--primary, #007a6e);
+  color: var(--primary, #163149);
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -220,11 +220,11 @@
 
 .see-membership-form input[type="file"]::file-selector-button {
   margin-right: 0.75rem;
-  border: 1px solid rgba(0, 122, 110, 0.2);
+  border: 1px solid rgba(22, 49, 73, 0.2);
   border-radius: 0.5rem;
   background: #ffffff;
   padding: 0.45rem 0.85rem;
-  color: var(--primary, #007a6e);
+  color: var(--primary, #163149);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
@@ -233,8 +233,8 @@
 }
 
 .see-membership-form input[type="file"]::file-selector-button:hover {
-  background: var(--primary-tint, #f0f8f7);
-  border-color: var(--primary, #007a6e);
+  background: var(--primary-tint, #edf1f2);
+  border-color: var(--primary, #163149);
 }
 
 .see-membership-form input::placeholder,
@@ -245,9 +245,9 @@
 .see-membership-form input:focus,
 .see-membership-form select:focus,
 .see-membership-form textarea:focus {
-  border-color: var(--primary, #007a6e);
+  border-color: var(--primary, #163149);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 122, 110, 0.15);
+  box-shadow: 0 0 0 3px rgba(22, 49, 73, 0.15);
 }
 
 .see-membership-form input:focus-visible,
@@ -276,7 +276,7 @@
   width: 1.15rem;
   height: 1.15rem;
   flex: 0 0 auto;
-  accent-color: var(--primary, #007a6e);
+  accent-color: var(--primary, #163149);
   cursor: pointer;
 }
 
@@ -296,13 +296,13 @@
 
 .see-membership-form label:has(> input[type="checkbox"]):hover,
 .see-membership-form label:has(> input[type="radio"]):hover {
-  border-color: rgba(0, 122, 110, 0.4);
-  background: var(--primary-tint, #f0f8f7);
+  border-color: rgba(22, 49, 73, 0.4);
+  background: var(--primary-tint, #edf1f2);
 }
 
 .see-membership-form label:has(> input:checked) {
-  border-color: var(--primary, #007a6e);
-  background: var(--primary-tint, #f0f8f7);
+  border-color: var(--primary, #163149);
+  background: var(--primary-tint, #edf1f2);
 }
 
 /* Grids */
