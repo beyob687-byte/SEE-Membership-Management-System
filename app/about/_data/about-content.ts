@@ -52,7 +52,7 @@ export const CATEGORIES: CategoryData[] = [
     ],
     accentBg: 'bg-[#f6eddd]',
     accentText: 'text-[#163149]',
-    topBar: 'from-[#163149] to-[#72c8bd]',
+    topBar: 'from-[#163149] to-[#bb853d]',
     sectionBg: 'bg-slate-50/70',
     registerHref: '/member-preview',
     icon: Briefcase,

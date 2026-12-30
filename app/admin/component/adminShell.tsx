@@ -27,8 +27,8 @@ export default function AdminShell({
           style={{
             marginLeft: collapsed ? "76px" : "250px",
             minHeight: "100vh",
-            backgroundColor: "#f8fafc",
-            color: "#0f172a",
+            backgroundColor: "#f7f8f6",
+            color: "#293c48",
             padding: "24px 32px",
             transition: "margin-left 0.2s ease",
           }}

@@ -98,13 +98,13 @@ export default function LoginForm() {
   return (
     <div className="w-full">
       <div className="mb-8">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#163149]">
-          SEE portal access
-        </span>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#16324f] sm:text-4xl">
+        <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+          SEE Portal Access
+        </p>
+        <h1 className="mt-2 text-2xl font-bold text-primary sm:text-3xl">
           Welcome back
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm leading-relaxed text-foreground/75">
           Sign in with your email and password to manage your SEE membership.
         </p>
       </div>

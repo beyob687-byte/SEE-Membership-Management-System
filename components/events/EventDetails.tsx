@@ -248,35 +248,35 @@ export default function EventDetails({ id }: EventDetailsProps) {
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-black tracking-tight leading-[1.2]">
+          <h1 className="text-2xl font-bold leading-tight text-primary sm:text-3xl md:text-4xl">
             {event.event_name}
           </h1>
 
           {event.description && (
-            <div className="mt-6 pt-6 border-t border-gray-100">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
+            <div className="mt-6 border-t border-line pt-6">
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground/60">
                 About this event
               </h2>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+              <p className="whitespace-pre-line text-base leading-relaxed text-foreground/80">
                 {event.description}
               </p>
             </div>
           )}
 
-          <div className="mt-8 sm:mt-10 pt-6 border-t border-gray-100">
+          <div className="mt-8 border-t border-line pt-6">
             {hasRegistrationUrl ? (
               <a
                 href={event.registration_url!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary text-base sm:text-lg px-8 py-3.5 rounded-xl shadow-md inline-flex items-center justify-center w-full sm:w-auto"
+                className="btn-primary w-full px-7 py-3 text-base sm:w-auto"
               >
                 Register
                 <svg
-                  className="w-4 h-4 ml-2"
+                  className="h-4 w-4"
                   fill="none"
                   viewBox="0 0 24 24"
-                  strokeWidth="2.5"
+                  strokeWidth="2.2"
                   stroke="currentColor"
                   aria-hidden="true"
                 >
@@ -292,7 +292,7 @@ export default function EventDetails({ id }: EventDetailsProps) {
                 type="button"
                 disabled
                 title="Registration link unavailable"
-                className="btn-primary text-base sm:text-lg px-8 py-3.5 rounded-xl shadow-md w-full sm:w-auto"
+                className="btn-primary w-full px-7 py-3 text-base sm:w-auto"
               >
                 Registration Closed
               </button>

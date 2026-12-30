@@ -107,13 +107,13 @@ export default function RegisterForm() {
   return (
     <div className="w-full">
       <div className="mb-7">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#163149]">
-          Create account
-        </span>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#16324f] sm:text-4xl">
+        <p className="text-xs font-semibold uppercase tracking-wider text-accent">
+          Create Account
+        </p>
+        <h1 className="mt-2 text-2xl font-bold text-primary sm:text-3xl">
           Join SEE Portal
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mt-2 text-sm leading-relaxed text-foreground/75">
           Create your account to submit a membership application, track approval,
           and access your digital certificate.
         </p>

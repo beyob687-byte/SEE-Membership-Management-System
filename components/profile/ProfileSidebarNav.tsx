@@ -103,7 +103,7 @@ export default function ProfileSidebarNav({
       {/* Desktop vertical sticky navigation rail */}
       <nav
         aria-label="Profile sections"
-        className="hidden lg:flex flex-col bg-white rounded-2xl border border-slate-200/80 p-2.5 space-y-1 shadow-xs"
+        className="hidden flex-col space-y-1 rounded-2xl border border-line bg-white p-2 shadow-[0_3px_18px_-12px_rgba(22,49,73,0.16)] lg:flex"
       >
         {PROFILE_NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
@@ -113,10 +113,10 @@ export default function ProfileSidebarNav({
               type="button"
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border-l-4 text-left text-sm transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
+              className={`flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-left text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary ${
                 isActive
-                  ? "border-[#163149] bg-[#edf1f2] text-[#163149] font-bold"
-                  : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium"
+                  ? "bg-muted font-semibold text-primary"
+                  : "font-medium text-foreground/75 hover:bg-surface hover:text-primary"
               }`}
             >
               <svg

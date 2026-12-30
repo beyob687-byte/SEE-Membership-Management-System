@@ -15,6 +15,7 @@
   --color-navy: #163149;
   --color-navy-dark: #102538;
   --color-navy-light: #1e4263;
+  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -33,114 +34,273 @@
   --navy-dark: #102538;
 }
 
-/* Base resets & typography */
-html {
-  scroll-behavior: smooth;
-  color: #293c48;
-  background-color: #ffffff;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ==========================================================================
+   Base resets & typography
+   Mirrors socialenterpriseethiopia.org: Raleway, slate-navy body text,
+   tight tracking on headings, relaxed body leading.
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color: #293c48;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #293c48;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Raleway ships old-style figures by default; lining figures keep
+       IDs, amounts, dates and phone numbers easy to scan. */
+    font-feature-settings: "lnum" 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #ffffff;
-  color: #293c48;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+/* ==========================================================================
+   Design-system components (match socialenterpriseethiopia.org)
+   Declared inside @layer components so Tailwind utilities can still
+   override sizing/spacing on a per-instance basis.
+   ========================================================================== */
+@layer components {
+  /* Page container — same 72rem width & gutters as the main SEE site */
+  .site-container {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 40rem) {
+    .site-container {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Header navigation link */
+  .nav-link {
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: rgba(41, 60, 72, 0.8);
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    background-color: var(--muted);
+    color: var(--primary);
+  }
+
+  .nav-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Section heading pattern used across the SEE site */
+  .section-title {
+    font-size: 1.875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 40rem) {
+    .section-title {
+      font-size: 2.25rem;
+    }
+  }
+
+  .section-lead {
+    font-size: 1.125rem;
+    line-height: 1.625;
+    color: rgba(41, 60, 72, 0.75);
+  }
+
+  /* Cards */
+  .card {
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background-color: #ffffff;
+    padding: 1.5rem;
+    box-shadow: 0 3px 18px -12px rgba(22, 49, 73, 0.16);
+  }
+
+  @media (min-width: 40rem) {
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  .card-interactive {
+    transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+  }
+
+  @media (hover: hover) {
+    .card-interactive:hover {
+      transform: translateY(-0.25rem);
+      border-color: rgba(22, 49, 73, 0.2);
+      box-shadow: 0 12px 32px -18px rgba(22, 49, 73, 0.22);
+    }
+  }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-outline,
+  .btn-light,
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    user-select: none;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease,
+      color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: rgba(22, 49, 73, 0.9);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+  }
+
+  .btn-outline {
+    background-color: #ffffff;
+    color: var(--primary);
+    border: 1px solid rgba(22, 49, 73, 0.25);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background-color: var(--muted);
+    border-color: rgba(22, 49, 73, 0.4);
+    text-decoration: none;
+  }
+
+  .btn-light {
+    background-color: #ffffff;
+    color: var(--primary);
+  }
+
+  .btn-light:hover:not(:disabled) {
+    background-color: var(--accent-light);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-outline-light {
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .btn-outline-light:hover:not(:disabled) {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-primary:active:not(:disabled),
+  .btn-outline:active:not(:disabled),
+  .btn-light:active:not(:disabled),
+  .btn-outline-light:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-primary:focus-visible,
+  .btn-outline:focus-visible,
+  .btn-light:focus-visible,
+  .btn-outline-light:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .btn-light:focus-visible,
+  .btn-outline-light:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .btn-primary:disabled,
+  .btn-outline:disabled,
+  .btn-light:disabled,
+  .btn-outline-light:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Forms */
+  .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .form-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #d1d5dc;
+    background-color: #ffffff;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .form-input::placeholder {
+    color: #99a1af;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 49, 73, 0.12);
+  }
 }
 
-/* Hero Ambient Backdrop & Subtle Grid */
-.hero-ambient {
-  background:
-    radial-gradient(ellipse 80% 60% at 75% 15%, rgba(22, 49, 73, 0.07), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 15% 85%, rgba(187, 133, 61, 0.08), transparent 65%),
-    #ffffff;
+/* Page entrance — same subtle fade the main SEE site uses */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.hero-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(22, 49, 73, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 49, 73, 0.03) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-/* Primary button utility */
-.btn-primary {
-  background-color: var(--primary);
-  color: #ffffff;
-  font-weight: 600;
-  border-radius: 0.625rem;
-  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background-color: var(--primary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(22, 49, 73, 0.25);
-}
-
-.btn-primary:active:not(:disabled) {
-  background-color: var(--primary-active);
-  transform: scale(0.98);
-}
-
-.btn-primary:focus-visible {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
-}
-
-.btn-primary:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Outlined button utility */
-.btn-outline {
-  background-color: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--primary);
-  font-weight: 600;
-  border-radius: 0.625rem;
-  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-}
-
-.btn-outline:hover:not(:disabled) {
-  background-color: rgba(22, 49, 73, 0.05);
-  color: var(--primary-hover);
-  border-color: var(--primary-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(22, 49, 73, 0.12);
-}
-
-.btn-outline:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.btn-outline:focus-visible {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
-}
-
-.btn-outline:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
+.page-transition {
+  animation: pageEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Infinite Marquee Animation for Partners */
@@ -292,6 +452,7 @@ body {
   .hero-animate-2,
   .hero-animate-3,
   .hero-animate-4,
+  .page-transition,
   .animate-event-fade-up,
   .benefit-panel-enter {
     animation: none !important;

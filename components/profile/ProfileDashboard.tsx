@@ -154,50 +154,52 @@ export default function ProfileDashboard() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
-      <ProfileHeaderCard
-        data={data}
-        onNavigateTab={(tab) => setActiveTab(tab)}
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-        <ProfileSidebarNav
-          activeTab={activeTab}
-          unreadCount={unreadCount}
-          onSelectTab={setActiveTab}
+    <div className="min-h-[75vh] bg-surface">
+      <div className="site-container space-y-6 py-8 sm:py-12">
+        <ProfileHeaderCard
+          data={data}
+          onNavigateTab={(tab) => setActiveTab(tab)}
         />
 
-        <div className="lg:col-span-9 min-w-0">
-          {activeTab === "overview" && (
-            <ProfileOverviewTab
-              data={data}
-              notifications={notifications}
-              onNavigateTab={setActiveTab}
-            />
-          )}
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-7">
+          <ProfileSidebarNav
+            activeTab={activeTab}
+            unreadCount={unreadCount}
+            onSelectTab={setActiveTab}
+          />
 
-          {activeTab === "membership" && (
-            <ProfileMembershipTab data={data} onRefresh={loadDashboard} />
-          )}
+          <div className="min-w-0 lg:col-span-9">
+            {activeTab === "overview" && (
+              <ProfileOverviewTab
+                data={data}
+                notifications={notifications}
+                onNavigateTab={setActiveTab}
+              />
+            )}
 
-          {activeTab === "payments" && <ProfilePaymentsTab data={data} />}
+            {activeTab === "membership" && (
+              <ProfileMembershipTab data={data} onRefresh={loadDashboard} />
+            )}
 
-          {activeTab === "events" && <ProfileEventsTab />}
+            {activeTab === "payments" && <ProfilePaymentsTab data={data} />}
 
-          {activeTab === "profile" && (
-            <ProfileSettingsTab
-              data={data}
-              onUserUpdated={handleUserUpdated}
-            />
-          )}
+            {activeTab === "events" && <ProfileEventsTab />}
 
-          {activeTab === "notifications" && (
-            <ProfileNotificationsTab
-              notifications={notifications}
-              onMarkAllRead={handleMarkAllRead}
-              onMarkOneRead={handleMarkOneRead}
-            />
-          )}
+            {activeTab === "profile" && (
+              <ProfileSettingsTab
+                data={data}
+                onUserUpdated={handleUserUpdated}
+              />
+            )}
+
+            {activeTab === "notifications" && (
+              <ProfileNotificationsTab
+                notifications={notifications}
+                onMarkAllRead={handleMarkAllRead}
+                onMarkOneRead={handleMarkOneRead}
+              />
+            )}
+          </div>
         </div>
       </div>
     </div>

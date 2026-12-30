@@ -60,7 +60,7 @@
 
 .see-admin-root .admin-topbar-signout:hover {
   border-color: var(--primary, #163149);
-  background: var(--primary-light, #ecfdf5);
+  background: var(--primary-light, #edf1f2);
   color: var(--primary, #163149);
 }
 

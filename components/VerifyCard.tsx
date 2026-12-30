@@ -129,21 +129,19 @@ export default function VerifyCard() {
 
   return (
     <div
-      className={`bg-white rounded-2xl p-6 sm:p-7 transition-all duration-200 ease-out border ${
-        isInputFocused
-          ? "border-[#163149]/50 shadow-[0_18px_44px_-12px_rgba(22, 49, 73,0.2)] ring-1 ring-[#163149]/20"
-          : "border-slate-200/80 shadow-[0_14px_40px_-12px_rgba(15,35,56,0.12)]"
+      className={`card transition-colors duration-200 ${
+        isInputFocused ? "border-primary/40" : ""
       }`}
     >
       {/* Card Header */}
-      <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
-        <div className="flex items-center space-x-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#163149]/10 flex items-center justify-center text-[#163149]">
+      <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-primary">
             <svg
-              className="w-5 h-5"
+              className="h-5 w-5"
               fill="none"
               viewBox="0 0 24 24"
-              strokeWidth="2"
+              strokeWidth="1.8"
               stroke="currentColor"
               aria-hidden="true"
             >
@@ -155,13 +153,13 @@ export default function VerifyCard() {
             </svg>
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900 leading-tight">
+            <h2 className="text-base font-semibold leading-tight text-primary">
               Verify Certificate
             </h2>
-            <p className="text-xs text-slate-500">Official Authenticity Check</p>
+            <p className="text-xs text-foreground/65">Official Authenticity Check</p>
           </div>
         </div>
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#163149]/10 text-[#163149]">
+        <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-primary">
           Official SEE
         </span>
       </div>
@@ -170,13 +168,13 @@ export default function VerifyCard() {
         <div>
           <label
             htmlFor="certificate-input"
-            className="block text-xs font-semibold text-slate-700 tracking-wide uppercase mb-1.5"
+            className="form-label"
           >
-            Certificate ID or QR
+            Certificate ID or QR Code
           </label>
 
-          {/* Large text input with camera and upload icon buttons inside right edge */}
-          <div className="relative rounded-xl shadow-xs">
+          {/* Input with camera and upload icon buttons inside right edge */}
+          <div className="relative">
             <input
               id="certificate-input"
               type="text"
@@ -196,10 +194,10 @@ export default function VerifyCard() {
                     ? "cert-helper"
                     : undefined
               }
-              className={`block w-full rounded-xl py-3.5 pl-4 pr-24 text-sm sm:text-base text-slate-900 placeholder-slate-400 border transition-all duration-150 ease-out focus:outline-none ${
+              className={`form-input py-3 pl-3.5 pr-24 ${
                 validationError
-                  ? "border-red-400 ring-2 ring-red-200"
-                  : "border-slate-300 focus:border-[#163149] focus:ring-2 focus:ring-[#163149]/20"
+                  ? "border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200"
+                  : ""
               }`}
             />
 
@@ -295,7 +293,7 @@ export default function VerifyCard() {
         <button
           type="submit"
           disabled={isLoading}
-          className="btn-primary w-full py-3.5 px-4 text-base rounded-[10px] font-semibold shadow-sm cursor-pointer disabled:opacity-70 disabled:cursor-wait"
+          className="btn-primary w-full py-3 disabled:cursor-wait"
         >
           {isLoading ? "Verifying certificate..." : "Check certificate"}
         </button>

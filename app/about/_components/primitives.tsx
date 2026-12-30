@@ -7,13 +7,13 @@ interface ContainerProps {
 }
 
 const CONTAINER_WIDTH = {
-  default: 'max-w-7xl',
+  default: 'max-w-6xl',
   narrow: 'max-w-3xl',
 } as const;
 
 export function Container({ children, className = '', size = 'default' }: ContainerProps) {
   return (
-    <div className={`mx-auto w-full px-4 sm:px-6 lg:px-8 ${CONTAINER_WIDTH[size]} ${className}`}>
+    <div className={`mx-auto w-full px-5 sm:px-6 ${CONTAINER_WIDTH[size]} ${className}`}>
       {children}
     </div>
   );
@@ -26,13 +26,12 @@ interface SectionProps {
   bordered?: boolean;
 }
 
-
 export function Section({ children, id, className = '', bordered = true }: SectionProps) {
   return (
     <section
       id={id}
-      className={`relative isolate scroll-mt-[4.5rem] overflow-hidden ${
-        bordered ? 'border-b border-slate-200/70' : ''
+      className={`relative isolate scroll-mt-[5.5rem] ${
+        bordered ? 'border-b border-line' : ''
       } ${className}`}
     >
       {children}
@@ -47,12 +46,12 @@ interface EyebrowProps {
 
 export function Eyebrow({ children, icon }: EyebrowProps) {
   return (
-    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#163149]">
-      {icon ?? <span aria-hidden className="h-px w-8 bg-[#163149]" />}
+    <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
+      {icon}
       {children}
     </p>
   );
 }
 
 export const headingClass =
-  'text-2xl font-extrabold tracking-tight text-[#16324f] sm:text-3xl md:text-4xl';
+  'text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl';

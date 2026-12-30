@@ -52,20 +52,17 @@ export default function Benefits() {
     <section
       ref={sectionRef}
       aria-labelledby="benefits-heading"
-      className={`py-16 sm:py-24 bg-white transition-all duration-700 ease-out ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      className={`bg-white py-16 sm:py-20 transition-all duration-700 ease-out ${
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Section Heading */}
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#163149]">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent">
             Why Join SEE
-          </span>
-          <h2
-            id="benefits-heading"
-            className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
-          >
+          </p>
+          <h2 id="benefits-heading" className="section-title mt-2">
             Membership Benefits
           </h2>
         </div>
@@ -73,13 +70,13 @@ export default function Benefits() {
         {/* ============================================================== */}
         {/* DESKTOP LAYOUT (2 Columns: vertical tabs on left, panel on right) */}
         {/* ============================================================== */}
-        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-12 mt-10 lg:mt-12 items-start">
+        <div className="mt-10 hidden items-start gap-8 md:grid md:grid-cols-12 lg:gap-10">
           {/* Left Column: Vertical List of 9 Benefit Titles */}
           <div
             role="tablist"
             aria-orientation="vertical"
             aria-label="Membership Benefits list"
-            className="md:col-span-5 flex flex-col space-y-1.5"
+            className="flex flex-col space-y-1 rounded-2xl border border-line bg-surface p-2 md:col-span-5"
           >
             {BENEFITS.map((benefit, index) => {
               const isActive = benefit.id === selectedId;
@@ -96,20 +93,20 @@ export default function Benefits() {
                   tabIndex={isActive ? 0 : -1}
                   onClick={() => handleSelectBenefit(benefit.id)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
-                  className={`group text-left px-4 py-3.5 rounded-xl border-l-4 transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] flex items-center justify-between gap-2 cursor-pointer ${
+                  className={`group flex cursor-pointer items-center justify-between gap-2 rounded-lg px-4 py-3 text-left text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     isActive
-                      ? "border-[#163149] bg-[#edf1f2] text-[#163149] font-bold shadow-xs"
-                      : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium"
+                      ? "bg-white font-semibold text-primary shadow-sm"
+                      : "font-medium text-foreground/70 hover:bg-white/60 hover:text-primary"
                   }`}
                 >
-                  <span className="text-[15px] leading-snug block">
+                  <span className="block leading-snug">
                     {benefit.id}. {benefit.title}
                   </span>
                   <svg
-                    className={`w-4 h-4 flex-shrink-0 transition-all duration-200 ${
+                    className={`h-4 w-4 shrink-0 transition-all duration-150 ${
                       isActive
-                        ? "opacity-100 translate-x-0 text-[#163149]"
-                        : "opacity-0 -translate-x-1 group-hover:opacity-60"
+                        ? "translate-x-0 text-primary opacity-100"
+                        : "-translate-x-1 opacity-0 group-hover:opacity-60"
                     }`}
                     fill="none"
                     viewBox="0 0 24 24"
@@ -129,19 +126,19 @@ export default function Benefits() {
           </div>
 
           {/* Right Column: Sticky Detail Panel */}
-          <div className="md:col-span-7 md:sticky md:top-28">
-            <div className="bg-gradient-to-br from-white to-[#edf1f2] border border-[#163149]/20 rounded-2xl p-8 lg:p-11 min-h-[380px] flex flex-col justify-between shadow-sm">
+          <div className="md:sticky md:top-24 md:col-span-7">
+            <div className="card flex min-h-[360px] flex-col justify-between">
               <div
                 key={selectedBenefit.id}
                 role="tabpanel"
                 id={`benefit-panel-${selectedBenefit.id}`}
                 aria-labelledby={`benefit-tab-${selectedBenefit.id}`}
                 tabIndex={0}
-                className="benefit-panel-enter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-xl"
+                className="benefit-panel-enter rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-[#163149]/10 text-[#163149]">
-                    Benefit #{selectedBenefit.id} of {BENEFITS.length}
+                  <span className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-xs font-semibold text-primary">
+                    Benefit {selectedBenefit.id} of {BENEFITS.length}
                   </span>
 
                   {/* Progress Dots */}
@@ -151,30 +148,30 @@ export default function Benefits() {
                         key={b.id}
                         className={`h-1.5 rounded-full transition-all duration-200 ${
                           b.id === selectedBenefit.id
-                            ? "w-5 bg-[#163149]"
-                            : "w-1.5 bg-[#163149]/20"
+                            ? "w-5 bg-primary"
+                            : "w-1.5 bg-primary/20"
                         }`}
                       />
                     ))}
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-5 leading-snug">
+                <h3 className="mt-5 text-2xl font-semibold leading-snug text-primary">
                   {selectedBenefit.title}
                 </h3>
 
-                <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                <p className="mt-4 text-base leading-relaxed text-foreground/80">
                   {selectedBenefit.description}
                 </p>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-[#163149]/15 flex items-center justify-between gap-4">
-                <span className="text-xs text-slate-500">
+              <div className="mt-8 flex items-center justify-between gap-4 border-t border-line pt-5">
+                <span className="text-xs text-foreground/60">
                   Included across SEE membership pathways
                 </span>
                 <Link
                   href={ROUTES.MEMBERSHIP}
-                  className="text-xs font-bold text-[#163149] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-sm"
+                  className="rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   Apply for Membership →
                 </Link>
@@ -186,34 +183,29 @@ export default function Benefits() {
         {/* ============================================================== */}
         {/* MOBILE LAYOUT (Accordion where each title expands) */}
         {/* ============================================================== */}
-        <div className="md:hidden mt-8 space-y-3">
+        <div className="mt-8 space-y-3 md:hidden">
           {BENEFITS.map((benefit) => {
             const isOpen = mobileOpenId === benefit.id;
             return (
               <div
                 key={benefit.id}
-                className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-xs transition-colors duration-150"
+                className="overflow-hidden rounded-xl border border-line bg-white"
               >
                 <button
                   type="button"
                   onClick={() => handleMobileToggle(benefit.id)}
                   aria-expanded={isOpen}
                   aria-controls={`mobile-panel-${benefit.id}`}
-                  className={`w-full flex items-center justify-between text-left px-5 py-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
-                    isOpen ? "bg-[#edf1f2] text-[#163149]" : "text-slate-900"
+                  className={`flex w-full items-center justify-between px-5 py-4 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary ${
+                    isOpen ? "bg-muted text-primary" : "text-foreground"
                   }`}
                 >
-                  <span
-                    className={`text-base pr-3 ${
-                      isOpen ? "font-bold" : "font-semibold"
-                    }`}
-                  >
+                  <span className="pr-3 text-base font-semibold">
                     {benefit.id}. {benefit.title}
                   </span>
-                  {/* Rotating chevron */}
                   <svg
-                    className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ease-out ${
-                      isOpen ? "rotate-180 text-[#163149]" : "text-slate-400"
+                    className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-primary" : "text-foreground/45"
                     }`}
                     fill="none"
                     viewBox="0 0 24 24"
@@ -229,7 +221,6 @@ export default function Benefits() {
                   </svg>
                 </button>
 
-                {/* Smooth height accordion collapse */}
                 <div
                   id={`mobile-panel-${benefit.id}`}
                   className={`grid transition-all duration-200 ease-out ${
@@ -239,7 +230,7 @@ export default function Benefits() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-5 pb-5 pt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 bg-white">
+                    <div className="border-t border-line bg-white px-5 pb-5 pt-3 text-sm leading-relaxed text-foreground/80">
                       {benefit.description}
                     </div>
                   </div>

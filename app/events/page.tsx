@@ -22,28 +22,30 @@ export default function EventsPage() {
   const upcomingEventCount = sortEventsByDateAsc(events).length;
 
   return (
-    <main className="min-h-[75vh] bg-[radial-gradient(ellipse_75%_55%_at_85%_0%,rgba(22, 49, 73,0.07),transparent_70%),#fff]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+    <main className="min-h-[75vh] bg-white">
+      <section className="border-b border-line bg-surface py-12 sm:py-16">
+        <div className="site-container flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#163149]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               Community &amp; Learning
-            </span>
-            <h1 className="hero-animate-1 mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f172a]">
+            </p>
+            <h1 className="mt-2 text-3xl font-bold text-primary sm:text-4xl">
               Events
             </h1>
-            <p className="hero-animate-2 mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
-              Discover upcoming events, workshops and meetups from Social
+            <p className="mt-3 text-base leading-relaxed text-foreground/75 sm:text-lg">
+              Discover upcoming events, workshops, and meetups from Social
               Enterprise Ethiopia.
             </p>
           </div>
-          <span className="inline-flex items-center rounded-lg border border-[#163149]/20 bg-[#edf1f2] px-3 py-1.5 text-xs font-semibold text-[#163149]">
+          <span className="inline-flex items-center rounded-lg border border-line bg-white px-3.5 py-2 text-xs font-semibold text-primary">
             {isLoading
               ? "Loading events"
               : `${upcomingEventCount} Upcoming ${upcomingEventCount === 1 ? "Event" : "Events"}`}
           </span>
         </div>
+      </section>
 
+      <div className="site-container py-12 sm:py-16">
         <EventsGrid
           events={events}
           isLoading={isLoading}

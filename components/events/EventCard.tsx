@@ -29,10 +29,10 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
   return (
     <article
       style={{ animationDelay: `${staggerDelay}ms` }}
-      className="animate-event-fade-up opacity-0 group bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 ease-out flex flex-col h-full overflow-hidden"
+      className="animate-event-fade-up card-interactive group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white opacity-0 shadow-[0_3px_18px_-12px_rgba(22,49,73,0.16)]"
     >
       {/* 1. Event Image on top with fixed 16/9 aspect ratio */}
-      <div className="relative aspect-[16/9] w-full bg-gradient-to-br from-[#16324f] via-[#0f3f4c] to-[#163149] overflow-hidden">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary">
         {hasValidImage ? (
           <Image
             src={event.image_url!}
@@ -40,12 +40,12 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => setImageError(true)}
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           /* Clean fallback placeholder */
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#16324f] via-[#0f3f4c] to-[#163149] p-4 text-center">
-            <div className="w-12 h-12 rounded-xl bg-white/15 text-white flex items-center justify-center font-bold text-base mb-1.5 shadow-xs ring-1 ring-white/20">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-primary p-4 text-center">
+            <div className="mb-1.5 flex h-12 w-12 items-center justify-center rounded-lg bg-white/15 text-base font-semibold text-white ring-1 ring-white/20">
               {getEventInitials(event.event_name)}
             </div>
             <span className="text-xs font-medium text-white/75">
@@ -56,12 +56,12 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
         {(organization || eventDate) && (
           <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-4">
             {organization ? (
-              <span className="max-w-[65%] truncate rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#16324f] shadow-sm">
+              <span className="max-w-[65%] truncate rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-primary shadow-sm">
                 {organization}
               </span>
             ) : <span />}
             {eventDate && (
-              <span className="shrink-0 rounded-lg bg-black/40 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+              <span className="shrink-0 rounded-md bg-primary/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
                 {eventDate}
               </span>
             )}
@@ -70,27 +70,26 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
       </div>
 
       {/* Content wrapper */}
-      <div className="p-5 sm:p-6 flex flex-col flex-1">
+      <div className="flex flex-1 flex-col p-6">
         {/* Event title and summary */}
-        <h3 className="text-lg font-bold text-[#0f172a] tracking-tight leading-snug line-clamp-2">
+        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-primary">
           {event.event_name}
         </h3>
 
         {event.description?.trim() && (
-          <p className="mt-2 text-xs leading-relaxed text-slate-500 line-clamp-2">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground/75">
             {event.description.trim()}
           </p>
         )}
 
         {/* 3. Two buttons at the bottom */}
-        <div className="pt-5 mt-auto flex items-center gap-3">
-          {/* Register button (filled #163149) */}
+        <div className="mt-auto flex items-center gap-3 pt-5">
           {hasRegistrationUrl ? (
             <a
               href={event.registration_url!}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary flex-1 text-sm py-2.5 px-3 rounded-lg text-center"
+              className="btn-primary flex-1 px-3 py-2.5 text-center text-sm"
             >
               Register
             </a>
@@ -99,16 +98,15 @@ export default function EventCard({ event, index = 0 }: EventCardProps) {
               type="button"
               disabled
               title="Registration link unavailable"
-              className="btn-primary flex-1 text-sm py-2.5 px-3 rounded-lg"
+              className="btn-primary flex-1 px-3 py-2.5 text-sm"
             >
               Register
             </button>
           )}
 
-          {/* Details button (outlined #163149 border and text) */}
           <Link
             href={`/events/${event.id}`}
-            className="btn-outline flex-1 text-sm py-2.5 px-3 rounded-lg text-center"
+            className="btn-outline flex-1 px-3 py-2.5 text-center text-sm"
           >
             Details
           </Link>

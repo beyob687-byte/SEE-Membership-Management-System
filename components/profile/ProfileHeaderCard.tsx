@@ -37,19 +37,19 @@ export default function ProfileHeaderCard({
       {/* Member Identity Banner */}
       <section
         aria-label="Member summary"
-        className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5"
+        className="card flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between"
       >
-        <div className="flex items-start sm:items-center gap-4">
+        <div className="flex items-start gap-4 sm:items-center">
           <div
             aria-hidden="true"
-            className="w-14 h-14 rounded-2xl bg-[#16324f] text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-xs"
+            className="flex h-13 w-13 shrink-0 items-center justify-center rounded-xl bg-primary text-base font-bold text-white"
           >
             {getInitials(user.full_name)}
           </div>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
+              <h1 className="truncate text-xl font-bold text-primary sm:text-2xl">
                 {user.full_name}
               </h1>
               <StatusBadge

@@ -16,11 +16,68 @@ function isPathActive(pathname: string | null, href: string): boolean {
     : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function getDashboardLabel(role: UserRole): string {
+  if (role === "admin") return "Admin Dashboard";
+  if (role === "finance") return "Finance Dashboard";
+  return "Member Profile";
+}
+
+function UserIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg
+      className={`${className} shrink-0`}
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth="1.8"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Brand lock-up: mirrors the main SEE site (emblem + organisation name) and
+ * adds a "Membership Portal" descriptor so visitors know this is the SEE
+ * membership extension rather than the main website.
+ */
+function BrandLockup() {
+  return (
+    <Link
+      href="/"
+      className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      aria-label="Social Enterprise Ethiopia Membership Portal — home"
+    >
+      <Image
+        src="/images/logo.webp"
+        alt=""
+        width={44}
+        height={44}
+        priority
+        className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+      />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate text-sm font-semibold leading-snug text-primary sm:text-base">
+          Social Enterprise Ethiopia
+        </span>
+        <span className="truncate text-xs font-medium leading-snug text-foreground/65">
+          Membership Portal
+        </span>
+      </span>
+    </Link>
+  );
+}
+
 function DesktopNavLinks({ pathname }: { pathname: string | null }) {
   return (
     <nav
-      className="hidden md:flex items-center space-x-4 lg:space-x-8"
-      aria-label="Main Navigation"
+      className="hidden items-center gap-1 lg:flex"
+      aria-label="Main navigation"
     >
       {HEADER_NAV_LINKS.map((link) => {
         const active = isPathActive(pathname, link.href);
@@ -29,19 +86,9 @@ function DesktopNavLinks({ pathname }: { pathname: string | null }) {
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className={`relative py-1.5 text-[15px] transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 rounded-md px-1 ${
-              active
-                ? "text-[#163149] font-semibold"
-                : "text-slate-700 hover:text-[#163149] font-medium"
-            }`}
+            className="nav-link"
           >
             {link.label}
-            {active && (
-              <span
-                aria-hidden="true"
-                className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#163149]"
-              />
-            )}
           </Link>
         );
       })}
@@ -49,13 +96,7 @@ function DesktopNavLinks({ pathname }: { pathname: string | null }) {
   );
 }
 
-function getDashboardLabel(role: UserRole): string {
-  if (role === "admin") return "Admin Dashboard";
-  if (role === "finance") return "Finance Dashboard";
-  return "Member Profile";
-}
-
-function DashboardIconButton({
+function DashboardButton({
   pathname,
   role,
   userName,
@@ -75,27 +116,10 @@ function DashboardIconButton({
       aria-label={label}
       title={titleText}
       aria-current={active ? "page" : undefined}
-      className={`hidden md:inline-flex items-center gap-2 h-10 px-3 rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 ${
-        active
-          ? "border-[#163149]/40 bg-[#edf1f2] text-[#163149]"
-          : "border-slate-200 bg-white text-slate-700 hover:text-[#163149] hover:border-[#163149]/35 hover:bg-[#edf1f2]/70"
-      }`}
+      className="nav-link inline-flex items-center gap-2"
     >
-      <svg
-        className="w-5 h-5 shrink-0"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth="1.8"
-        stroke="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
-        />
-      </svg>
-      <span className="hidden lg:inline text-xs font-semibold max-w-[120px] truncate">
+      <UserIcon />
+      <span className="hidden max-w-[120px] truncate lg:inline">
         {role === "admin"
           ? "Admin"
           : role === "finance"
@@ -127,7 +151,7 @@ function MobileNavLinks({
     : false;
 
   return (
-    <nav className="px-4 space-y-1" aria-label="Mobile Navigation">
+    <nav className="site-container space-y-1 py-3" aria-label="Mobile navigation">
       {HEADER_NAV_LINKS.map((link) => {
         const active = isPathActive(pathname, link.href);
         return (
@@ -136,43 +160,22 @@ function MobileNavLinks({
             href={link.href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
-            className={`block px-3.5 py-2.5 rounded-xl text-base transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] ${
-              active
-                ? "bg-[#edf1f2] text-[#163149] font-semibold"
-                : "text-slate-800 font-medium hover:text-[#163149] hover:bg-[#163149]/5"
-            }`}
+            className="nav-link block text-base"
           >
             {link.label}
           </Link>
         );
       })}
 
-      <div className="pt-2 mt-2 border-t border-slate-100 space-y-2">
+      <div className="mt-2 space-y-2 border-t border-line pt-3">
         {role && dashboardHref && (
           <Link
             href={dashboardHref}
             onClick={onNavigate}
             aria-current={dashboardActive ? "page" : undefined}
-            className={`flex w-full items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium border transition-colors ${
-              dashboardActive
-                ? "border-[#163149]/40 bg-[#edf1f2] text-[#163149]"
-                : "border-slate-200 text-slate-700 hover:text-[#163149]"
-            }`}
+            className="nav-link flex w-full items-center gap-2"
           >
-            <svg
-              className="w-4 h-4 shrink-0"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="1.8"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
-              />
-            </svg>
+            <UserIcon className="h-4 w-4" />
             <span className="truncate">
               {userName ? `${dashboardLabel} (${userName})` : dashboardLabel}
             </span>
@@ -186,7 +189,7 @@ function MobileNavLinks({
               onNavigate();
               onLogout();
             }}
-            className="btn-outline w-full text-left text-sm py-2.5 px-3.5 rounded-xl cursor-pointer"
+            className="btn-outline w-full"
           >
             Logout
           </button>
@@ -194,7 +197,7 @@ function MobileNavLinks({
           <Link
             href={ROUTES.LOGIN}
             onClick={onNavigate}
-            className="btn-outline block w-full text-left text-sm py-2.5 px-3.5 rounded-xl"
+            className="btn-outline w-full"
           >
             Login
           </Link>
@@ -212,7 +215,6 @@ export default function HeaderClient() {
   const role: UserRole | null =
     mounted && isAuthenticated && user ? user.role : null;
 
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -225,16 +227,6 @@ export default function HeaderClient() {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && mobileMenuOpen) {
         setMobileMenuOpen(false);
@@ -245,146 +237,100 @@ export default function HeaderClient() {
   }, [mobileMenuOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md transition-all duration-200 ease-out ${
-        isScrolled
-          ? "border-b border-slate-200 shadow-sm"
-          : "border-b border-slate-200/70 shadow-none"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
-          <div className="flex-shrink-0 flex items-center">
-            <Link
-              href="/"
-              className="group inline-flex items-center gap-1.5 sm:gap-2.5 rounded-xl p-1 -m-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2 transition-transform duration-150 active:scale-[0.98]"
-              aria-label="Social Enterprise Ethiopia home"
-            >
-              <Image
-                src="/images/logo.webp"
-                alt="Social Enterprise Ethiopia Emblem"
-                width={44}
-                height={44}
-                priority
-                className="h-7 w-7 sm:h-10 sm:w-10 object-contain flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105"
-              />
-              <div className="flex flex-col leading-none">
-                <span className="text-[13px] sm:text-[17px] font-extrabold tracking-[0.005em] text-[#16324f] whitespace-nowrap">
-                  Social Enterprise
-                </span>
-                <span className="text-[10px] sm:text-[11.5px] font-bold tracking-[0.22em] text-[#163149] uppercase mt-0.5 whitespace-nowrap">
-                  Ethiopia
-                </span>
+    <header className="sticky top-0 z-50 w-full">
+      <div className="border-b border-line bg-white/95 backdrop-blur-md">
+        <div className="site-container">
+          <div className="flex items-center justify-between gap-4 py-3.5">
+            <BrandLockup />
+
+            <DesktopNavLinks pathname={mounted ? pathname : null} />
+
+            <div className="flex shrink-0 items-center gap-2">
+              <div className="hidden items-center gap-2 lg:flex">
+                {role ? (
+                  <>
+                    <DashboardButton
+                      pathname={pathname}
+                      role={role}
+                      userName={user?.full_name}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="btn-outline py-2.5"
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link href={ROUTES.LOGIN} className="btn-outline py-2.5">
+                      Login
+                    </Link>
+                    <Link
+                      href={ROUTES.MEMBERSHIP}
+                      className="btn-primary whitespace-nowrap py-2.5"
+                    >
+                      Register Now
+                    </Link>
+                  </>
+                )}
               </div>
-            </Link>
-          </div>
 
-          <DesktopNavLinks pathname={mounted ? pathname : null} />
-
-          <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2.5">
-            <div className="hidden md:flex items-center gap-2.5">
-              {role ? (
-                <>
-                  <DashboardIconButton
-                    pathname={pathname}
-                    role={role}
-                    userName={user?.full_name}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
+              <div className="flex items-center gap-2 lg:hidden">
+                {role ? (
                   <Link
-                    href={ROUTES.LOGIN}
-                    className="btn-outline text-xs sm:text-sm px-3 sm:px-3.5 lg:px-4 py-2 rounded-[10px] cursor-pointer"
+                    href={getDashboardRouteForRole(role)}
+                    aria-label={getDashboardLabel(role)}
+                    className="inline-flex items-center justify-center rounded-lg border border-line p-2.5 text-primary transition-colors hover:bg-muted"
                   >
-                    Login
+                    <UserIcon />
                   </Link>
-
+                ) : (
                   <Link
                     href={ROUTES.MEMBERSHIP}
-                    className="btn-primary text-xs sm:text-sm px-3.5 lg:px-5 py-2.5 rounded-[10px] shadow-sm whitespace-nowrap"
+                    className="btn-primary whitespace-nowrap px-3.5 py-2.5 text-xs"
                   >
-                    Register Now
+                    Register
                   </Link>
-                </>
-              )}
-            </div>
+                )}
 
-            <div className="flex md:hidden items-center gap-1.5">
-              {role ? (
-                <Link
-                  href={getDashboardRouteForRole(role)}
-                  aria-label={getDashboardLabel(role)}
-                  className="inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-[#163149] hover:border-[#163149]/35"
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen((prev) => !prev)}
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="mobile-navigation"
+                  aria-label={
+                    mobileMenuOpen
+                      ? "Close navigation menu"
+                      : "Open navigation menu"
+                  }
+                  className="inline-flex items-center justify-center rounded-lg border border-line p-2.5 text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <svg
-                    className="w-5 h-5"
+                    className="h-5 w-5"
                     fill="none"
                     viewBox="0 0 24 24"
-                    strokeWidth="1.8"
+                    strokeWidth="2"
                     stroke="currentColor"
                     aria-hidden="true"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
+                    {mobileMenuOpen ? (
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    ) : (
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M4 6h16M4 12h16M4 18h16"
+                      />
+                    )}
                   </svg>
-                </Link>
-              ) : (
-                <Link
-                  href={ROUTES.MEMBERSHIP}
-                  className="btn-primary px-2.5 py-2 text-xs rounded-[10px] whitespace-nowrap"
-                >
-                  Register
-                </Link>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-expanded={mobileMenuOpen}
-                aria-controls="mobile-navigation"
-                aria-label={
-                  mobileMenuOpen
-                    ? "Close navigation menu"
-                    : "Open navigation menu"
-                }
-                className="md:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] focus-visible:ring-offset-2"
-              >
-                <span className="sr-only">Toggle navigation menu</span>
-                <svg
-                  className="w-6 h-6 transition-transform duration-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="2"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  {mobileMenuOpen ? (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  ) : (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  )}
-                </svg>
-              </button>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -392,10 +338,10 @@ export default function HeaderClient() {
 
       <div
         id="mobile-navigation"
-        className={`md:hidden overflow-hidden transition-all duration-200 ease-out border-b border-slate-100 bg-white ${
+        className={`overflow-hidden bg-white transition-all duration-200 ease-out lg:hidden ${
           mobileMenuOpen
-            ? "max-h-96 opacity-100 py-3"
-            : "max-h-0 opacity-0 py-0 pointer-events-none"
+            ? "max-h-[28rem] border-b border-line opacity-100"
+            : "pointer-events-none max-h-0 opacity-0"
         }`}
       >
         <MobileNavLinks

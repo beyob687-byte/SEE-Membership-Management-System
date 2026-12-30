@@ -4,45 +4,45 @@ import { ROUTES } from "@/lib/routes";
 
 export default function Hero() {
   return (
-    <section className="relative hero-ambient py-14 sm:py-20 lg:py-24 border-b border-slate-200/70 overflow-hidden">
-      {/* Subtle architectural grid overlay */}
-      <div className="absolute inset-0 hero-grid-bg pointer-events-none" aria-hidden="true" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="border-b border-line bg-surface py-14 sm:py-20 lg:py-24">
+      <div className="site-container">
         {/* Two-column layout on desktop, stacked on mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: text side */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Eyebrow status pill */}
-            <div className="hero-animate-1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-5 bg-[#edf1f2] text-[#163149] border border-[#163149]/20">
-              <span className="w-2 h-2 rounded-full bg-[#163149] animate-pulse" aria-hidden="true" />
-              Official SEE Digital Membership Platform
+          <div className="flex flex-col items-start lg:col-span-7">
+            {/* Eyebrow badge */}
+            <div className="hero-animate-1 mb-5 inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-primary">
+              <span
+                className="h-2 w-2 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+              Official SEE Membership Portal
             </div>
 
             {/* H1 */}
-            <h1 className="hero-animate-1 text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+            <h1 className="hero-animate-1 text-3xl font-bold leading-tight text-primary sm:text-4xl lg:text-5xl">
               Empowering Social Enterprises in Ethiopia
             </h1>
 
             {/* Subtext */}
-            <p className="hero-animate-2 mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-2xl">
+            <p className="hero-animate-2 mt-5 max-w-2xl text-base leading-relaxed text-foreground/80 sm:text-lg">
               Register your social enterprise, manage your membership, renew
               annually, and access your membership certificate — all in one
               secure platform.
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="hero-animate-3 mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5">
+            <div className="hero-animate-3 mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={ROUTES.MEMBERSHIP}
-                className="btn-primary text-base sm:text-lg px-7 py-3.5 rounded-[10px] shadow-md"
+                className="btn-primary px-6 py-3 text-sm sm:text-base"
               >
                 <span>Register Your Enterprise</span>
                 <svg
-                  className="w-4 h-4 ml-2"
+                  className="h-4 w-4"
                   fill="none"
                   viewBox="0 0 24 24"
-                  strokeWidth="2.5"
+                  strokeWidth="2.2"
                   stroke="currentColor"
                   aria-hidden="true"
                 >
@@ -56,31 +56,31 @@ export default function Hero() {
 
               <Link
                 href="/events"
-                className="btn-outline text-base sm:text-lg px-5 py-3.5 rounded-[10px]"
+                className="btn-outline px-6 py-3 text-sm sm:text-base"
               >
                 Explore Events
               </Link>
             </div>
 
             {/* Micro Trust Bar */}
-            <div className="hero-animate-4 mt-8 pt-6 border-t border-slate-200/80 w-full max-w-lg grid grid-cols-3 gap-4">
+            <div className="hero-animate-4 mt-10 grid w-full max-w-lg grid-cols-3 gap-6 border-t border-line pt-6">
               <div>
-                <div className="text-sm font-bold text-slate-900">4 Categories</div>
-                <div className="text-xs text-slate-500 mt-0.5">9 tailored tiers</div>
+                <div className="text-sm font-semibold text-primary">4 Categories</div>
+                <div className="mt-0.5 text-xs text-foreground/65">9 tailored tiers</div>
               </div>
               <div>
-                <div className="text-sm font-bold text-[#163149]">QR Verified</div>
-                <div className="text-xs text-slate-500 mt-0.5">Unique member ID</div>
+                <div className="text-sm font-semibold text-primary">QR Verified</div>
+                <div className="mt-0.5 text-xs text-foreground/65">Unique member ID</div>
               </div>
               <div>
-                <div className="text-sm font-bold text-slate-900">Annual Renewal</div>
-                <div className="text-xs text-slate-500 mt-0.5">End-to-end online</div>
+                <div className="text-sm font-semibold text-primary">Annual Renewal</div>
+                <div className="mt-0.5 text-xs text-foreground/65">End-to-end online</div>
               </div>
             </div>
           </div>
 
           {/* Right Column: Verify card side */}
-          <div className="lg:col-span-5 w-full hero-animate-4">
+          <div className="hero-animate-4 w-full lg:col-span-5">
             <VerifyCard />
           </div>
         </div>

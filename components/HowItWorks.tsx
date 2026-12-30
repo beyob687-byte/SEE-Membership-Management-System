@@ -12,78 +12,64 @@ export default function HowItWorks() {
     <section
       ref={ref}
       aria-labelledby="how-it-works-heading"
-      className="py-16 sm:py-24 bg-slate-50/70 border-t border-slate-200/70"
+      className="border-t border-line bg-surface py-16 sm:py-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         {/* Section Heading */}
         <div
           className={`flex flex-wrap items-end justify-between gap-4 transition-all duration-500 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#163149]">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">
               Onboarding Journey
-            </span>
-            <h2
-              id="how-it-works-heading"
-              className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
-            >
+            </p>
+            <h2 id="how-it-works-heading" className="section-title mt-2">
               How It Works
             </h2>
           </div>
 
           <Link
             href={ROUTES.MEMBERSHIP}
-            className="text-sm font-semibold text-[#163149] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163149] rounded-sm"
+            className="rounded-sm text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Start Step 1 now →
           </Link>
         </div>
 
-        {/* Clean horizontal row of four numbered steps (stacked on mobile) */}
-        <div className="relative mt-12 sm:mt-16">
-          {/* Desktop connecting line */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-11 left-12 right-12 h-0.5 bg-gradient-to-r from-[#163149]/30 via-[#163149]/20 to-[#163149]/40"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
-            {HOW_IT_WORKS_STEPS.map((step, idx) => (
-              <div
-                key={step.number}
-                style={{
-                  transitionDelay: isVisible ? `${idx * 120}ms` : "0ms",
-                }}
-                className={`relative flex flex-col p-6 rounded-2xl bg-white border border-slate-200/80 shadow-xs transition-all duration-500 ease-out hover:border-[#163149]/40 hover:-translate-y-1 hover:shadow-md ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
-              >
-                {/* Step Number Badge & Label */}
-                <div className="flex items-center justify-between mb-5">
-                  <span className="w-11 h-11 rounded-xl bg-[#edf1f2] border border-[#163149]/20 text-lg font-extrabold text-[#163149] flex items-center justify-center tabular-nums">
-                    0{step.number}
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Step {step.number}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-                  {step.title}
-                </h3>
-
-                {/* One short line description */}
-                <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {step.description}
-                </p>
+        {/* Clean horizontal row of four numbered steps */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {HOW_IT_WORKS_STEPS.map((step, idx) => (
+            <div
+              key={step.number}
+              style={{
+                transitionDelay: isVisible ? `${idx * 90}ms` : "0ms",
+              }}
+              className={`card card-interactive flex flex-col p-6 ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-6"
+              }`}
+            >
+              <div className="mb-5 flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-sm font-bold text-primary tabular-nums">
+                  0{step.number}
+                </span>
+                <span className="text-xs font-medium text-foreground/50">
+                  Step {step.number}
+                </span>
               </div>
-            ))}
-          </div>
+
+              <h3 className="text-lg font-semibold text-primary">
+                {step.title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-relaxed text-foreground/75">
+                {step.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
