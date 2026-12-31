@@ -39,7 +39,7 @@ export const membershipOptions = [
   },
   {
     id: "institutional",
-    title: "Institutional Members",
+    title: "Institutional and Ecosystem Partner",
     description: "Membership for institutions and ecosystem support organizations.",
     subcategories: [
       {
@@ -71,13 +71,13 @@ export const membershipOptions = [
         id: "founding",
         title: "Founding Members",
         description: "Recognition for contributions to the establishment of SEE.",
-        fee: "Annual fee and membership conditions to be clarified.",
+        fee: "Annual fee: ETB 10,000",
       },
       {
         id: "honorary",
         title: "Honorary Members",
         description: "Recognition for contributions to SEE development.",
-        fee: "Annual fee and membership conditions to be clarified.",
+        fee: "Annual fee: ETB 10,000",
       },
     ],
   },
