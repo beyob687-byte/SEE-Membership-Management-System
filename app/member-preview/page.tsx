@@ -3,3 +3,4 @@ import MembershipSelection from "../../SEE Registration form/main folders/Member
 export default function MemberPreviewPage() {
   return <MembershipSelection />;
 }
+

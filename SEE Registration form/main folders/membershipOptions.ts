@@ -1,7 +1,7 @@
 export const membershipOptions = [
   {
     id: "enterprise",
-    title: "Enterprise Members",
+    title: "Enterprise and Ecosystem Partners",
     description: "Membership for enterprises at different stages of development.",
     subcategories: [
       {
@@ -46,19 +46,19 @@ export const membershipOptions = [
         id: "small-institution",
         title: "Small Institutions",
         description: "Institutional membership – small size.",
-        fee: "Proposed annual fee: ETB 5,000",
+        fee: "Proposed annual fee: ETB 6,000",
       },
       {
         id: "medium-institution",
         title: "Medium Institutions",
         description: "Institutional membership – medium size.",
-        fee: "Proposed annual fee: ETB 12,000",
+        fee: "Proposed annual fee: ETB 15,000",
       },
       {
         id: "large-institution",
         title: "Large Institutions",
         description: "Institutional membership – large size.",
-        fee: "Proposed annual fee: ETB 20,000 (confirmation required)",
+        fee: "Proposed annual fee: ETB 25,000 (confirmation required)",
       },
     ],
   },
