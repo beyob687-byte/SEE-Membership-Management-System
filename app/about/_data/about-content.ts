@@ -147,17 +147,17 @@ export const CATEGORIES: CategoryData[] = [
     fees: [
       {
         label: 'Small Institution',
-        amount: 'ETB 5,000 / year',
+        amount: 'ETB 6,000 / year',
         detail: '1–20 full-time staff.',
       },
       {
         label: 'Medium Institution',
-        amount: 'ETB 12,000 / year',
+        amount: 'ETB 15,000 / year',
         detail: '21–100 full-time staff.',
       },
       {
         label: 'Large Institution',
-        amount: 'ETB 20,000 / year',
+        amount: 'ETB 25,000 / year',
         detail: 'More than 100 full-time staff.',
       },
     ],
