@@ -21,14 +21,12 @@ export default function Hero() {
 
             {/* H1 */}
             <h1 className="hero-animate-1 text-3xl font-bold leading-tight text-primary sm:text-4xl lg:text-5xl">
-              Empowering Social Enterprises in Ethiopia
+              Together for a Stronger and More Inclusive Social Enterprise Ecosystem
             </h1>
 
             {/* Subtext */}
             <p className="hero-animate-2 mt-5 max-w-2xl text-base leading-relaxed text-foreground/80 sm:text-lg">
-              Register your social enterprise, manage your membership, renew
-              annually, and access your membership certificate — all in one
-              secure platform.
+              Apply for SEE Membership, manage your account, renew annually, and access your certificate—all through one secure platform.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -37,7 +35,7 @@ export default function Hero() {
                 href={ROUTES.MEMBERSHIP}
                 className="btn-primary px-6 py-3 text-sm sm:text-base"
               >
-                <span>Register Your Enterprise</span>
+                <span>Register For Your Membership</span>
                 <svg
                   className="h-4 w-4"
                   fill="none"

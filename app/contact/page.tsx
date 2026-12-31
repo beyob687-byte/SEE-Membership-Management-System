@@ -64,33 +64,33 @@ const contactCards: {
   detail: string;
   href?: string;
 }[] = [
-  {
-    title: "Email Support",
-    icon: "email",
-    value: CONTACT_INFO.email,
-    detail: "For applications, membership questions, and general support.",
-    href: CONTACT_INFO.emailHref,
-  },
-  {
-    title: "Phone Support",
-    icon: "phone",
-    value: CONTACT_INFO.phone,
-    detail: "Call the SEE team using the contact number listed here.",
-    href: CONTACT_INFO.phoneHref,
-  },
-  {
-    title: "Office Location",
-    icon: "location",
-    value: "Location details are not listed here.",
-    detail: "Please use the verified email or phone contacts for assistance.",
-  },
-  {
-    title: "Working Hours",
-    icon: "hours",
-    value: "Hours are not currently published.",
-    detail: "Contact SEE directly to confirm availability.",
-  },
-];
+    {
+      title: "Email Support",
+      icon: "email",
+      value: CONTACT_INFO.email,
+      detail: "For applications, membership questions, and general support.",
+      href: CONTACT_INFO.emailHref,
+    },
+    {
+      title: "Phone Support",
+      icon: "phone",
+      value: CONTACT_INFO.phone,
+      detail: "Call the SEE team using the contact number listed here.",
+      href: CONTACT_INFO.phoneHref,
+    },
+    {
+      title: "Office Location",
+      icon: "location",
+      value: "Location details are not listed here.",
+      detail: "Please use the verified email or phone contacts for assistance.",
+    },
+    {
+      title: "Working Hours",
+      icon: "hours",
+      value: "Hours are not currently published.",
+      detail: "Contact SEE directly to confirm availability.",
+    },
+  ];
 
 export default function ContactPage() {
   return (
@@ -99,13 +99,13 @@ export default function ContactPage() {
         <div className="site-container">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-accent">
-              Social Enterprise Ethiopia Support
+              SEE Membership Support
             </p>
             <h1 className="mt-2 text-3xl font-bold leading-tight text-primary sm:text-4xl lg:text-5xl">
-              We&apos;re Here to Help
+              How can we help you?
             </h1>
             <p className="mt-4 text-base leading-relaxed text-foreground/80 sm:text-lg">
-              Members, applicants, and visitors are welcome to contact SEE for help with membership, registration, payments, events, or using the platform.
+              Whether you are a prospective member, an existing member, or a visitor, we are here to assist you with membership applications, payments, events, and navigating the platform. Please get in touch with us if you need assistance.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#contact-form" className="btn-primary px-6 py-3">
