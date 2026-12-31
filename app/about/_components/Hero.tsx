@@ -1,124 +1,90 @@
+
 import Link from 'next/link';
-import { ArrowRight, Building2 } from 'lucide-react';
+import { ArrowRight, ExternalLink, UsersRound } from 'lucide-react';
 import styles from '../about.module.css';
 import { Container, Section } from './primitives';
-import { cardMotion, dotPattern, focusRing, riseDelay } from './styles';
+import { focusRing, riseDelay } from './styles';
+
+const SEE_WEBSITE = 'https://socialenterpriseethiopia.org/';
 
 export function Hero() {
   return (
     <Section className="bg-gradient-to-br from-[#f0f8f7] via-white to-white">
-      <HeroBackground />
-
       <Container className="grid grid-cols-1 items-center gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-24">
         <div className="space-y-5 sm:space-y-6 lg:col-span-7">
           <div
-            className={`${styles.rise} inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#007a6e] shadow-sm backdrop-blur`}
+            className={`${styles.rise} inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#007a6e] shadow-sm`}
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#72c8bd] opacity-60 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#007a6e]" />
-            </span>
-            About Social Enterprise Ethiopia
+            <span className="h-2 w-2 rounded-full bg-[#007a6e]" />
+            SEE MEMBERSHIP
           </div>
 
           <h1
             className={`${styles.rise} text-4xl font-extrabold leading-[1.1] tracking-tight text-[#16324f] sm:text-5xl lg:text-6xl`}
             style={riseDelay(90)}
           >
-            Doing Good Business Across Ethiopia
+            About Membership
           </h1>
 
           <p
             className={`${styles.rise} max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg`}
             style={riseDelay(180)}
           >
-            Social Enterprise Ethiopia (SEE) is the national membership organization supporting
-            businesses with a social or environmental mission—helping purpose-driven enterprises
-            grow, connect, and create lasting community impact.
+            Explore SEE membership categories, eligibility requirements, and
+            annual fees. Find the membership type that best describes you or
+            your organization.
           </p>
 
           <div
-            className={`${styles.rise} flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-3.5`}
+            className={`${styles.rise} flex flex-col gap-3 pt-2 sm:flex-row`}
             style={riseDelay(270)}
           >
             <Link
-              href="/register"
-              className={`group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#007a6e] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#007a6e]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#006359] hover:shadow-xl hover:shadow-[#007a6e]/30 sm:w-auto ${focusRing}`}
+              href="/member-preview"
+              className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#007a6e] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#007a6e]/25 transition-all hover:-translate-y-0.5 hover:bg-[#006359] ${focusRing}`}
             >
-              Join SEE
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              Explore Membership
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/contact"
-              className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3 text-sm font-semibold text-[#16324f] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#007a6e]/40 hover:bg-slate-50 sm:w-auto ${focusRing}`}
+
+            <a
+              href={SEE_WEBSITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3 text-sm font-semibold text-[#16324f] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#007a6e]/40 ${focusRing}`}
             >
-              Talk to Us
-            </Link>
+              Learn more about SEE
+              <ExternalLink className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
+        {/* Original Connect & Collaborate card - styling preserved */}
         <div
           className={`${styles.rise} flex justify-center lg:col-span-5 lg:justify-end`}
           style={riseDelay(360)}
         >
-          <ImpactCard />
+          <div className="w-full max-w-sm rounded-3xl border border-slate-100 bg-white p-7 shadow-[0_24px_50px_-20px_rgba(22,50,79,0.25)]">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e6f3f1] text-[#007a6e]">
+              <UsersRound className="h-6 w-6" />
+            </div>
+
+            <p className="text-2xl font-extrabold text-[#16324f]">
+              Connect.{' '}
+              <span className="text-[#007a6e]">Collaborate.</span>
+            </p>
+
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              Join a diverse community working to strengthen Ethiopia’s social
+              enterprise ecosystem.
+            </p>
+
+            <p className="mt-5 border-t border-slate-100 pt-4 text-xs font-bold uppercase tracking-wider text-[#007a6e]">
+              Four membership categories
+            </p>
+          </div>
         </div>
       </Container>
     </Section>
-  );
-}
-
-function HeroBackground() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute -left-28 -top-28 h-80 w-80 rounded-full bg-[#72c8bd]/15 blur-3xl sm:h-[26rem] sm:w-[26rem]" />
-      <div className="absolute -bottom-32 right-0 h-80 w-80 rounded-full bg-[#16324f]/10 blur-3xl sm:h-[30rem] sm:w-[30rem]" />
-      <div
-        className="absolute inset-0"
-        style={dotPattern({
-          color: 'rgba(0,122,110,0.12)',
-          mask: 'radial-gradient(ellipse at 20% 10%, black, transparent 65%)',
-        })}
-      />
-    </div>
-  );
-}
-
-function ImpactCard() {
-  return (
-    <div className={`${styles.float} relative w-full max-w-[320px]`}>
-      {/* layered cards behind, for depth */}
-      <div
-        aria-hidden
-        className="absolute inset-0 translate-x-3 translate-y-4 rotate-3 rounded-3xl bg-[#007a6e]/10"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -translate-x-2 translate-y-6 -rotate-2 rounded-3xl bg-[#16324f]/[0.06]"
-      />
-
-      <div
-        className={`${cardMotion} relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-6 shadow-[0_24px_50px_-20px_rgba(22,50,79,0.25)] sm:p-7`}
-      >
-        <div
-          aria-hidden
-          className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#72c8bd]/10"
-        />
-        <div className="relative mb-5 flex items-center justify-between">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007a6e] to-[#006359] text-white shadow-md shadow-[#007a6e]/30">
-            <Building2 className="h-6 w-6" />
-          </div>
-          <span className="rounded-full border border-[#007a6e]/15 bg-[#f0f8f7] px-3 py-1 text-xs font-bold text-[#007a6e]">
-            4 Categories
-          </span>
-        </div>
-        <p className="relative text-2xl font-extrabold leading-tight text-[#16324f]">
-          We Impact. <span className="text-[#007a6e]">We Profit.</span>
-        </p>
-        <p className="relative mt-2 text-sm leading-relaxed text-slate-500">
-          Sustainable business models solving local needs across Ethiopia.
-        </p>
-      </div>
-    </div>
   );
 }
