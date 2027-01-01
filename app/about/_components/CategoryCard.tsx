@@ -30,12 +30,14 @@ export function CategoryCard({ category, isActive, showIntro }: CategoryCardProp
                 <p className="text-sm leading-relaxed text-foreground/80">{category.overview}</p>
               </div>
               <WhoCanApply items={category.whoCanApply} />
+              <FeeList fees={category.fees} />
             </div>
 
             <div className="lg:col-span-7 lg:border-l lg:border-line lg:pl-8">
-              <SubHeading>What You Benefit From Being Part of This Category</SubHeading>
+              <SubHeading>Membership Benefits</SubHeading>
               <BenefitList benefits={category.benefits} />
-              <ReviewNote />
+              {category.notes?.length ? <Notes items={category.notes} /> : null}
+              <RegistrationProcess categoryId={category.id} />
             </div>
           </div>
         </article>
@@ -50,9 +52,13 @@ function CategoriesIntro() {
       <div className="space-y-2">
         <Eyebrow>Membership Categories</Eyebrow>
         <h2 className={headingClass}>Find the Right Category for You</h2>
+        <p className="max-w-2xl text-sm leading-relaxed text-foreground/75">
+          Review the eligibility criteria, membership levels, and annual fees before choosing the
+          category that best describes you or your organization.
+        </p>
       </div>
       <span className="self-start rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-primary sm:self-auto">
-        4 dedicated membership categories
+        4 membership categories
       </span>
     </div>
   );
@@ -103,7 +109,7 @@ function WhoCanApply({ items }: { items: string[] }) {
   return (
     <div className="rounded-xl border border-line bg-surface p-5">
       <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
-        Who Can Apply
+        Eligibility
       </h4>
       <ul className="space-y-2.5 text-sm text-foreground/80">
         {items.map((item) => (
@@ -113,6 +119,30 @@ function WhoCanApply({ items }: { items: string[] }) {
               className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
             />
             <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function FeeList({ fees }: { fees: CategoryData['fees'] }) {
+  return (
+    <div className="rounded-xl border border-line bg-white p-5">
+      <SubHeading>Membership Levels & Annual Fees</SubHeading>
+      <ul className="space-y-3">
+        {fees.map((fee) => (
+          <li
+            key={fee.label}
+            className="flex flex-col gap-1 border-b border-line pb-3 last:border-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
+          >
+            <div>
+              <p className="text-sm font-semibold text-primary">{fee.label}</p>
+              {fee.detail ? (
+                <p className="mt-0.5 text-xs leading-relaxed text-foreground/70">{fee.detail}</p>
+              ) : null}
+            </div>
+            <p className="shrink-0 text-sm font-semibold text-accent">{fee.amount}</p>
           </li>
         ))}
       </ul>
@@ -138,11 +168,34 @@ function BenefitList({ benefits }: { benefits: string[] }) {
   );
 }
 
-function ReviewNote() {
+function Notes({ items }: { items: string[] }) {
   return (
-    <div className="mt-5 flex flex-col gap-1.5 rounded-lg border border-line bg-surface px-4 py-3 text-xs text-foreground/70 sm:flex-row sm:items-center sm:justify-between">
-      <span>Reviewed online by the SEE team</span>
-      <span className="font-semibold text-primary">Reply in 1–5 business days</span>
+    <div className="mt-5 rounded-xl border border-line bg-surface px-4 py-3">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+        Please note
+      </p>
+      <ul className="space-y-1.5 text-xs leading-relaxed text-foreground/75">
+        {items.map((item) => (
+          <li key={item}>• {item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function RegistrationProcess({ categoryId }: { categoryId: string }) {
+  const isFoundingHonorary = categoryId === 'founding-honorary-members';
+
+  return (
+    <div className="mt-5 rounded-xl border border-line bg-surface px-4 py-3">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-primary">
+        {isFoundingHonorary ? 'Recognition process' : 'Registration and verification'}
+      </p>
+      <p className="text-xs leading-relaxed text-foreground/75">
+        {isFoundingHonorary
+          ? 'This category follows a separate nomination or application process. The SEE Board reviews eligibility and supporting information, and the decision is formally recorded.'
+          : 'Registration is automatic once the application is complete, required documents are uploaded, and the annual fee is paid or an applicable exemption is completed. SEE verifies submitted information after registration, within 30 days. If information is incomplete or inaccurate, SEE may request supporting documents or correct the membership category in line with its membership terms. Membership runs for 12 months from activation. Renewal reminders are sent at least 30 days before expiry, followed by a 30-day grace period. Each person or legal entity may hold one membership.'}
+      </p>
     </div>
   );
 }
