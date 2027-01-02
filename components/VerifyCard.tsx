@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
 import { formatProfileDate } from "@/lib/profile";
+import type { BackendCertificate } from "@/types/profile";
+import CertificateModal from "@/components/profile/CertificateModal";
 
 interface CertificateVerifyResponse {
   holder_name: string;
@@ -10,12 +12,15 @@ interface CertificateVerifyResponse {
   issued_on: string;
   valid_until: string;
   result: "valid" | "expired" | "revoked";
+  verification_code?: string;
+  membership_title?: string | null;
+  membership_category?: string | null;
 }
 
 type VerifyState =
   | { kind: "idle" }
   | { kind: "loading" }
-  | { kind: "found"; data: CertificateVerifyResponse }
+  | { kind: "found"; data: CertificateVerifyResponse; searchedCode: string }
   | { kind: "not_found"; code: string }
   | { kind: "error"; message: string };
 
@@ -53,8 +58,44 @@ export default function VerifyCard() {
   const [validationError, setValidationError] = useState<string | null>(null);
   const [helperNotice, setHelperNotice] = useState<string | null>(null);
   const [verifyState, setVerifyState] = useState<VerifyState>({ kind: "idle" });
+  const [showCertModal, setShowCertModal] = useState(false);
   const [isInputFocused, setIsInputFocused] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const modalCertificate = useMemo<BackendCertificate | null>(() => {
+    if (!showCertModal || verifyState.kind !== "found") return null;
+    const { data, searchedCode } = verifyState;
+    const membershipType = data.membership_title
+      ? {
+          id: "",
+          category: data.membership_category || "",
+          subcategory: "",
+          title: data.membership_title,
+          annual_fee: "",
+          currency: "ETB",
+          fee_note: null,
+          is_active: true,
+        }
+      : null;
+
+    return {
+      id: data.cert_number,
+      certificate_number: data.cert_number,
+      cert_number: data.cert_number,
+      verification_code: data.verification_code || searchedCode,
+      status: data.result,
+      issued_at: data.issued_on,
+      issued_on: data.issued_on,
+      expires_at: data.valid_until,
+      valid_until: data.valid_until,
+      revoked_at: data.result === "revoked" ? data.issued_on : null,
+      membership_types: membershipType,
+      applications: {
+        full_name: data.holder_name,
+        membership_types: membershipType,
+      },
+    };
+  }, [showCertModal, verifyState]);
 
   const verifyCode = useCallback(async (rawCode: string) => {
     const code = rawCode.trim();
@@ -63,6 +104,7 @@ export default function VerifyCard() {
         "Please enter a Certificate ID or verification code."
       );
       setVerifyState({ kind: "idle" });
+      setShowCertModal(false);
       return;
     }
 
@@ -75,8 +117,10 @@ export default function VerifyCard() {
         `/certificates/verify/${encodeURIComponent(code)}`,
         { auth: false }
       );
-      setVerifyState({ kind: "found", data });
+      setVerifyState({ kind: "found", data, searchedCode: code });
+      setShowCertModal(true);
     } catch (err) {
+      setShowCertModal(false);
       if (err instanceof ApiError && err.status === 404) {
         setVerifyState({ kind: "not_found", code });
       } else {
@@ -343,6 +387,11 @@ export default function VerifyCard() {
                   <p className="text-sm font-extrabold text-slate-900">
                     {data.holder_name}
                   </p>
+                  {data.membership_title && (
+                    <p className="text-xs font-semibold text-[#163149] mt-0.5">
+                      {data.membership_title}
+                    </p>
+                  )}
                 </div>
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div>
@@ -357,6 +406,15 @@ export default function VerifyCard() {
                       {formatProfileDate(data.valid_until)}
                     </strong>
                   </div>
+                </div>
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowCertModal(true)}
+                    className="btn-primary w-full py-2 px-3 text-xs rounded-lg font-semibold cursor-pointer"
+                  >
+                    View Official Certificate
+                  </button>
                 </div>
               </div>
             </div>
@@ -395,6 +453,12 @@ export default function VerifyCard() {
           </div>
         )}
       </form>
+
+      <CertificateModal
+        certificate={modalCertificate}
+        showVerifyLink={false}
+        onClose={() => setShowCertModal(false)}
+      />
     </div>
   );
 }

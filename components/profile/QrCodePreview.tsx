@@ -53,7 +53,7 @@ export default function QrCodePreview({
       : size === "lg"
         ? "w-32 h-32"
         : size === "certificate"
-          ? "w-28 h-28 sm:w-32 sm:h-32"
+          ? "w-24 h-24 sm:w-28 sm:h-28"
           : "w-24 h-24";
 
   return (

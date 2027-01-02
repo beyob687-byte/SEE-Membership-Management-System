@@ -465,3 +465,91 @@
     background: #e5e7eb !important;
   }
 }
+
+/* ==========================================================================
+   Official SEE Certificate Print Layout (single landscape page, no duplicates)
+   ========================================================================== */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.35in;
+  }
+
+  body.printing-see-certificate,
+  body.see-cert-modal-open {
+    background: #ffffff !important;
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* When printing from the portal modal (button or Ctrl+P), hide the underlying app */
+  body.printing-see-certificate-modal > *:not(.see-cert-modal-backdrop),
+  body.see-cert-modal-open > *:not(.see-cert-modal-backdrop) {
+    display: none !important;
+  }
+
+  /* Hide site chrome & action toolbars on both modal and standalone cert page */
+  body.printing-see-certificate header,
+  body.printing-see-certificate footer,
+  body.printing-see-certificate nav,
+  body.printing-see-certificate .no-print,
+  body.see-cert-modal-open .no-print {
+    display: none !important;
+  }
+
+  /* Unfix modal backdrop so it never repeats across multiple pages */
+  body.printing-see-certificate .see-cert-modal-backdrop,
+  body.see-cert-modal-open .see-cert-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+  }
+
+  body.printing-see-certificate .see-cert-modal-shell,
+  body.printing-see-certificate .see-cert-modal-body,
+  body.printing-see-certificate .see-certificate-page-root,
+  body.see-cert-modal-open .see-cert-modal-shell,
+  body.see-cert-modal-open .see-cert-modal-body {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  body.printing-see-certificate .see-certificate-print-root,
+  body.see-cert-modal-open .see-certificate-print-root {
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  body.printing-see-certificate .see-certificate-sheet,
+  body.see-cert-modal-open .see-certificate-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

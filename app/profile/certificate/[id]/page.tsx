@@ -70,10 +70,12 @@ function CertificatePrintContent() {
 
   const handlePrint = () => {
     document.body.classList.add("printing-see-certificate");
-    window.print();
-    window.setTimeout(() => {
+    const cleanup = () => {
       document.body.classList.remove("printing-see-certificate");
-    }, 300);
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup, { once: true });
+    window.print();
   };
 
   if (authLoading || loading) {
@@ -111,7 +113,7 @@ function CertificatePrintContent() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100/80 py-8 px-4 sm:px-6">
+    <main className="see-certificate-page-root min-h-screen bg-slate-100/80 py-8 px-4 sm:px-6">
       <div className="max-w-[980px] mx-auto space-y-5">
         <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-xs">
           <Link
