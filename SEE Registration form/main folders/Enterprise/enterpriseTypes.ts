@@ -1,3 +1,4 @@
+
 export interface EnterpriseFormData {
   companyName: string;
   yearEstablished: number | "";

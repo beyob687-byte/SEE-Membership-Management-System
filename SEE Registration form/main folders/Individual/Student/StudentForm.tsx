@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -6,29 +7,32 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { studentSchema } from "./studentSchema";
 import type { StudentFormProps, StudentFormData } from "./studentTypes";
+
 import {
   getRegistrationFieldAttributes,
   RegistrationFieldError,
   useRegistrationFieldErrors,
 } from "../../../Common form/registrationValidation";
+
 import FileUploadField from "../../../Common form/FileUploadField";
 
-const volunteerServices = [
-  "Event Ushering",
-  "Content Creation",
-  "Surveying",
-  "Tech Support",
+const serviceAreas = [
+  "Events",
+  "Social media content",
+  "Surveys",
+  "App testing",
+  "Other",
 ];
 
 export default function StudentForm({ value, onChange }: StudentFormProps) {
-  const {
-    register,
-    watch,
-  } = useForm<StudentFormData>({
+  const { register, watch } = useForm<StudentFormData>({
     resolver: zodResolver(studentSchema),
     defaultValues: value,
   });
+
   const fieldErrors = useRegistrationFieldErrors();
+
+  const paymentOption = watch("paymentOption");
 
   useEffect(() => {
     const subscription = watch((data) => {
@@ -42,202 +46,239 @@ export default function StudentForm({ value, onChange }: StudentFormProps) {
     <div className="see-membership-form">
       <div className="see-form-header">
         <h3>Student Membership Information</h3>
-        <p>Complete your education, project, and membership information.</p>
+        <p>
+          Complete your educational information and select your preferred
+          student membership fee option.
+        </p>
       </div>
 
-      {/* Educational Information */}
+      {/* A. Educational Information */}
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Educational Information</h4>
+          <h4 className="font-bold text-gray-900">
+            Educational Information
+          </h4>
         </div>
 
-        {/* University / College */}
+        {/* Institution Name */}
         <div className="see-form-field">
-          <label htmlFor="student-institutionName" className="flex items-center">
-            <span>University / College / TVET</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="student-institutionName">
+            University / College / Training Institution
           </label>
+
           <input
             id="student-institutionName"
             {...register("institutionName")}
-            {...getRegistrationFieldAttributes("institutionName", fieldErrors.institutionName)}
+            {...getRegistrationFieldAttributes(
+              "institutionName",
+              fieldErrors.institutionName
+            )}
             placeholder="e.g. Addis Ababa University"
           />
+
           <RegistrationFieldError
             fieldName="institutionName"
             error={fieldErrors.institutionName}
           />
         </div>
 
-        {/* Department / Field */}
+        {/* Field of Study */}
         <div className="see-form-field">
-          <label htmlFor="student-departmentOrField" className="flex items-center">
-            <span>Department / Field of Study</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="student-departmentOrField">
+            Field of Study
           </label>
+
           <input
             id="student-departmentOrField"
             {...register("departmentOrField")}
-            {...getRegistrationFieldAttributes("departmentOrField", fieldErrors.departmentOrField)}
-            placeholder="e.g. Economics, Computer Science"
+            {...getRegistrationFieldAttributes(
+              "departmentOrField",
+              fieldErrors.departmentOrField
+            )}
+            placeholder="e.g. Computer Science"
           />
+
           <RegistrationFieldError
             fieldName="departmentOrField"
             error={fieldErrors.departmentOrField}
           />
         </div>
 
-        {/* Graduation Year */}
+        {/* Academic Level */}
         <div className="see-form-field">
-          <label htmlFor="student-graduationYear" className="flex items-center">
-            <span>Expected Graduation Year</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="student-academicLevel">
+            Academic Level
           </label>
-          <input
-            id="student-graduationYear"
-            type="number"
-            {...register("graduationYear", {
-              setValueAs: (v) => (v === "" ? "" : Number(v)),
-            })}
-            {...getRegistrationFieldAttributes("graduationYear", fieldErrors.graduationYear)}
-            placeholder="e.g. 2026"
-            min={new Date().getFullYear()}
-          />
+
+          <select
+            id="student-academicLevel"
+            {...register("academicLevel")}
+            {...getRegistrationFieldAttributes(
+              "academicLevel",
+              fieldErrors.academicLevel
+            )}
+          >
+            <option value="">Select academic level</option>
+            <option value="Undergraduate">Undergraduate</option>
+            <option value="Postgraduate">Postgraduate</option>
+            <option value="Other">Other</option>
+          </select>
+
           <RegistrationFieldError
-            fieldName="graduationYear"
-            error={fieldErrors.graduationYear}
+            fieldName="academicLevel"
+            error={fieldErrors.academicLevel}
           />
         </div>
 
-        {/* Student ID */}
+        {/* Expected Graduation Year */}
         <div className="see-form-field">
-          <label htmlFor="student-studentId" className="flex items-center">
-            <span>Student ID Number</span>
-            <span className="text-red-500 ml-1" aria-hidden="true">*</span>
+          <label htmlFor="student-expectedGraduationYear">
+            Expected Graduation Year
           </label>
+
           <input
-            id="student-studentId"
-            {...register("studentId")}
-            {...getRegistrationFieldAttributes("studentId", fieldErrors.studentId)}
-            placeholder="e.g. UGR/1234/15"
+            id="student-expectedGraduationYear"
+            type="number"
+            {...register("expectedGraduationYear")}
+            {...getRegistrationFieldAttributes(
+              "expectedGraduationYear",
+              fieldErrors.expectedGraduationYear
+            )}
+            placeholder="e.g. 2028"
           />
+
           <RegistrationFieldError
-            fieldName="studentId"
-            error={fieldErrors.studentId}
+            fieldName="expectedGraduationYear"
+            error={fieldErrors.expectedGraduationYear}
           />
         </div>
       </div>
 
-      {/* Project Information */}
+      {/* B. Membership Fee Option */}
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Project / Idea (Optional)</h4>
+          <h4 className="font-bold text-gray-900">
+            Membership Fee Option
+          </h4>
+
           <p className="text-sm text-gray-500">
-            Tell us about any social enterprise project or concept you are working on.
+            Select your preferred student membership option.
           </p>
         </div>
 
-        <div className="see-form-field see-form-field--full">
-          <label htmlFor="student-projectName">Project Name</label>
-          <input
-            id="student-projectName"
-            {...register("projectName")}
-            placeholder="Enter your project or initiative name"
-          />
-        </div>
-
-        <div className="see-form-field see-form-field--full">
-          <label htmlFor="student-projectDescription">Project Summary</label>
-          <textarea
-            id="student-projectDescription"
-            {...register("projectDescription")}
-            rows={4}
-            placeholder="Briefly describe what your project aims to accomplish."
-          />
-        </div>
-      </div>
-
-      {/* Volunteer Track Option */}
-      <div className="see-form-section">
+        {/* Pay ETB 800 */}
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Volunteer Track Opportunity</h4>
-        </div>
-
-        <div className="see-form-field--full">
-          <label
-            htmlFor="student-volunteerTrack"
-            className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white hover:bg-[#163149]/5 hover:border-[#163149]/40 cursor-pointer"
-          >
+          <label className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white hover:bg-[#163149]/5 hover:border-[#163149]/40 cursor-pointer">
             <input
-              id="student-volunteerTrack"
-              type="checkbox"
-              {...register("volunteerTrack")}
-              className="mt-0.5"
+              type="radio"
+              value="online_payment"
+              {...register("paymentOption")}
+              className="mt-1"
             />
+
             <div className="text-sm">
               <span className="font-semibold text-gray-900">
-                Interested in Volunteer Service Option
+                Pay Annual Membership Fee
               </span>
-              <p className="text-gray-500 text-xs mt-0.5">
-                Contribute 15–20 volunteer hours per year in place of or alongside
-                membership fee (subject to SEE confirmation).
+
+              <p className="text-gray-500 text-xs mt-1">
+                ETB 800 annually.
               </p>
             </div>
           </label>
         </div>
 
-        {/* Volunteer Preferred Services */}
+        {/* In-kind Service */}
         <div className="see-form-field--full">
-          <label className="font-semibold text-gray-900 mb-2 block">
-            Preferred Volunteer Activities
+          <label className="flex items-start gap-3 p-3.5 border border-gray-200 rounded-xl bg-white cursor-pointer">
+            <input
+              type="radio"
+              value="in_kind_service"
+              {...register("paymentOption")}
+              className="mt-1"
+            />
+
+            <div className="text-sm">
+              <span className="font-semibold text-gray-900">
+                In-kind Service Option
+              </span>
+
+              <p className="text-gray-500 text-xs mt-1">
+                Contribute volunteer services instead of paying the
+                membership fee, subject to SEE approval.
+              </p>
+            </div>
           </label>
-          <div className="see-form-grid--2 gap-2.5">
-            {volunteerServices.map((svc) => (
-              <label
-                key={svc}
-                className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#163149]/5 cursor-pointer text-xs sm:text-sm font-medium"
-              >
-                <input
-                  type="checkbox"
-                  value={svc}
-                  {...register("preferredVolunteerServices")}
-                />
-                <span>{svc}</span>
-              </label>
-            ))}
-          </div>
         </div>
+
+        <RegistrationFieldError
+          fieldName="paymentOption"
+          error={fieldErrors.paymentOption}
+        />
       </div>
 
-      {/* Supporting Documents */}
+      {/* C. Preferred Service Areas */}
+      {paymentOption === "in_kind_service" && (
+        <div className="see-form-section">
+          <div className="see-form-field--full">
+            <h4 className="font-bold text-gray-900">
+              Preferred Service Areas
+            </h4>
+
+            <p className="text-sm text-gray-500">
+              Select the areas where you would prefer to contribute.
+            </p>
+          </div>
+
+          <div className="see-form-field--full">
+            <div className="see-form-grid--2 gap-2.5">
+              {serviceAreas.map((service) => (
+                <label
+                  key={service}
+                  className="flex items-center gap-2.5 p-2.5 border border-gray-200 rounded-lg bg-white hover:bg-[#007a6e]/5 cursor-pointer text-xs sm:text-sm font-medium"
+                >
+                  <input
+                    type="checkbox"
+                    value={service}
+                    {...register("preferredServiceAreas")}
+                  />
+
+                  <span>{service}</span>
+                </label>
+              ))}
+            </div>
+
+            <RegistrationFieldError
+              fieldName="preferredServiceAreas"
+              error={fieldErrors.preferredServiceAreas}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* D. Proof of Student Enrollment */}
       <div className="see-form-section">
         <div className="see-form-field--full">
-          <h4 className="font-bold text-gray-900">Supporting Student Documents</h4>
+          <h4 className="font-bold text-gray-900">
+            Proof of Student Enrollment
+          </h4>
+
           <p className="text-sm text-gray-500">
-            Upload valid proof of student enrollment.
+            Upload your Student ID, enrollment confirmation, or other
+            reasonable proof of current student status.
           </p>
         </div>
 
-        <div className="see-form-field">
+        <div className="see-form-field see-form-field--full">
           <FileUploadField
             id="studentIdDocument"
             name="studentIdDocument"
-            label="Student ID Card / Proof of Enrollment"
+            label="Student ID / Proof of Enrollment"
             file={value.studentIdDocument}
-            onChange={(file) => onChange({ ...value, studentIdDocument: file })}
+            onChange={(file) =>
+              onChange({ ...value, studentIdDocument: file })
+            }
             error={fieldErrors.studentIdDocument}
-            helpText="PDF, JPG, or PNG (Max 5 MB)"
-          />
-        </div>
-
-        <div className="see-form-field">
-          <FileUploadField
-            id="enrollmentProof"
-            name="enrollmentProof"
-            label="Additional Enrollment Letter (Optional)"
-            file={value.enrollmentProof}
-            onChange={(file) => onChange({ ...value, enrollmentProof: file })}
-            error={fieldErrors.enrollmentProof}
             helpText="PDF, JPG, or PNG (Max 5 MB)"
           />
         </div>

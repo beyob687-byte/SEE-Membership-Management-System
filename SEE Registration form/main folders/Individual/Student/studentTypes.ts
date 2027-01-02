@@ -1,22 +1,30 @@
 
 export type StudentFormData = {
+  // A. Educational Information
   institutionName: string;
   departmentOrField: string;
-  graduationYear: number | "";
-  studentId: string;
+  academicLevel: "" | "Undergraduate" | "Postgraduate" | "Other";
+  expectedGraduationYear: string;
 
-  projectName: string;
-  projectDescription: string;
+  // B. Membership Fee Option
+  paymentOption: "" | "online_payment" | "in_kind_service";
+  preferredServiceAreas: string[];
 
-  volunteerTrack: boolean;
-  preferredVolunteerServices: string[];
-  volunteerHours: number | "";
-
+  // C. Supporting Documents
   studentIdDocument: File | null;
-  enrollmentProof: File | null;
 };
 
 export type StudentFormProps = {
   value: StudentFormData;
   onChange: (data: StudentFormData) => void;
+};
+
+export const initialStudentFormData: StudentFormData = {
+  institutionName: "",
+  departmentOrField: "",
+  academicLevel: "",
+  expectedGraduationYear: "",
+  paymentOption: "",
+  preferredServiceAreas: [],
+  studentIdDocument: null,
 };

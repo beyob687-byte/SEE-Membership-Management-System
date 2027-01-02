@@ -21,3 +21,18 @@ export const membershipReasonOptions = [
   "Scale Impact",
   "Sustainable Community",
 ];
+
+export const areasOfInterestOptions = [
+  "Social Enterprise Development",
+  "Entrepreneurship & Business Development",
+  "Capacity Building & Training",
+  "Access to Finance & Investment",
+  "Policy Advocacy & Research",
+  "Networking & Partnerships",
+  "Innovation & Technology",
+  "Market Access & Business Growth",
+  "Monitoring, Evaluation & Impact Measurement",
+  "Environmental Sustainability",
+  "Youth & Women Empowerment",
+  "Other",
+];

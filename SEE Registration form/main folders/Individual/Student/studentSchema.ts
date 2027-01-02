@@ -2,72 +2,68 @@
 import { z } from "zod";
 
 export const studentSchema = z.object({
+  // A. Educational Information
+
   institutionName: z
     .string()
     .trim()
-    .min(2, "Institution name is required"),
+    .min(2, "Name of institution is required"),
 
   departmentOrField: z
     .string()
     .trim()
-    .min(2, "Department or field of study is required"),
+    .min(2, "Field of study is required"),
 
-  graduationYear: z
-    .union([z.literal(""), z.number()])
+  academicLevel: z
+    .enum(["", "Undergraduate", "Postgraduate", "Other"])
     .refine(
       (value) => value !== "",
-      "Please enter your expected graduation year"
-    )
-    .refine(
-      (value) =>
-        typeof value === "number" &&
-        Number.isInteger(value),
-      "Enter a valid graduation year"
-    )
-    .refine(
-      (value) =>
-        typeof value === "number" &&
-        value >= 2000,
-      "Enter a valid graduation year"
-    )
-    .refine(
-      (value) =>
-        typeof value === "number" &&
-        value <= new Date().getFullYear() + 10,
-      "Graduation year is too far in the future"
+      "Academic level is required"
     ),
 
-  studentId: z
+  expectedGraduationYear: z
     .string()
     .trim()
-    .min(1, "Student ID is required"),
+    .regex(/^\d{4}$/, "Enter a valid four-digit graduation year"),
 
-  projectName: z.string(),
+  // B. Membership Fee Option
 
-  projectDescription: z.string(),
+  paymentOption: z
+    .enum(["", "online_payment", "in_kind_service"])
+    .refine(
+      (value) => value !== "",
+      "Please select a membership fee option"
+    ),
 
-  volunteerTrack: z.boolean(),
+  preferredServiceAreas: z.array(z.string()),
 
-  preferredVolunteerServices: z.array(z.string()),
-
-  volunteerHours: z.union([
-    z.literal(""),
-    z.number(),
-  ]),
+  // C. Proof of Student Enrollment
 
   studentIdDocument: z.custom<File | null>(
     (value) =>
       value === null ||
       (typeof File !== "undefined" && value instanceof File),
-    "Invalid student ID document"
+    "Invalid student enrollment document"
   ),
+}).superRefine((data, ctx) => {
+  if (
+    data.paymentOption === "in_kind_service" &&
+    data.preferredServiceAreas.length === 0
+  ) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["preferredServiceAreas"],
+      message: "Please select at least one preferred service area",
+    });
+  }
 
-  enrollmentProof: z.custom<File | null>(
-    (value) =>
-      value === null ||
-      (typeof File !== "undefined" && value instanceof File),
-    "Invalid enrollment proof"
-  ),
+  if (data.studentIdDocument === null) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["studentIdDocument"],
+      message: "Proof of student enrollment is required",
+    });
+  }
 });
 
 export type StudentSchemaData = z.infer<typeof studentSchema>;
