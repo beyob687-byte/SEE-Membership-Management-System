@@ -193,9 +193,17 @@ export default function ProfileMembershipTab({
                 {verificationCode && (
                   <Link
                     href={`/?verify=${encodeURIComponent(verificationCode)}`}
-                    className="btn-primary text-xs px-4 py-2 rounded-lg"
+                    className="btn-outline text-xs px-3.5 py-2 rounded-lg"
                   >
                     Open Public Verify
+                  </Link>
+                )}
+                {activeCert.id && (
+                  <Link
+                    href={`/profile/certificate/${encodeURIComponent(activeCert.id)}`}
+                    className="btn-primary text-xs px-4 py-2 rounded-lg"
+                  >
+                    View / Print Certificate
                   </Link>
                 )}
               </div>
