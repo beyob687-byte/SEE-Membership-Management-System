@@ -26,7 +26,10 @@ import {
 import { initializeChapaPayment } from "@/lib/profile";
 
 import CommonForm from "../../../SEE Registration form/Common form/CommonForm";
-import type { CommonFormData } from "../../../SEE Registration form/Common form/commonTypes";
+import {
+  initialCommonFormData,
+  type CommonFormData,
+} from "../../../SEE Registration form/Common form/commonTypes";
 import { commonSchema } from "../../../SEE Registration form/Common form/commonSchema";
 import {
   RegistrationFieldErrorsProvider,
@@ -40,11 +43,11 @@ import type { EnterpriseFormData } from "../../../SEE Registration form/main fol
 import { enterpriseSchema } from "../../../SEE Registration form/main folders/Enterprise/enterpriseSchema";
 
 import StudentForm from "../../../SEE Registration form/main folders/Individual/Student/StudentForm";
-import type { StudentFormData } from "../../../SEE Registration form/main folders/Individual/Student/studentTypes";
+import { initialStudentFormData } from "../../../SEE Registration form/main folders/Individual/Student/studentTypes";
 import { studentSchema } from "../../../SEE Registration form/main folders/Individual/Student/studentSchema";
 
 import IndividualMemberForm from "../../../SEE Registration form/main folders/Individual/Individual-Member/IndividualMemberForm";
-import type { IndividualMemberFormData } from "../../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberTypes";
+import { initialIndividualMemberFormData } from "../../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberTypes";
 import { individualMemberSchema } from "../../../SEE Registration form/main folders/Individual/Individual-Member/individualMemberSchema";
 
 import InstitutionalForm from "../../../SEE Registration form/main folders/Institutional/InstitutionalForm";
@@ -52,11 +55,11 @@ import type { InstitutionalFormData } from "../../../SEE Registration form/main 
 import { institutionalSchema } from "../../../SEE Registration form/main folders/Institutional/institutionalSchema";
 
 import FoundingMemberForm from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/FoundingMemberForm";
-import type { FoundingMemberFormData } from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberTypes";
+import { initialFoundingMemberValues } from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberTypes";
 import { foundingMemberSchema } from "../../../SEE Registration form/main folders/Founding-Honorary/Founding/foundingMemberSchema";
 
 import HonoraryMemberForm from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/HonoraryMemberForm";
-import type { HonoraryMemberFormData } from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberTypes";
+import { initialHonoraryMemberValues } from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberTypes";
 import { honoraryMemberSchema } from "../../../SEE Registration form/main folders/Founding-Honorary/Honorary/honoraryMemberSchema";
 
 import "../../../SEE Registration form/styles/common-membership.css";
@@ -76,14 +79,7 @@ function getFieldErrors(
 }
 
 // Initial default state for Common Form
-const initialCommonData: CommonFormData = {
-  fullName: "",
-  email: "",
-  phone: "",
-  nationalId: "",
-  referralSource: "",
-  membershipReasons: [],
-};
+const initialCommonData: CommonFormData = initialCommonFormData;
 
 // Initial default states for membership-specific types
 const defaultEnterpriseData: EnterpriseFormData = {
@@ -103,63 +99,43 @@ const defaultEnterpriseData: EnterpriseFormData = {
   tinDocument: null,
 };
 
-const defaultStudentData: StudentFormData = {
-  institutionName: "",
-  departmentOrField: "",
-  graduationYear: "",
-  studentId: "",
-  projectName: "",
-  projectDescription: "",
-  volunteerTrack: false,
-  preferredVolunteerServices: [],
-  volunteerHours: "",
-  studentIdDocument: null,
-  enrollmentProof: null,
-};
+const defaultStudentData = initialStudentFormData;
 
-const defaultIndividualMemberData: IndividualMemberFormData = {
-  profession: "",
-  organization: "",
-  jobTitle: "",
-  areaOfExpertise: "",
-  experienceYears: "",
-  skills: [],
-  supportInterests: [],
-};
+const defaultIndividualMemberData = initialIndividualMemberFormData;
 
 const defaultInstitutionalData: InstitutionalFormData = {
-  institutionName: "",
   institutionType: "",
-  registrationType: "",
-  sector: "",
   yearEstablished: "",
-  address: "",
+  legalRegistrationType: "",
+  registrationNumber: "",
+  governmentBodyEstablishedByLaw: false,
+  physicalAddress: "",
+  fullTimeStaffCount: "",
+  annualBudgetRange: "",
   website: "",
+  institutionalProfileText: "",
+  institutionLogo: null,
+  mainAreasOfWork: "",
+  geographicCoverage: "",
+  relevantExperience: "",
+  areasOfCollaboration: "",
+  expectedContribution: "",
+  partnershipInterests: "",
+  previousEngagement: "",
   contactPersonName: "",
   contactPersonPosition: "",
-  thematicFocusAreas: "",
-  collaborationAreas: [],
-  beneficiaryGroups: "",
-  supportPrograms: [],
-  registrationDocument: null,
-  tinDocument: null,
+  representativeEmail: "",
+  representativePhone: "",
+  alternativeContact: "",
+  representativeIsLegalHead: false,
+  registrationCertificate: null,
+  institutionalProfile: null,
+  authorizationLetter: null,
 };
 
-const defaultFoundingData: FoundingMemberFormData = {
-  organizationName: "",
-  foundingStatus: "",
-  yearJoinedInceptionTeam: "",
-  executivePositionOrBoardRole: "",
-  historicalGovernanceRole: "",
-  strategicTrackRecord: "",
-};
+const defaultFoundingData = initialFoundingMemberValues;
 
-const defaultHonoraryData: HonoraryMemberFormData = {
-  nomineeName: "",
-  organization: "",
-  recognitionReason: "",
-  contributionToSEE: "",
-};
+const defaultHonoraryData = initialHonoraryMemberValues;
 
 interface MembershipConfigEntry {
   title: string;
