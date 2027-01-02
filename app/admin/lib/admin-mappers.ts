@@ -88,6 +88,9 @@ export interface AdminMemberView {
   verificationCode: string | null;
   certificateStatus: string | null;
   applicationId: string | null;
+  applicationStatus: "Pending" | "Approved" | "Rejected" | null;
+  pendingPaymentId: string | null;
+  hasPaidPayment: boolean;
   documents: AdminDocumentLink[];
 }
 
@@ -330,6 +333,9 @@ export function buildMemberViews(
     const paidPayment = primaryApp?.payments?.find(
       (p) => p.status?.toLowerCase() === "paid" || p.status?.toLowerCase() === "completed"
     );
+    const pendingPayment = primaryApp?.payments?.find(
+      (p) => p.status?.toLowerCase() === "pending"
+    );
     const expiresAtStr = cert?.payments?.expires_at || paidPayment?.expires_at || null;
     const issuedAtStr = cert?.issued_at || paidPayment?.paid_at || user.created_at;
 
@@ -395,6 +401,9 @@ export function buildMemberViews(
       verificationCode: cert?.verification_code ?? null,
       certificateStatus: cert?.status ?? null,
       applicationId: primaryApp?.id ?? null,
+      applicationStatus: appView?.appStatus ?? null,
+      pendingPaymentId: pendingPayment?.id ?? null,
+      hasPaidPayment: Boolean(paidPayment),
       documents: appView?.documents ?? [],
     };
   });

@@ -20,9 +20,12 @@ import {
 import { useAuth } from "@/components/AuthProvider";
 import { ApiError } from "@/lib/api";
 import {
+  confirmManualPayment,
   fetchAdminApplications,
   fetchAdminUsers,
+  reviewApplication,
   revokeCertificate,
+  setApplicationFee,
   updateAdminUser,
 } from "@/lib/admin-api";
 import { ROUTES } from "@/lib/routes";
@@ -191,6 +194,77 @@ export default function MembersDirectoryPage() {
         err instanceof ApiError
           ? err.message
           : "Failed to update member account status."
+      );
+    } finally {
+      setActionBusy(false);
+    }
+  };
+
+  const handleActivateAndMarkPaid = async (member: AdminMemberView) => {
+    setActionBusy(true);
+    setActionFeedback(null);
+    try {
+      if (!member.isActive) {
+        await updateAdminUser(member.userId, { is_active: true });
+      }
+
+      if (!member.applicationId) {
+        await loadMembers();
+        setActionFeedback(
+          "Account activated. This member has no submitted application yet to mark as paid."
+        );
+        return;
+      }
+
+      let pendingPaymentId = member.pendingPaymentId;
+      let alreadyPaid = member.hasPaidPayment;
+
+      if (member.applicationStatus !== "Approved") {
+        const reviewedApp = await reviewApplication(member.applicationId, {
+          status: "approved",
+        });
+        const payments = Array.isArray(reviewedApp.payments)
+          ? reviewedApp.payments
+          : [];
+        const paid = payments.find((p) => {
+          const s = p.status?.toLowerCase();
+          return s === "paid" || s === "completed";
+        });
+        const pending = payments.find(
+          (p) => p.status?.toLowerCase() === "pending"
+        );
+        if (paid) {
+          alreadyPaid = true;
+        } else if (pending) {
+          pendingPaymentId = pending.id;
+        }
+      }
+
+      if (!alreadyPaid) {
+        if (pendingPaymentId) {
+          const reference = `ADMIN-ACT-${Date.now().toString(36).toUpperCase()}`;
+          await confirmManualPayment(pendingPaymentId, {
+            method: "admin_activation",
+            reference,
+          });
+        } else {
+          await setApplicationFee(member.applicationId, {
+            amount: 0,
+            waive_immediately: true,
+            note: "Activated and marked paid by administrator",
+          });
+        }
+      }
+
+      await loadMembers();
+      setActionFeedback(
+        "Member account activated, payment marked as paid, and certificate issued."
+      );
+    } catch (err) {
+      setActionFeedback(
+        err instanceof ApiError
+          ? err.message
+          : "Failed to activate member and mark payment as paid."
       );
     } finally {
       setActionBusy(false);
@@ -716,6 +790,21 @@ export default function MembersDirectoryPage() {
               )}
 
               <div className="decision-btn-row">
+                {selectedMember.applicationId &&
+                  (!selectedMember.isActive || !selectedMember.hasPaidPayment) && (
+                    <button
+                      type="button"
+                      className="approve-action-btn"
+                      disabled={actionBusy}
+                      onClick={() =>
+                        void handleActivateAndMarkPaid(selectedMember)
+                      }
+                    >
+                      <CheckCircle2 size={15} />{" "}
+                      {actionBusy ? "Activating..." : "Activate & Mark Paid"}
+                    </button>
+                  )}
+
                 <button
                   type="button"
                   className={
